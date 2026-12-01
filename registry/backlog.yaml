@@ -5,7 +5,7 @@ phases:
       - "repo layout (registry/pipelines/data/site/workflows), seed series, CI, nightly harvest, deploy (Cloudflare Pages, works from a private repo; GitHub Pages if the repo goes public)"
   1-data-spine:
     - "pin exact Hagstofa PxWeb leaf tables and dimension codes: CPI subindices (Efnahagur/visitolur/1_vnv/2_undirvisitolur), HICP (2_samraemdvnv), national accounts (Efnahagur/thjodhagsreikningar), external trade (utanrikisverslun), labour force survey + registered unemployment + wage index (Atvinnuvegir), retail turnover, building permits/starts, real-estate price index (Ibuar/... or Thjodskra)"
-    - "pin Sedlabanki NSDP SDMX keys: key policy rate, official ISK reference exchange rate, government bond yields, inflation-expectations survey; fallbacks are databank.is and the XML feed under cb.is/statistics/xml-data"
+    - "pin more Sedlabanki xmltimeseries IDs from the nightly feed (policy rate 17923 works; add official FX mid rates e.g. 4064 EUR, interbank REIBOR/REIBID, penalty 22, bond yields); gagnabanki.is Power BI portal needs a browser - prefer the XML feed"
     - "OECD Data (SDMX, ISL) and Eurostat (JSON-stat, IS) comparators for the peers page"
     - "Hagstofa + Sedlabanki release calendar exact dates -> registry/calendar/*.yaml"
     - "OMX Iceland main index (OMXI) public feed (Nasdaq Iceland) - verify availability"

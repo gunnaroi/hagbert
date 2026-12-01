@@ -1,13 +1,15 @@
 name: harvest
 # Nightly fetch of every fetch:auto series, just after the Icelandic morning
 # releases (Iceland is UTC year-round). Commits only when data changed; a failed
-# fetch marks the series stale in data/status.json and never overwrites good data.
+# fetch marks the series stale in data/status.json, gets a scraper-broken issue,
+# and NEVER blocks the other series or overwrites good data (AGENTS.md rule 3).
 on:
   schedule:
     - cron: "17 5 * * *"
   workflow_dispatch:
 permissions:
   contents: write
+  issues: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -20,11 +22,19 @@ jobs:
         with:
           enable-cache: true
       - run: uv sync
-      - name: Fetch, validate, publish
+      - name: Fetch, validate, publish (a stale series must not fail the run)
         id: run
         run: uv run python -m pipelines.run --fetch auto
+        continue-on-error: true
+      - name: Report stale series as scraper-broken issues
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: uv run python scripts/report_failures.py
       - name: Commit data changes (fetch + ff-only retry)
         id: commit
+        if: always()
         run: |
           git config user.name "hagbert-bot"
           git config user.email "hagbert-bot@users.noreply.github.com"

@@ -4,12 +4,11 @@ short_title: "Stýrivextir"
 area: money
 source:
   agency: "Seðlabanki Íslands (Central Bank of Iceland)"
-  dataset: "Key policy rate via the NSDP SDMX feed"
-  url: "https://data.sedlabanki.is/"
+  dataset: "Key policy rate (7-day term deposits), XML time series 17923"
+  url: "https://sedlabanki.is/xmltimeseries/Default.aspx?DagsFra=LATEST&TimeSeriesID=17923&Type=xml"
   module: "pipelines/sources/sedlabanki.py"
-  dataflow: "NSDP"
-  key:
-    search: "key policy rate"   # resolved to an exact SDMX key on first fetch; the resolved key is stored in data/meta/policy_rate.json
+  series_id: "17923"
+  start: "2007-01-01"
 licence: "CC-BY-4.0"
 downloadable: true
 fetch: auto
@@ -33,4 +32,4 @@ step: true
 discontinued: null
 owner: "gunnaroi"
 verified_against: []
-notes: "The policy rate is the overnight/7-day deposit rate that anchors the whole rate structure. Exact SDMX key to be pinned during the first harvest (registry/backlog.yaml)."
+notes: "The policy rate (meginvextir, 7-day term deposits) anchors the whole rate structure. Feed: sedlabanki.is xmltimeseries, TimeSeriesID 17923 (GroupID 1). More CBI series (FX 4064, interbank REIBOR/REIBID, penalty 22) use the same feed - see pipelines/sources/sedlabanki.py."
