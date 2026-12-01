@@ -1,0 +1,55 @@
+{
+ "id": "policy_rate",
+ "title": "Meginvextir Seðlabanka Íslands, 7 daga innlán (key policy rate)",
+ "short_title": "Stýrivextir",
+ "area": "money",
+ "source": {
+  "agency": "Seðlabanki Íslands (Central Bank of Iceland)",
+  "dataset": "Key policy rate (7-day term deposits), XML time series 17923",
+  "url": "https://sedlabanki.is/xmltimeseries/Default.aspx?DagsFra=LATEST&TimeSeriesID=17923&Type=xml",
+  "module": "pipelines/sources/sedlabanki.py",
+  "series_id": "17923",
+  "start": "2007-01-01"
+ },
+ "licence": "CC-BY-4.0",
+ "downloadable": true,
+ "fetch": "auto",
+ "frequency": "D",
+ "unit": "percent",
+ "base_year": null,
+ "seasonal_adjustment": "none",
+ "transforms": [
+  "level"
+ ],
+ "release": {
+  "calendar": "sedlabanki",
+  "rule": "Set at each Monetary Policy Committee meeting; effective the next day",
+  "lag_days": 2
+ },
+ "validation": {
+  "range": [
+   -5,
+   25
+  ],
+  "revision_alert": 5
+ },
+ "pages": [
+  {
+   "page": "home",
+   "section": "key-indicators"
+  },
+  {
+   "page": "money",
+   "section": "policy-rate"
+  }
+ ],
+ "original": false,
+ "step": true,
+ "discontinued": null,
+ "owner": "gunnaroi",
+ "verified_against": [],
+ "notes": "The policy rate (meginvextir, 7-day term deposits) anchors the whole rate structure. Feed: sedlabanki.is xmltimeseries, TimeSeriesID 17923 (GroupID 1). More CBI series (FX 4064, interbank REIBOR/REIBID, penalty 22) use the same feed - see pipelines/sources/sedlabanki.py.",
+ "fetched_at": "2026-12-01T23:49:56+00:00",
+ "rows": 4977,
+ "last_period": "2026-12-01"
+}
