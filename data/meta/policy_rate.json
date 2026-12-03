@@ -49,7 +49,7 @@
  "owner": "gunnaroi",
  "verified_against": [],
  "notes": "The policy rate (meginvextir, 7-day term deposits) anchors the whole rate structure. Feed: sedlabanki.is xmltimeseries, TimeSeriesID 17923 (GroupID 1). More CBI series (FX 4064, interbank REIBOR/REIBID, penalty 22) use the same feed - see pipelines/sources/sedlabanki.py.",
- "fetched_at": "2026-12-01T23:49:56+00:00",
- "rows": 4977,
- "last_period": "2026-12-01"
+ "fetched_at": "2026-12-03T04:58:54+00:00",
+ "rows": 4978,
+ "last_period": "2026-12-02"
 }
