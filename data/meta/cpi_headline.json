@@ -59,7 +59,7 @@
  "owner": "gunnaroi",
  "verified_against": [],
  "notes": "Headline CPI. The same table also carries change_M/change_A (monthly/annual % change) and CPILH (CPI less housing); add those as separate series when the inflation page is built.",
- "fetched_at": "2026-12-07T16:57:22+00:00",
+ "fetched_at": "2026-12-08T16:40:29+00:00",
  "rows": 463,
  "last_period": "2026M11"
 }
