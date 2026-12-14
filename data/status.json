@@ -1,22 +1,26 @@
 {
  "series": {
   "cpi_ex_housing": {
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-13T19:54:10+00:00",
    "last_period": "2026M11",
-   "rows": 463
+   "rows": 463,
+   "error": "HTTPError: 429 Client Error:  for url: https://px.hagstofa.is/pxen/api/v1/en/Efnahagur/visitolur/1_vnv/1_vnv/VIS01000.px",
+   "failed_at": "2026-12-14T22:32:01+00:00"
   },
   "cpi_headline": {
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-13T19:54:11+00:00",
    "last_period": "2026M11",
-   "rows": 463
+   "rows": 463,
+   "error": "HTTPError: 429 Client Error:  for url: https://px.hagstofa.is/pxen/api/v1/en/Efnahagur/visitolur/1_vnv/1_vnv/VIS01000.px",
+   "failed_at": "2026-12-14T22:32:02+00:00"
   },
   "policy_rate": {
    "status": "ok",
-   "fetched_at": "2026-12-13T19:54:12+00:00",
-   "last_period": "2026-12-11",
-   "rows": 4985
+   "fetched_at": "2026-12-14T22:32:04+00:00",
+   "last_period": "2026-12-14",
+   "rows": 4986
   }
  }
 }
