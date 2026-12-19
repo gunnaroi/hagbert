@@ -2,19 +2,19 @@
  "series": {
   "cpi_ex_housing": {
    "status": "ok",
-   "fetched_at": "2026-12-18T11:16:20+00:00",
+   "fetched_at": "2026-12-19T10:44:30+00:00",
    "last_period": "2026M11",
    "rows": 463
   },
   "cpi_headline": {
    "status": "ok",
-   "fetched_at": "2026-12-18T11:16:20+00:00",
+   "fetched_at": "2026-12-19T10:44:31+00:00",
    "last_period": "2026M11",
    "rows": 463
   },
   "policy_rate": {
    "status": "ok",
-   "fetched_at": "2026-12-18T11:16:21+00:00",
+   "fetched_at": "2026-12-19T10:44:32+00:00",
    "last_period": "2026-12-18",
    "rows": 4990
   }
