@@ -1,20 +1,24 @@
 {
  "series": {
   "cpi_ex_housing": {
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-19T10:44:30+00:00",
    "last_period": "2026M11",
-   "rows": 463
+   "rows": 463,
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='px.hagstofa.is', port=443): Max retries exceeded with url: /pxen/api/v1/en/Efnahagur/visitolur/1_vnv/1_vnv/VIS01000.px (Caused by ConnectTimeoutError(<HTTPSConnection(host='px.hagstofa.is', port=443) at 0x7f133a74dd30>, 'Connection to px.hagstofa.is timed out. (connect timeout=30.0)'))",
+   "failed_at": "2026-12-20T10:48:18+00:00"
   },
   "cpi_headline": {
-   "status": "ok",
+   "status": "stale",
    "fetched_at": "2026-12-19T10:44:31+00:00",
    "last_period": "2026M11",
-   "rows": 463
+   "rows": 463,
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='px.hagstofa.is', port=443): Max retries exceeded with url: /pxen/api/v1/en/Efnahagur/visitolur/1_vnv/1_vnv/VIS01000.px (Caused by ConnectTimeoutError(<HTTPSConnection(host='px.hagstofa.is', port=443) at 0x7f133a7047d0>, 'Connection to px.hagstofa.is timed out. (connect timeout=30.0)'))",
+   "failed_at": "2026-12-20T10:48:48+00:00"
   },
   "policy_rate": {
    "status": "ok",
-   "fetched_at": "2026-12-19T10:44:32+00:00",
+   "fetched_at": "2026-12-20T10:48:49+00:00",
    "last_period": "2026-12-18",
    "rows": 4990
   }
