@@ -47,8 +47,8 @@ def parse_feed(xml_text: str, series_id: str) -> pd.DataFrame:
         raw_value = (entry.findtext("Value") or "").strip()
         m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4}).*", raw_date)
         if not m or not raw_value:
-            continue
-        period = f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+            raise ValueError(f"series {series_id!r}: invalid entry at {raw_date!r}")
+        period = date(int(m.group(3)), int(m.group(1)), int(m.group(2))).isoformat()
         records.append({"period": period, "value": float(raw_value)})
     if not records:
         raise ValueError(f"series {series_id!r}: no entries parsed")

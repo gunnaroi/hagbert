@@ -69,3 +69,62 @@ jobs:
       - name: Upload to Cloudflare Pages
         if: steps.gate.outputs.ok == 'true'
         run: npx --yes wrangler@4 pages deploy site/dist --project-name="$PAGES_PROJECT" --branch=main --commit-dirty=true
+
+  pages-build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      enabled: ${{ steps.pages.outputs.enabled }}
+    steps:
+      - name: Check for GitHub Pages configured with Actions
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! settings=$(gh api "repos/$GITHUB_REPOSITORY/pages"); then
+            echo "::notice::GitHub Pages unavailable. Skipping Pages deployment."
+          elif [[ $(jq -r .build_type <<< "$settings") == workflow ]]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "url=$(jq -r .html_url <<< "$settings")" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::To build Astro on GitHub Pages, set Settings > Pages > Source to GitHub Actions."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.pages.outputs.enabled == 'true'
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v5
+        if: steps.pages.outputs.enabled == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.pages.outputs.enabled == 'true'
+        with:
+          node-version: 24
+      - name: Build Astro at the Pages URL
+        if: steps.pages.outputs.enabled == 'true'
+        env:
+          PAGES_URL: ${{ steps.pages.outputs.url }}
+        run: |
+          npm install --prefix site
+          make build
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.pages.outputs.enabled == 'true'
+        with:
+          path: site/dist
+
+  pages-deploy:
+    needs: pages-build
+    if: needs.pages-build.outputs.enabled == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Publish the built site
+        id: publish
+        uses: actions/deploy-pages@v4

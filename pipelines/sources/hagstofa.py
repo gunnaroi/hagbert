@@ -143,7 +143,7 @@ def fetch(spec: dict) -> pd.DataFrame:
         )
     out = pd.DataFrame({
         "period": df[time_dim].astype(str),
-        "value": pd.to_numeric(df["value"], errors="coerce"),
+        "value": pd.to_numeric(df["value"], errors="raise"),
     })
     out["date"] = out["period"].map(period_to_date)
     out = out.dropna(subset=["value"]).sort_values("period").reset_index(drop=True)

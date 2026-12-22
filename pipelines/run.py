@@ -27,7 +27,7 @@ def _matches(spec: dict, needle: str) -> bool:
         return True
     if module.rsplit("/", 1)[-1].removesuffix(".py") == needle:
         return True
-    return spec["source"].get("agency", "").lower().split()[0] == needle
+    return spec["source"].get("agency", "").lower().split()[:1] == [needle]
 
 
 def main() -> int:
@@ -57,8 +57,8 @@ def main() -> int:
     failures: dict[str, str] = {}
     for sid, spec in selected.items():
         module_path = spec["source"]["module"].removesuffix(".py").replace("/", ".")
-        module = importlib.import_module(module_path)
         try:
+            module = importlib.import_module(module_path)
             df = module.fetch(spec)
             core.publish_series(spec, df)
             print(f"ok    {sid}: {len(df)} rows, last {df.iloc[-1]['period']}")
