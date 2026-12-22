@@ -1,0 +1,30 @@
+---
+import { byId, base } from "../data.js";
+const { q, detail = false } = Astro.props;
+---
+
+<article>
+  {!detail && <h3>{q.title}</h3>}
+  {q.rows ? (
+    <>
+      <div class="period">{q.period}</div>
+      {q.rows.map(([label, val, id]) => (
+        <div class="qrow">
+          {id ? <a href={byId[id].href}>{label}</a> : <span>{label}</span>}
+          <b>{val}</b>
+        </div>
+      ))}
+      <p>{q.note}</p>
+    </>
+  ) : (
+    <p>
+      Sambærileg gögn vantar fyrir tímabilið. Síðustu tölur má skoða í
+      tímaröðunum.
+    </p>
+  )}
+  {!detail && (
+    <a class="more" href={base + "greining/#" + q.id}>
+      Skoða greiningu →
+    </a>
+  )}
+</article>

@@ -1,0 +1,119 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Chart from "../components/Chart.astro";
+import { byId, series, base, dateLabel } from "../data.js";
+import { pct, signed } from "../analysis.js";
+const group = series.filter((x) => x.area === "fiscal" && x.frequency === "A");
+const years = byId.state_balance.points
+  .map((p) => p.period)
+  .filter((y) => group.every((x) => x.points.some((p) => p.period === y)))
+  .reverse();
+const value = (x, year) => x.points.find((p) => p.period === year)?.value;
+const quarter = byId.quarter_balance;
+const q = quarter.latest;
+const prior =
+  q &&
+  quarter.points.find(
+    (p) => p.period === String(+q.period.slice(0, 4) - 1) + q.period.slice(4),
+  );
+---
+
+<Layout title="Ríkisfjármál">
+  <a href={base}>← Lykiltölur</a>
+  <h1>Ríkisfjármál</h1>
+  <p>
+    Tekjur, gjöld og afkoma sem hlutfall af vergri landsframleiðslu (VLF). Hið
+    opinbera nær einnig til sveitarfélaga og almannatrygginga.
+  </p>
+  {[...group, quarter].some((x) => x.status !== "ok") && (
+    <em>Síðustu tiltæku gögn eru sýnd. Hluti tímaraða bíður uppfærslu.</em>
+  )}
+  <h2>
+    Hvernig stendur ríkissjóður? <a href={quarter.href}>Ársfjórðungar →</a>
+  </h2>
+  {q && (
+    <div class="summary">
+      <div>
+        <strong>{quarter.value}</strong>
+        <span>Afkoma · {dateLabel(q.period)}</span>
+      </div>
+      {prior && (
+        <>
+          <div>
+            <strong>{pct(prior.value)}</strong>
+            <span>Afkoma · {dateLabel(prior.period)}</span>
+          </div>
+          <div>
+            <strong>{signed(q.value - prior.value)}</strong>
+            <span>Breyting í prósentustigum</span>
+          </div>
+        </>
+      )}
+    </div>
+  )}
+  <p>
+    Ársfjórðungurinn er borinn saman við sama fjórðung fyrra árs vegna
+    árstíðarsveiflna. Neikvæð afkoma táknar halla og jákvæð afkoma afgang.
+  </p>
+  <h2>
+    Ríkissjóður og hið opinbera{" "}
+    <select id="fiscalYear" aria-label="Reikningsár">
+      {years.map((y) => (
+        <option>{y}</option>
+      ))}
+    </select>
+  </h2>
+  {years.map((y, i) => (
+    <div data-year={y} hidden={i !== 0}>
+      <table>
+        <thead>
+          <tr>
+            <th>Hlutfall af VLF</th>
+            <th>Ríkissjóður</th>
+            <th>Hið opinbera</th>
+          </tr>
+        </thead>
+        <tbody>
+          {[
+            ["revenue", "Tekjur"],
+            ["expense", "Gjöld"],
+            ["balance", "Afkoma"],
+          ].map(([key, title]) => (
+            <tr>
+              <td>{title}</td>
+              {["state", "public"]
+                .map((prefix) => byId[prefix + "_" + key])
+                .map((x) => (
+                  <td>
+                    <a href={x.href}>{pct(value(x, y))}</a>
+                  </td>
+                ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  ))}
+  <p class="period">
+    Birt afkoma Hagstofu getur vikið frá mismun námundaðra tekna og gjalda.
+    Smelltu á tölu fyrir tímaröð og niðurhal.
+  </p>
+  <h2>Tekjur og gjöld yfir tíma</h2>
+  <Chart item={byId.state_revenue} second="state_expense" group={group} />
+  <h2>Afkoma frá ári til árs</h2>
+  <Chart item={byId.state_balance} second="public_balance" group={group} />
+  <p>
+    Heimildir:{" "}
+    {[byId.state_balance, byId.public_balance, quarter].map((x) => (
+      <a href={x.url}>Hagstofa Íslands · {x.dataset} </a>
+    ))}
+  </p>
+</Layout>
+<script>
+  const year = document.querySelector<HTMLSelectElement>("#fiscalYear")!;
+  year.addEventListener("change", () =>
+    document
+      .querySelectorAll<HTMLElement>("[data-year]")
+      .forEach((el) => (el.hidden = el.dataset.year !== year.value)),
+  );
+</script>

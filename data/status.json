@@ -71,6 +71,172 @@
    "fetched_at": "2026-12-22T18:14:30+00:00",
    "last_period": "2026M11",
    "rows": 455
+  },
+  "public_balance": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:18:35+00:00",
+   "last_period": "2025",
+   "rows": 46
+  },
+  "public_expense": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:18:35+00:00",
+   "last_period": "2025",
+   "rows": 46
+  },
+  "public_revenue": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:18:35+00:00",
+   "last_period": "2025",
+   "rows": 46
+  },
+  "quarter_balance": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:18:35+00:00",
+   "last_period": "2026Q3",
+   "rows": 99
+  },
+  "state_balance": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:18:35+00:00",
+   "last_period": "2025",
+   "rows": 46
+  },
+  "state_expense": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:18:36+00:00",
+   "last_period": "2025",
+   "rows": 46
+  },
+  "state_revenue": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:18:36+00:00",
+   "last_period": "2025",
+   "rows": 46
+  },
+  "peer_growth_dk": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:22+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_growth_eu27_2020": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:22+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_growth_fi": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:22+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_growth_is": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:22+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_growth_no": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:22+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_growth_se": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:22+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_jobs_dk": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:23+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_jobs_eu27_2020": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:23+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_jobs_fi": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:23+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_jobs_is": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:23+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_jobs_no": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:23+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_jobs_se": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:23+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_prices_dk": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:24+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_prices_eu27_2020": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:24+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_prices_fi": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:24+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_prices_is": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:24+00:00",
+   "last_period": "2025",
+   "rows": 9
+  },
+  "peer_prices_no": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:24+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "peer_prices_se": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:19:24+00:00",
+   "last_period": "2025",
+   "rows": 16
+  },
+  "yield_real": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:21:22+00:00",
+   "last_period": "2026-12-21",
+   "rows": 1661
+  },
+  "yield_nominal": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:21:22+00:00",
+   "last_period": "2026-12-21",
+   "rows": 1452
+  },
+  "release_calendar": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T18:21:21.607340+00:00"
   }
  }
 }

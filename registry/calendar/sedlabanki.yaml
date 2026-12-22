@@ -11,3 +11,6 @@ releases:
     title: "Peningamál (Monetary Bulletin): forecast and macroeconomic analysis"
     rule: "Quarterly"
     url: "https://www.cb.is/monetary-policy/monetary-bulletin/"
+# Published MPC schedule, checked against the bank's list of events.
+schedule_url: https://sedlabanki.is/frettir-og-utgefid-efni/vidburdir/vidburdur/yfirlysingar-peningastefnunefndar-2027-11-17
+decisions: [2027-02-03, 2027-04-07, 2027-05-20, 2027-08-18, 2027-10-13, 2027-11-17]

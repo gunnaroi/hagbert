@@ -41,19 +41,24 @@ const vars = Object.entries({ ...brand.colors, ...brand.fonts })
         </a>
         <span class="stamp">{dateLabel(fetched)}</span>
         <nav>
-          {Object.entries(topics).map(([key, name]) => (
-            <details name="menu">
-              <summary>{name}</summary>
-              <div>
-                {series
-                  .filter((x) => x.area === key && x.href)
-                  .map((x) => (
-                    <a href={x.href}>{x.label}</a>
-                  ))}
-              </div>
-            </details>
-          ))}
-          <a href={base + "#samanburdur"}>Samanburður</a>
+          {Object.entries(topics)
+            .filter(([key]) => key !== "fiscal")
+            .map(([key, name]) => (
+              <details name="menu">
+                <summary>{name}</summary>
+                <div>
+                  {series
+                    .filter((x) => x.area === key && x.href && !x.peer)
+                    .map((x) => (
+                      <a href={x.href}>{x.label}</a>
+                    ))}
+                </div>
+              </details>
+            ))}
+          <a href={base + "rikisfjarmal/"}>Ríkisfjármál</a>
+          <a href={base + "lond/"}>Lönd</a>
+          <a href={base + "greining/"}>Greining</a>
+          <a href={base + "dagatal/"}>Dagatal</a>
           <a href={base + "um/"}>Um vefinn</a>
         </nav>
         <button id="search" aria-label="Leita að hagvísi">
@@ -102,9 +107,11 @@ const vars = Object.entries({ ...brand.colors, ...brand.fonts })
     <footer>
       <a href={base}>{site.name}</a> · {site.tagline}
       <br />
-      Heimildir: Hagstofa Íslands og Seðlabanki Íslands. Fyrirmynd vefsins er{" "}
-      <a href={credit.inspired_by_url}>{credit.inspired_by_name}</a> eftir Jason
-      Furman. Verkefnin eru óháð hvort öðru.
+      Heimildir: Hagstofa Íslands, Seðlabanki Íslands og Eurostat. Fyrirmynd
+      vefsins er <a href={credit.inspired_by_url}>
+        {credit.inspired_by_name}
+      </a>{" "}
+      eftir Jason Furman. Verkefnin eru óháð hvort öðru.
     </footer>
     <script>
       const dialog = document.querySelector("dialog")!;

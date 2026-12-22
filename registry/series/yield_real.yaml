@@ -1,0 +1,41 @@
+id: yield_real
+title: Raunvextir ríkisskuldabréfa til 10 ára
+short_title: Raunvextir til 10 ára
+area: money
+source:
+  agency: Seðlabanki Íslands
+  dataset: FLV
+  module: pipelines/sources/yields.py
+  kind: real
+  url: https://sedlabanki.is/library/gagnatorg/vextir/fastir-lanstimavextir-flv/FLV_til_birtingar.xlsx
+licence: unverified
+downloadable: false
+fetch: auto
+frequency: D
+unit: Ársvextir
+base_year: null
+seasonal_adjustment: none
+transforms:
+- level
+release:
+  calendar: sedlabanki
+  rule: Á viðskiptadögum
+  lag_days: 2
+validation:
+  range:
+  - -5
+  - 25
+  revision_alert: 5
+pages:
+- page: money
+  section: yields
+original: false
+step: false
+discontinued: null
+owner: gunnaroi
+verified_against:
+- url: https://sedlabanki.is/library/gagnatorg/vextir/fastir-lanstimavextir-flv/FLV_til_birtingar.xlsx
+  checked_on: '2026-12-22'
+  by: Codex
+notes: Reiknaðir par-vextir ríkisskuldabréfa til tíu ára. Eyður eru í gögnunum þegar
+  viðmiðunarbréf vantaði. Heimild og fyrirvarar eru í vaxtaskjali Seðlabankans.

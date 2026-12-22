@@ -1,15 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Chart from "../components/Chart.astro";
-import {
-  series,
-  byId,
-  number,
-  dateLabel,
-  base,
-  conventions,
-  site,
-} from "../data.js";
+import { series, byId, number, dateLabel, base, site } from "../data.js";
 function spark(x) {
   if (!x.latest) return "";
   const start = new Date(x.latest.date);
@@ -26,89 +18,10 @@ function spark(x) {
     )
     .join(" ");
 }
-const target = number(conventions.inflation_target) + "%";
-function movement(id, noun, up, down, flat) {
-  const points = byId[id].points;
-  if (points.length < 2) return "";
-  const change = Number(
-    (
-      Number(points.at(-1).value.toFixed(1)) -
-      Number(points.at(-2).value.toFixed(1))
-    ).toFixed(1),
-  );
-  return (
-    noun +
-    " " +
-    (change === 0
-      ? flat
-      : (change > 0 ? up : down) +
-        " um " +
-        number(Math.abs(change)) +
-        " prósentustig") +
-    " frá fyrri mánuði. "
-  );
-}
-function growth(id, noun) {
-  const value = byId[id].latest?.value;
-  if (value == null) return "";
-  return (
-    noun +
-    " " +
-    (value === 0
-      ? "stóð í stað"
-      : (value > 0 ? "jókst" : "dróst saman") +
-        " um " +
-        number(Math.abs(value)) +
-        "%") +
-    " milli ára. "
-  );
-}
-const questions = [
-  [
-    "Hvernig þróast verðbólgan?",
-    ["cpi_headline", "cpi_ex_housing"],
-    movement("cpi_headline", "Verðbólga", "jókst", "minnkaði", "var óbreytt") +
-      "Verðbólgumarkmið Seðlabankans er " +
-      target +
-      ".",
-  ],
-  [
-    "Hvernig gengur á vinnumarkaði?",
-    ["unemployment", "participation"],
-    movement(
-      "unemployment",
-      "Atvinnuleysi",
-      "jókst",
-      "minnkaði",
-      "var óbreytt",
-    ) + "Hlutfallið miðast við þá sem eru á vinnumarkaði.",
-  ],
-  [
-    "Hvernig breytist eftirspurnin?",
-    ["gdp", "consumption", "investment"],
-    growth("consumption", "Einkaneysla") + growth("investment", "Fjárfesting"),
-  ],
-  [
-    "Halda launin í við verðlag?",
-    ["wages", "real_wages"],
-    growth("real_wages", "Kaupmáttur launa") +
-      "Kaupmáttur eykst þegar laun hækka hraðar en verðlag.",
-  ],
-];
+import Question from "../components/Question.astro";
+import { questions } from "../analysis.js";
+import { upcoming, calendar } from "../calendar.js";
 const latestDate = (x) => dateLabel(x.latest?.period);
-const previous = (x) => x.points.at(-2);
-const available = questions.filter(([, ids]) =>
-  ids.every((id) => {
-    const item = byId[id],
-      first = byId[ids[0]];
-    return (
-      item?.latest &&
-      item.status === "ok" &&
-      item.latest.period === first.latest.period &&
-      previous(item)?.period === previous(first)?.period
-    );
-  }),
-);
 ---
 
 <Layout title={site.tagline}>
@@ -117,54 +30,55 @@ const available = questions.filter(([, ids]) =>
     Lykiltölur <a href={base + "um/"}>Heimildir og aðferðir →</a>
   </h2>
   <section class="grid">
-    {series.map((x) => (
-      <a class="stat" href={x.href} title={x.label + " · " + x.unit}>
-        <span class="name">{x.name}</span>
-        <strong>{x.value}</strong>
-        <span class="period">
-          {latestDate(x)} {x.status === "stale" && <em>Óuppfært</em>}
-        </span>
-        <svg viewBox="0 0 140 32" preserveAspectRatio="none" aria-hidden="true">
-          <polyline
-            points={spark(x)}
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            vector-effect="non-scaling-stroke"
-          />
-        </svg>
-      </a>
-    ))}
+    {series
+      .filter((x) => x.home)
+      .map((x) => (
+        <a class="stat" href={x.href} title={x.label + " · " + x.unit}>
+          <span class="name">{x.name}</span>
+          <strong>{x.value}</strong>
+          <span class="period">
+            {latestDate(x)} {x.status === "stale" && <em>Óuppfært</em>}
+          </span>
+          <svg
+            viewBox="0 0 140 32"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <polyline
+              points={spark(x)}
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              vector-effect="non-scaling-stroke"
+            />
+          </svg>
+        </a>
+      ))}
   </section>
   <div class="legend">
     Línur sýna þróun síðustu þriggja ára á eigin kvarða. Breytingar eru milli
     ára. Atvinnuleysi og atvinnuþátttaka eru árstíðaleiðrétt.
   </div>
+  <div class="next">
+    <a href={base + "dagatal/"}>
+      {calendar.stale ? "Síðasta dagatal" : "Á döfinni"} →
+    </a>
+    {upcoming
+      .filter((e) => e.confirmed)
+      .slice(0, 2)
+      .map((e) => (
+        <span>
+          {dateLabel(e.date)} · {e.title}
+        </span>
+      ))}
+  </div>
   <h2>
-    {available.length === 4
-      ? "Hagkerfið í fjórum spurningum"
-      : "Þróun hagkerfisins"}
+    Hagkerfið í fjórum spurningum{" "}
+    <a href={base + "greining/"}>Ítarleg greining →</a>
   </h2>
   <section class="questions">
-    {available.map(([title, ids, note]) => (
-      <article>
-        <h3>{title}</h3>
-        <div class="row hint">
-          <span>Hagvísir</span>
-          <span>{latestDate(byId[ids[0]])}</span>
-          <span>{dateLabel(previous(byId[ids[0]])?.period)}</span>
-        </div>
-        {ids
-          .map((id) => byId[id])
-          .map((x) => (
-            <a class="row" href={x.href}>
-              <span>{x.label}</span>
-              <b>{x.value}</b>
-              <span>{previous(x) ? number(previous(x).value) + "%" : "—"}</span>
-            </a>
-          ))}
-        <p>{note}</p>
-      </article>
+    {questions.map((q) => (
+      <Question q={q} />
     ))}
   </section>
   <h2 id="samanburdur">Samanburður hagvísa</h2>

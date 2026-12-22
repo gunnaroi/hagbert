@@ -1,0 +1,60 @@
+{
+ "id": "peer_prices_dk",
+ "title": "Verðbólga · Danmörk",
+ "short_title": "Verðbólga · Danmörk",
+ "area": "inflation",
+ "source": {
+  "agency": "Eurostat",
+  "module": "pipelines/sources/eurostat.py",
+  "dataset": "prc_hicp_ainr",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_ainr/default/table?lang=en",
+  "filters": {
+   "unit": "RCH_A_AVG",
+   "coicop18": "TOTAL"
+  },
+  "geo": "DK"
+ },
+ "licence": "CC-BY-4.0",
+ "downloadable": true,
+ "fetch": "auto",
+ "frequency": "A",
+ "unit": "Ársbreyting meðaltals",
+ "seasonal_adjustment": "none",
+ "transforms": [
+  "level"
+ ],
+ "release": {
+  "calendar": "none",
+  "rule": "Samkvæmt birtingaráætlun útgefanda",
+  "lag_days": 365
+ },
+ "validation": {
+  "range": [
+   -100,
+   200
+  ],
+  "revision_alert": 2
+ },
+ "pages": [
+  {
+   "page": "peers",
+   "section": "peer_prices_dk"
+  }
+ ],
+ "original": false,
+ "step": false,
+ "owner": "gunnaroi",
+ "verified_against": [
+  {
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_ainr/default/table?lang=en",
+   "checked_on": "2026-12-22",
+   "by": "Codex"
+  }
+ ],
+ "notes": "Breyting á ársmeðaltali samræmdrar vísitölu neysluverðs (HICP).",
+ "peer": "prices",
+ "country": "Danmörk",
+ "fetched_at": "2026-12-22T18:19:24+00:00",
+ "rows": 16,
+ "last_period": "2025"
+}

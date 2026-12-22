@@ -39,10 +39,17 @@ def main() -> None:
 
     registry = core.load_registry(root)
     status = core.read_status(root).get("series", {})
+    path = root / "data/calendar.json"
+    calendar = json.loads(path.read_text()) if path.exists() else {"events": [], "urls": {}}
+    calendar["stale"] = status.get("release_calendar", {}).get("status") != "ok"
+    (out / "calendar.json").write_text(json.dumps(calendar, ensure_ascii=False), encoding="utf8")
     index = []
     for sid, spec in sorted(registry.items()):
         entry = {
             "id": sid,
+            "peer": spec.get("peer"),
+            "country": spec.get("country"),
+            "home": any(p["page"] == "home" for p in spec["pages"]) or sid == "cpi_ex_housing",
             "url": spec["source"]["url"],
             "dataset": spec["source"].get("dataset"),
             "notes": spec.get("notes"),
@@ -61,7 +68,7 @@ def main() -> None:
         }
         csv = root / "data" / "series" / f"{sid}.csv"
         if csv.exists():
-            df = pd.read_csv(csv)
+            df = pd.read_csv(csv, dtype={"period": str}, keep_default_na=False)
             entry["rows"] = int(len(df))
             entry["last_period"] = str(df.iloc[-1]["period"])
             entry["last_value"] = float(df.iloc[-1]["value"])
