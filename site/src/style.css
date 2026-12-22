@@ -841,3 +841,26 @@ nav details div {
     padding: 12px;
   }
 }
+
+.trend-options, .trend-options label, .stat .period {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+.trend-options {
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 6px 18px;
+}
+.trend-options label { cursor: pointer; }
+.trend-options input { margin: 0; accent-color: var(--link); }
+.stat .period { justify-content: space-between; column-gap: 4px; font-size: 11.5px; }
+.delta { font-weight: 720; white-space: nowrap; }
+.delta.up { color: #147339; }
+.delta.down { color: #bb211c; }
+.trend-options:not(:has([value="ytd"]:checked)) + .grid .ytd,
+.trend-options:has([value="ytd"]:checked) + .grid .yoy {
+  display: none;
+}

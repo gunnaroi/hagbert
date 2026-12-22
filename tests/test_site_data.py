@@ -28,8 +28,10 @@ def test_build_keeps_raw_values_and_obeys_download_flag(tmp_path, monkeypatch, d
     folder.mkdir(parents=True)
     csv = folder/"cpi_headline.csv"
     csv.write_text("date,period,value\n2020-01-01,2020M01,200\n2021-01-01,2021M01,210\n")
-    site_data.main()
     out = tmp_path/"site/public/data/series"
+    out.mkdir(parents=True)
+    (out/csv.name).write_text("previous build")
+    site_data.main()
     payload = json.loads((out/"cpi_headline.json").read_text())
     assert payload["data"][-1]["value"] == 210
     assert payload["annual"][-1]["value"] == 5

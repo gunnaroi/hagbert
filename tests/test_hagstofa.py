@@ -77,3 +77,46 @@ def test_fetch_shapes_frame(monkeypatch):
     assert df["period"].tolist() == ["2026M09", "2026M10"]
     assert df["date"].tolist() == ["2026-09-01", "2026-10-01"]
     assert pd.to_numeric(df["value"]).tolist() == [700.1, 710.5]
+
+
+def test_home_selections_offline(monkeypatch):
+    from pipelines import core
+
+    registry = core.load_registry()
+    cases = [
+        (name, "THJ01601", {"Mælikvarði": ["2"], "Skipting": [code]})
+        for name, code in [("gdp", "14"), ("consumption", "0"), ("investment", "2"),
+                           ("exports", "8"), ("imports", "11")]
+    ] + [
+        ("unemployment", "VIN00002", {"Kyn/aldur": ["0"], "Eining": ["7"]}),
+        ("participation", "VIN00002", {"Kyn/aldur": ["0"], "Eining": ["6"]}),
+        ("wages", "LAU04000", {"Eining": ["index"]}),
+        ("real_wages", "LAU04800", {}),
+    ]
+    for name, table, filters in cases:
+        quarterly = table == "THJ01601"
+        time = "Ársfjórðungur" if quarterly else "Mánuður"
+        periods = ["2025Q4", "2026Q1"] if quarterly else ["2025M10", "2026M01"]
+        dims = {time: periods, **filters}
+
+        def metadata(self, path):
+            assert path.endswith("/" + table + ".px")
+            return {"variables": [{"code": k, "values": v} for k, v in dims.items()]}
+
+        def query(self, path, selection):
+            assert selection == dims
+            return {
+                "class": "dataset", "version": "2.0", "id": list(dims),
+                "size": [len(v) for v in dims.values()],
+                "dimension": {k: {"label": k, "category": {
+                    "index": {code: i for i, code in enumerate(v)},
+                    "label": {code: code for code in v}}} for k, v in dims.items()},
+                "value": [3.25, 4.5],
+            }
+
+        monkeypatch.setattr(hagstofa.PxWeb, "table_meta", metadata)
+        monkeypatch.setattr(hagstofa.PxWeb, "query", query)
+        frame = hagstofa.fetch(registry[name])
+        assert frame.period.tolist() == periods
+        assert frame.date.tolist() == ["2025-10-01", "2026-01-01"]
+        assert frame.value.tolist() == [3.25, 4.5]

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  rateDelta,
   shifted,
   change,
   between,
@@ -59,4 +60,17 @@ test("quadrant averages exactly three months of annual changes", () => {
     [1, 2, 3, 4].map((n) => ({ period: "2026M0" + n, value: n })),
   );
   assert.deepEqual(output, [{ period: "2026Q1", x: 3, y: 2 }]);
+});
+
+test("rate differences compare calendar periods, including negative growth", () => {
+  const rows = [{period:"2025Q3",value:2},{period:"2025Q4",value:-2.5},{period:"2026Q3",value:-4.2}];
+  assert.equal(rateDelta(rows).text, "−6,2");
+  assert.equal(rateDelta(rows,true).text, "−1,7");
+  assert.equal(rateDelta(rows.slice(1)), null);
+  assert.equal(rateDelta([{period:"2025M12",value:3.04},{period:"2026M12",value:3}]).text, "0,0");
+});
+test("policy rates use the last effective date at the cutoff", () => {
+  const rows = [{period:"2025-12-19",value:7},{period:"2025-12-30",value:7.25},{period:"2026-12-21",value:8}];
+  assert.equal(rateDelta(rows).text, "+1,00");
+  assert.equal(rateDelta(rows,true).text, "+0,75");
 });

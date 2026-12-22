@@ -93,3 +93,23 @@ export function quarters(activity, prices) {
     ];
   });
 }
+
+// Compare the displayed rates, including annual growth rates, in percentage points.
+export function rateDelta(points, ytd = false) {
+  const end = points.at(-1);
+  if (!end) return null;
+  const year = Number(end.period.slice(0, 4)) - 1;
+  const daily = end.period[4] === "-";
+  const suffix = ytd
+    ? daily ? "-12-31" : end.period[4] === "Q" ? "Q4" : "M12"
+    : end.period.slice(4);
+  const target = year + suffix;
+  // A policy rate remains in effect over weekends and holidays.
+  const start = points.findLast((p) =>
+    daily ? p.period <= target : p.period === target,
+  );
+  if (!start) return null;
+  const places = daily ? 2 : 1;
+  const delta = Number((end.value - start.value).toFixed(places)) || 0;
+  return { period: start.period, value: delta, text: format(delta, places, true) };
+}
