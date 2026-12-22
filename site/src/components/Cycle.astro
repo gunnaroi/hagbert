@@ -1,6 +1,6 @@
 ---
 import { base, byId, conventions, dateLabel } from "../data.js";
-import { quarters } from "../tools.js";
+import { quarters, format } from "../tools.js";
 const observations = quarters(byId.gdp.points, byId.cpi_headline.points);
 ---
 
@@ -23,17 +23,40 @@ const observations = quarters(byId.gdp.points, byId.cpi_headline.points);
     </h2>
     <div class="cycle-body">
       <svg
-        viewBox="0 0 480 300"
+        viewBox="0 0 400 326"
         role="img"
         aria-label="Hagvöxtur á láréttum ás og verðbólga á lóðréttum ás"
-      ></svg>
+      >
+        <rect x="40" y="26" width="174" height="128" fill="#fce2e3" />
+        <rect x="214" y="26" width="174" height="128" fill="#fff0cd" />
+        <rect x="40" y="154" width="174" height="128" fill="#e2edfc" />
+        <rect x="214" y="154" width="174" height="128" fill="#d9f4e8" />
+        <path d="M214 26V282 M40 154H388" stroke="var(--muted)" stroke-dasharray="4 3" />
+        <text x="40" y="16">Verðbólga (%)</text>
+        <text x="214" y="323" text-anchor="middle">Hagvöxtur (%)</text>
+        <g text-anchor="middle" class="cycle-labels">
+          {["Samdráttur", "Hagvöxtur"].map((growth, i) =>
+            ["mikil verðbólga", "lítil verðbólga"].map((prices, j) => (
+              <text x={127 + i * 174} y={46 + j * 210}>
+                {growth}
+                <tspan x={127 + i * 174} dy="17">og {prices}</tspan>
+              </text>
+            ))
+          )}
+        </g>
+        <g class="cycle-data"></g>
+      </svg>
       <div>
-        <div aria-live="polite" class="cycle-values"></div>
-        <p>
-          Línan tengir allt að átta ársfjórðunga. Appelsínuguli punkturinn sýnir
-          valið tímabil. Viðmiðin eru enginn hagvöxtur og verðbólgumarkmið
-          Seðlabankans.
-        </p>
+        <div aria-live="polite">
+          <h3 class="cycle-state"></h3>
+          <div class="cycle-values"></div>
+        </div>
+        <p>Appelsínuguli punkturinn sýnir valinn ársfjórðung. Lóðrétta línan
+          skilur á milli samdráttar og hagvaxtar. Lárétta línan sýnir
+          {format(conventions.inflation_target)}% verðbólgumarkmið Seðlabankans.</p>
+        <label class="cycle-toggle">
+          <input type="checkbox" /> Sýna fyrri ársfjórðunga
+        </label>
         <p class="period">
           Hagvöxtur miðast við sama fjórðung fyrra árs. Verðbólga er meðaltal
           þriggja mánaðarlegra ársbreytinga vísitölu neysluverðs.
@@ -55,71 +78,38 @@ const observations = quarters(byId.gdp.points, byId.cpi_headline.points);
     const target = Number(panel.dataset.target);
     const select = panel.querySelector("select")!;
     const svg = panel.querySelector("svg")!;
+    const history = panel.querySelector("input")!;
     function update() {
       const end = observations.findIndex((p) => p.period === select.value);
       const recent = observations.slice(Math.max(0, end - 7), end + 1);
       const current = recent.at(-1);
-      const extent = Math.max(
-        4,
-        Math.ceil(Math.max(...recent.map((p) => Math.abs(p.x))) + 0.5),
-      );
-      const top = Math.ceil(
-        Math.max(target + 1, ...recent.map((p) => p.y)) + 0.5,
-      );
-      const low = Math.floor(Math.min(0, ...recent.map((p) => p.y)) - 0.5);
-      const x = (v) => 249 + (v / extent) * 199,
-        y = (v) => 254 - ((v - low) / (top - low)) * 218;
-      let content =
-        '<text x="33" y="16">Verðbólga (%)</text><text x="249" y="297" text-anchor="middle">Hagvöxtur (%)</text>';
-      for (let i = 0; i <= 4; i++) {
-        const gx = (extent * (i - 2)) / 2;
-        content +=
-          '<path stroke="var(--border)" d="M' +
-          x(gx) +
-          ' 30V255"/><text x="' +
-          x(gx) +
-          '" y="274" text-anchor="middle">' +
-          format(gx, gx % 1 ? 1 : 0) +
-          "</text>";
+      history.disabled = !end;
+      // Keep both axes fixed when toggling history. Reserve the outer bands for labels.
+      const width = Math.max(4, Math.ceil(Math.max(...recent.map(p => Math.abs(p.x))) + 0.5));
+      const height = Math.max(3, Math.ceil(Math.max(...recent.map(p => Math.abs(p.y - target))) * 1.85));
+      const x = v => 214 + (v / width) * 174;
+      const y = v => 154 - ((v - target) / height) * 128;
+      let content = "";
+      for (const v of [-width, -width/2, 0, width/2, width]) {
+        content += `<text x="${x(v)}" y="300" text-anchor="middle">${format(v, v % 1 ? 1 : 0)}</text>`;
       }
-      for (const v of [low, target, top]) {
-        content +=
-          '<path stroke="var(--border)" d="M50 ' +
-          y(v) +
-          'H448"/><text x="40" y="' +
-          (y(v) + 4) +
-          '" text-anchor="end">' +
-          format(v, v % 1 ? 1 : 0) +
-          "</text>";
+      for (const v of [target - height, target, target + height]) {
+        content += `<text x="35" y="${y(v)+4}" text-anchor="end">${format(v)}</text>`;
       }
-      content +=
-        '<path d="M249 30V255 M50 ' +
-        y(target) +
-        'H448" stroke="var(--muted)" stroke-dasharray="5 3"/>';
-      content +=
-        '<polyline stroke="var(--link)" stroke-width="2" fill="none" points="' +
-        recent.map((p) => x(p.x) + "," + y(p.y)).join(" ") +
-        '"/>';
-      recent.forEach((p, i) => {
-        const last = i === recent.length - 1;
-        content +=
-          '<circle cx="' +
-          x(p.x) +
-          '" cy="' +
-          y(p.y) +
-          '" r="' +
-          (last ? 7 : 4) +
-          '" stroke="var(--paper)" fill="var(--' +
-          (last ? "accent" : "link") +
-          ')"><title>' +
-          p.period +
-          " · " +
-          format(p.x) +
-          "% / " +
-          format(p.y) +
-          "%</title></circle>";
-      });
-      svg.innerHTML = content;
+      for (const p of history.checked ? recent : [current]) {
+        const active = p === current;
+        content += `<circle cx="${x(p.x)}" cy="${y(p.y)}" r="${active ? 8 : 4}"
+          stroke="var(--paper)" stroke-width="${active ? 2 : 1}"
+          fill="var(--${active ? 'accent' : 'link'})">
+          <title>${p.period} · ${format(p.x)}% / ${format(p.y)}%</title></circle>`;
+      }
+      svg.querySelector(".cycle-data")!.innerHTML = content;
+      const growth = current.x < 0 ? "Samdráttur" : current.x > 0 ? "Hagvöxtur" : "Enginn hagvöxtur";
+      const prices = current.y > target ? "mikil verðbólga" : current.y < target ? "lítil verðbólga" : "verðbólga við markmið";
+      const state = growth + " og " + prices;
+      panel.querySelector(".cycle-state")!.textContent = state;
+      svg.setAttribute("aria-label", select.selectedOptions[0].text + " · " + state +
+        " · Hagvöxtur " + format(current.x) + "% · Verðbólga " + format(current.y) + "%");
       panel.querySelector(".cycle-values")!.innerHTML =
         "<div>Hagvöxtur<strong>" +
         format(current.x) +
@@ -127,6 +117,7 @@ const observations = quarters(byId.gdp.points, byId.cpi_headline.points);
         format(current.y) +
         "%</strong></div>";
     }
+    history.onchange = update;
     select.onchange = update;
     update();
   }

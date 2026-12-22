@@ -864,3 +864,26 @@ nav details div {
 .trend-options:has([value="ytd"]:checked) + .grid .yoy {
   display: none;
 }
+
+.cycle-labels {
+  fill: var(--text);
+  font-weight: 700;
+  font-size: 14px;
+}
+.cycle-labels tspan { font-weight: 500; }
+.cycle-state { margin: 0 0 14px; font-size: 21px; }
+.cycle-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cycle-toggle input { margin: 0; accent-color: var(--link); }
+.cycle-toggle input { width: 16px; height: 16px; flex: none; }
+.cycle h2 select { max-width: 100%; min-width: 150px; }
+@media (max-width: 480px) {
+  .cycle-labels { font-size: 15px; }
+  .cycle h2 { gap: 8px; }
+}

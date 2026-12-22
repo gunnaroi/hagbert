@@ -130,6 +130,9 @@ uses one percentage axis, dates each period at its start and draws policy rates 
   ratio by raising it to 12/n. Do not infer missing months or annualize a
   series that is already a rate. The home plot uses quarterly GDP and the
   arithmetic mean of the three monthly year-on-year CPI rates for that quarter.
+  Four labeled regions split at zero growth and the configured inflation target.
+  The orange dot marks the selected quarter. Optional blue dots show up to seven
+  prior observations without connecting lines. Both views use the same scale.
 - FLV par yields use the 3, 5 and 10 year columns. Use only dates in both
   nominal and indexed series within the chosen window. CSV export remains off.
   The purchasing power calculator uses headline CPI. The trend tool extends
