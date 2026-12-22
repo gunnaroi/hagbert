@@ -12,3 +12,4 @@ site/public/data/*.json
 site/public/data/series/
 node_modules/
 .DS_Store
+site/public/data/mark.svg

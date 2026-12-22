@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { series, base, dateLabel } from "../data.js";
+---
+
+<Layout title="Um vefinn">
+  <a href={base}>← Lykiltölur</a>
+  <h1>Heimildir og aðferðir</h1>
+  <p>
+    Vefurinn tekur saman opinberar hagtölur um íslenskt efnahagslíf. Gögn eru
+    sótt daglega. Tímabilið við hverja tölu sýnir hvaða tíma hún lýsir.
+    Dagsetning söfnunar getur verið síðar.
+  </p>
+  <p>
+    Ársbreyting vísitölu er reiknuð sem hlutfall af vísitölu sama mánaðar árið
+    áður, að frádregnum einum og margfaldað með hundraði. Niðurstöður geta vikið
+    frá birtum breytingum vegna námundunar. Magnbreytingar þjóðhagsreikninga og
+    árstíðaleiðrétt hlutföll vinnumarkaðarins koma beint frá Hagstofunni.
+  </p>
+  <p>
+    Á samanburðarritum eru ársfjórðungar og mánuðir merktir við upphaf tímabils.
+    Bendillinn sýnir síðasta gildi hvorrar raðar fram að völdum tíma ásamt
+    tímabili þess. Heimildir geta endurskoðað eldri tölur.
+  </p>
+  <h2>Staða tímaraða</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Hagvísir</th>
+        <th>Gagnatafla</th>
+        <th>Sótt</th>
+      </tr>
+    </thead>
+    <tbody>
+      {series.map((x) => (
+        <tr>
+          <td>
+            <a href={x.href}>{x.label}</a>
+            {x.status !== "ok" && <em> · Bíður uppfærslu</em>}
+          </td>
+          <td>
+            <a href={x.url}>
+              {x.dataset.match(/[A-Z]{3}\d{5}/)?.[0] || x.dataset}
+            </a>
+          </td>
+          <td>{dateLabel(x.fetched_at?.slice(0, 10))}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Layout>

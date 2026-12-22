@@ -17,6 +17,60 @@
    "fetched_at": "2026-12-22T17:55:08+00:00",
    "last_period": "2026-12-22",
    "rows": 4992
+  },
+  "gdp": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T17:59:54+00:00",
+   "last_period": "2026Q3",
+   "rows": 127
+  },
+  "consumption": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T17:59:54+00:00",
+   "last_period": "2026Q3",
+   "rows": 127
+  },
+  "investment": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T17:59:55+00:00",
+   "last_period": "2026Q3",
+   "rows": 127
+  },
+  "exports": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T17:59:55+00:00",
+   "last_period": "2026Q3",
+   "rows": 127
+  },
+  "imports": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T17:59:55+00:00",
+   "last_period": "2026Q3",
+   "rows": 127
+  },
+  "unemployment": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T17:59:55+00:00",
+   "last_period": "2026M11",
+   "rows": 287
+  },
+  "participation": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T17:59:55+00:00",
+   "last_period": "2026M11",
+   "rows": 287
+  },
+  "wages": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T17:59:55+00:00",
+   "last_period": "2026M11",
+   "rows": 455
+  },
+  "real_wages": {
+   "status": "ok",
+   "fetched_at": "2026-12-22T17:59:56+00:00",
+   "last_period": "2026M11",
+   "rows": 455
   }
  }
 }

@@ -1,24 +1,172 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import siteJson from "../../public/data/site.json";
-import indexJson from "../../public/data/index.json";
-
-const site = siteJson.site;
-const credit = siteJson.credit;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const statusText = { ok: "Uppfært", stale: "Uppfærsla mistókst", pending: "Bíður uppfærslu" };
-const tagline = site.language === "is" ? site.tagline : site.tagline_en;
+import Chart from "../components/Chart.astro";
+import {
+  series,
+  byId,
+  number,
+  dateLabel,
+  base,
+  conventions,
+  site,
+} from "../data.js";
+function spark(x) {
+  if (!x.latest) return "";
+  const start = new Date(x.latest.date);
+  start.setUTCFullYear(start.getUTCFullYear() - 3);
+  const data = x.points.filter((r) => Date.parse(r.date) >= +start);
+  const v = data.map((r) => r.value),
+    min = Math.min(...v),
+    span = Math.max(...v) - min || 1;
+  return v
+    .map((n, i) =>
+      [(i * 140) / (v.length - 1 || 1), 28 - ((n - min) * 24) / span]
+        .map((n) => n.toFixed(1))
+        .join(","),
+    )
+    .join(" ");
+}
+const target = number(conventions.inflation_target) + "%";
+function movement(id, noun, up, down, flat) {
+  const points = byId[id].points;
+  if (points.length < 2) return "";
+  const change = Number(
+    (
+      Number(points.at(-1).value.toFixed(1)) -
+      Number(points.at(-2).value.toFixed(1))
+    ).toFixed(1),
+  );
+  return (
+    noun +
+    " " +
+    (change === 0
+      ? flat
+      : (change > 0 ? up : down) +
+        " um " +
+        number(Math.abs(change)) +
+        " prósentustig") +
+    " frá fyrri mánuði. "
+  );
+}
+function growth(id, noun) {
+  const value = byId[id].latest?.value;
+  if (value == null) return "";
+  return (
+    noun +
+    " " +
+    (value === 0
+      ? "stóð í stað"
+      : (value > 0 ? "jókst" : "dróst saman") +
+        " um " +
+        number(Math.abs(value)) +
+        "%") +
+    " milli ára. "
+  );
+}
+const questions = [
+  [
+    "Hvernig þróast verðbólgan?",
+    ["cpi_headline", "cpi_ex_housing"],
+    movement("cpi_headline", "Verðbólga", "jókst", "minnkaði", "var óbreytt") +
+      "Verðbólgumarkmið Seðlabankans er " +
+      target +
+      ".",
+  ],
+  [
+    "Hvernig gengur á vinnumarkaði?",
+    ["unemployment", "participation"],
+    movement(
+      "unemployment",
+      "Atvinnuleysi",
+      "jókst",
+      "minnkaði",
+      "var óbreytt",
+    ) + "Hlutfallið miðast við þá sem eru á vinnumarkaði.",
+  ],
+  [
+    "Hvernig breytist eftirspurnin?",
+    ["gdp", "consumption", "investment"],
+    growth("consumption", "Einkaneysla") + growth("investment", "Fjárfesting"),
+  ],
+  [
+    "Halda launin í við verðlag?",
+    ["wages", "real_wages"],
+    growth("real_wages", "Kaupmáttur launa") +
+      "Kaupmáttur eykst þegar laun hækka hraðar en verðlag.",
+  ],
+];
+const latestDate = (x) => dateLabel(x.latest?.period);
+const previous = (x) => x.points.at(-2);
+const available = questions.filter(([, ids]) =>
+  ids.every((id) => {
+    const item = byId[id],
+      first = byId[ids[0]];
+    return (
+      item?.latest &&
+      item.status === "ok" &&
+      item.latest.period === first.latest.period &&
+      previous(item)?.period === previous(first)?.period
+    );
+  }),
+);
 ---
-<Layout title={site.name} siteName={site.name} tagline={tagline}>
-  <p>{site.description}</p>
-  <p class="muted">{credit.inspired_by_text}</p>
-  <div class="cards">
-    {indexJson.series.map((x) => (
-      <a class="card" href={x.rows ? `${base}series/${x.id}/` : undefined}>
-        <div>{x.title}</div>
-        <div class="v">{x.last_value !== undefined ? x.last_value : "—"}</div>
-        <div class="muted">{x.unit} · {x.last_period ?? "Engin gögn enn"} · {statusText[x.status] ?? x.status}</div>
+
+<Layout title={site.tagline}>
+  <h1 class="sr">{site.tagline}</h1>
+  <h2>
+    Lykiltölur <a href={base + "um/"}>Heimildir og aðferðir →</a>
+  </h2>
+  <section class="grid">
+    {series.map((x) => (
+      <a class="stat" href={x.href} title={x.label + " · " + x.unit}>
+        <span class="name">{x.name}</span>
+        <strong>{x.value}</strong>
+        <span class="period">
+          {latestDate(x)} {x.status === "stale" && <em>Óuppfært</em>}
+        </span>
+        <svg viewBox="0 0 140 32" preserveAspectRatio="none" aria-hidden="true">
+          <polyline
+            points={spark(x)}
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            vector-effect="non-scaling-stroke"
+          />
+        </svg>
       </a>
     ))}
+  </section>
+  <div class="legend">
+    Línur sýna þróun síðustu þriggja ára á eigin kvarða. Breytingar eru milli
+    ára. Atvinnuleysi og atvinnuþátttaka eru árstíðaleiðrétt.
   </div>
+  <h2>
+    {available.length === 4
+      ? "Hagkerfið í fjórum spurningum"
+      : "Þróun hagkerfisins"}
+  </h2>
+  <section class="questions">
+    {available.map(([title, ids, note]) => (
+      <article>
+        <h3>{title}</h3>
+        <div class="row hint">
+          <span>Hagvísir</span>
+          <span>{latestDate(byId[ids[0]])}</span>
+          <span>{dateLabel(previous(byId[ids[0]])?.period)}</span>
+        </div>
+        {ids
+          .map((id) => byId[id])
+          .map((x) => (
+            <a class="row" href={x.href}>
+              <span>{x.label}</span>
+              <b>{x.value}</b>
+              <span>{previous(x) ? number(previous(x).value) + "%" : "—"}</span>
+            </a>
+          ))}
+        <p>{note}</p>
+      </article>
+    ))}
+  </section>
+  <h2 id="samanburdur">Samanburður hagvísa</h2>
+  <Chart />
 </Layout>

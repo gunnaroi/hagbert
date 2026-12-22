@@ -1,32 +1,83 @@
 ---
-import indexJson from "../../../public/data/index.json";
-import { readFileSync } from "node:fs";
 import Layout from "../../layouts/Layout.astro";
-
+import Chart from "../../components/Chart.astro";
+import { series, base, number, dateLabel, topics } from "../../data.js";
 export function getStaticPaths() {
-  return indexJson.series
-    .filter((series) => series.rows > 0)
-    .map(({ id, status, agency }) => ({ params: { id }, props: { status, agency } }));
+  return series
+    .filter((x) => x.rows)
+    .map((item) => ({ params: { id: item.id }, props: { item } }));
 }
-
-const { status, agency } = Astro.props;
-const { id } = Astro.params;
-const series = JSON.parse(
-  readFileSync(new URL(`../../../public/data/series/${id}.json`, import.meta.url), "utf-8")
+const { item: x } = Astro.props;
+const notes = {
+  cpi_headline:
+    "Verðbólga er hér tólf mánaða breyting vísitölu neysluverðs. Vísitalan sjálf miðast við maí 1988 = 100.",
+  cpi_ex_housing:
+    "Tólf mánaða breyting vísitölu neysluverðs án húsnæðiskostnaðar.",
+  policy_rate:
+    "Meginvextir Seðlabanka Íslands eru vextir á sjö daga bundnum innlánum.",
+};
+const related = series.filter(
+  (y) => x.id !== y.id && y.href && x.area === y.area,
 );
-const site = JSON.parse(
-  readFileSync(new URL("../../../public/data/site.json", import.meta.url), "utf-8")
-);
-const rows = series.data.slice(-24);
 ---
-<Layout title={`${series.title} — ${site.site.name}`} siteName={site.site.name} tagline={site.site.tagline}>
-  <h1>{series.title}</h1>
-  <p class="muted">{series.unit} · {series.frequency} · {agency}</p>
-  {status === "stale" && <p>Uppfærsla mistókst. Hér eru síðustu tiltæku gögn.</p>}
+
+<Layout title={x.label}>
+  <a href={base}>← Lykiltölur</a>
+  <h1>{x.label}</h1>
+  <div class="hero">
+    <strong>{x.value}</strong> {x.unit} · {dateLabel(x.latest?.period)}
+  </div>
+  {x.status === "stale" && (
+    <em>Uppfærsla mistókst. Síðustu tiltæku gögn eru sýnd.</em>
+  )}
+  <Chart item={x} />
+  <p>{notes[x.id] || x.notes}</p>
+  <p>
+    Heimild:{" "}
+    <a href={x.url}>
+      {x.agency.split(" (")[0]} · {x.source ?? x.dataset}
+    </a>{" "}
+    · {x.licence} · Sótt {dateLabel(x.fetched_at?.slice(0, 10))}
+  </p>
+  <h2>
+    Nýjustu tölur{" "}
+    {x.downloadable && (
+      <a download href={base + "data/series/" + x.id + ".csv"}>
+        Sækja frumgögn (CSV) ↓
+      </a>
+    )}
+  </h2>
   <table>
-    <thead><tr><th>Tímabil</th><th>Gildi</th></tr></thead>
+    <thead>
+      <tr>
+        <th>Tímabil</th>
+        {x.annual && <th>Vísitala</th>}
+        <th>{x.unit}</th>
+      </tr>
+    </thead>
     <tbody>
-      {rows.map((r) => (<tr><td>{r.period}</td><td>{r.value}</td></tr>))}
+      {x.points
+        .slice(-24)
+        .reverse()
+        .map((r) => (
+          <tr>
+            <td>{dateLabel(r.period)}</td>
+            {x.annual && (
+              <td>{number(x.raw.find((v) => v.period === r.period).value)}</td>
+            )}
+            <td>{number(r.value, x.step ? 2 : 1)}%</td>
+          </tr>
+        ))}
     </tbody>
   </table>
+  {related.length > 0 && (
+    <>
+      <h2>{topics[x.area]}</h2>
+      {related.map((y) => (
+        <p>
+          <a href={y.href}>{y.label} →</a>
+        </p>
+      ))}
+    </>
+  )}
 </Layout>

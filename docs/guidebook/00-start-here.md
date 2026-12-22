@@ -60,3 +60,20 @@ optional and independent. To enable it, choose Settings → Pages → Build and 
 Source → GitHub Actions. Building directly from the branch runs Jekyll on Astro templates
 and fails. The workflow reads the Pages URL, builds Astro with its path prefix, and uploads
 only site/dist. Test locally with PAGES_URL=https://example.org/project/ make build.
+
+## Dashboard and source series
+
+The home page groups twelve Icelandic indicators. The four comparisons use the current
+and preceding observations and appear only for healthy series with matching periods.
+The three-year thumbnail charts use individual scales. The interactive comparison
+uses one percentage axis, dates each period at its start and draws policy rates as steps.
+
+- THJ01601 supplies year-on-year volume changes for GDP, consumption, fixed investment,
+  exports and imports. Use measure 2 directly. Verify against the ratio of measure 1
+  to the same quarter one year earlier.
+- VIN00002 supplies seasonally adjusted unemployment and participation rates for the
+  total population group. LAU04000 and LAU04800 supply wage and real wage indices.
+- The site builder retains raw data and adds annual percentage changes for monthly
+  indices marked yoy. Match the exact calendar month a year earlier. Do not substitute
+  a different month for missing data. CSV links refer to original series and require
+  permission in the registry. Run make build before checking the site.
