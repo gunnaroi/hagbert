@@ -1,0 +1,133 @@
+---
+import { base, byId, conventions, dateLabel } from "../data.js";
+import { quarters } from "../tools.js";
+const observations = quarters(byId.gdp.points, byId.cpi_headline.points);
+---
+
+{observations.length > 0 && (
+  <section
+    class="cycle"
+    data-observations={JSON.stringify(observations)}
+    data-target={conventions.inflation_target}
+  >
+    <h2>
+      Hagvöxtur og verðbólga{" "}
+      <select aria-label="Velja ársfjórðung">
+        {observations
+          .slice()
+          .reverse()
+          .map((row) => (
+            <option value={row.period}>{dateLabel(row.period)}</option>
+          ))}
+      </select>
+    </h2>
+    <div class="cycle-body">
+      <svg
+        viewBox="0 0 480 300"
+        role="img"
+        aria-label="Hagvöxtur á láréttum ás og verðbólga á lóðréttum ás"
+      ></svg>
+      <div>
+        <div aria-live="polite" class="cycle-values"></div>
+        <p>
+          Línan tengir allt að átta ársfjórðunga. Appelsínuguli punkturinn sýnir
+          valið tímabil. Viðmiðin eru enginn hagvöxtur og verðbólgumarkmið
+          Seðlabankans.
+        </p>
+        <p class="period">
+          Hagvöxtur miðast við sama fjórðung fyrra árs. Verðbólga er meðaltal
+          þriggja mánaðarlegra ársbreytinga vísitölu neysluverðs.
+        </p>
+        <a href={base + "hagvoxtur/"}>Hagvöxtur →</a> ·{" "}
+        <a href={base + "verdbolga/"}>Verðbólga →</a>
+      </div>
+    </div>
+    {[byId.gdp, byId.cpi_headline].some((x) => x.status !== "ok") && (
+      <em>Uppfærsla mistókst. Síðasta sameiginlega tímabil er sýnt.</em>
+    )}
+  </section>
+)}
+<script>
+  import { format } from "../tools.js";
+  const panel = document.querySelector<HTMLElement>(".cycle");
+  if (panel) {
+    const observations = JSON.parse(panel.dataset.observations!);
+    const target = Number(panel.dataset.target);
+    const select = panel.querySelector("select")!;
+    const svg = panel.querySelector("svg")!;
+    function update() {
+      const end = observations.findIndex((p) => p.period === select.value);
+      const recent = observations.slice(Math.max(0, end - 7), end + 1);
+      const current = recent.at(-1);
+      const extent = Math.max(
+        4,
+        Math.ceil(Math.max(...recent.map((p) => Math.abs(p.x))) + 0.5),
+      );
+      const top = Math.ceil(
+        Math.max(target + 1, ...recent.map((p) => p.y)) + 0.5,
+      );
+      const low = Math.floor(Math.min(0, ...recent.map((p) => p.y)) - 0.5);
+      const x = (v) => 249 + (v / extent) * 199,
+        y = (v) => 254 - ((v - low) / (top - low)) * 218;
+      let content =
+        '<text x="33" y="16">Verðbólga (%)</text><text x="249" y="297" text-anchor="middle">Hagvöxtur (%)</text>';
+      for (let i = 0; i <= 4; i++) {
+        const gx = (extent * (i - 2)) / 2;
+        content +=
+          '<path stroke="var(--border)" d="M' +
+          x(gx) +
+          ' 30V255"/><text x="' +
+          x(gx) +
+          '" y="274" text-anchor="middle">' +
+          format(gx, gx % 1 ? 1 : 0) +
+          "</text>";
+      }
+      for (const v of [low, target, top]) {
+        content +=
+          '<path stroke="var(--border)" d="M50 ' +
+          y(v) +
+          'H448"/><text x="40" y="' +
+          (y(v) + 4) +
+          '" text-anchor="end">' +
+          format(v, v % 1 ? 1 : 0) +
+          "</text>";
+      }
+      content +=
+        '<path d="M249 30V255 M50 ' +
+        y(target) +
+        'H448" stroke="var(--muted)" stroke-dasharray="5 3"/>';
+      content +=
+        '<polyline stroke="var(--link)" stroke-width="2" fill="none" points="' +
+        recent.map((p) => x(p.x) + "," + y(p.y)).join(" ") +
+        '"/>';
+      recent.forEach((p, i) => {
+        const last = i === recent.length - 1;
+        content +=
+          '<circle cx="' +
+          x(p.x) +
+          '" cy="' +
+          y(p.y) +
+          '" r="' +
+          (last ? 7 : 4) +
+          '" stroke="var(--paper)" fill="var(--' +
+          (last ? "accent" : "link") +
+          ')"><title>' +
+          p.period +
+          " · " +
+          format(p.x) +
+          "% / " +
+          format(p.y) +
+          "%</title></circle>";
+      });
+      svg.innerHTML = content;
+      panel.querySelector(".cycle-values")!.innerHTML =
+        "<div>Hagvöxtur<strong>" +
+        format(current.x) +
+        "%</strong></div><div>Verðbólga<strong>" +
+        format(current.y) +
+        "%</strong></div>";
+    }
+    select.onchange = update;
+    update();
+  }
+</script>

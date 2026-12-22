@@ -1,0 +1,57 @@
+{
+ "id": "yield_nominal_5",
+ "title": "Nafnvextir ríkisskuldabréfa til 5 ára",
+ "short_title": "Nafnvextir til 5 ára",
+ "area": "money",
+ "source": {
+  "agency": "Seðlabanki Íslands",
+  "dataset": "FLV",
+  "module": "pipelines/sources/yields.py",
+  "kind": "nominal",
+  "url": "https://sedlabanki.is/library/gagnatorg/vextir/fastir-lanstimavextir-flv/FLV_til_birtingar.xlsx",
+  "years": 5
+ },
+ "licence": "unverified",
+ "downloadable": false,
+ "fetch": "auto",
+ "frequency": "D",
+ "unit": "Ársvextir",
+ "base_year": null,
+ "seasonal_adjustment": "none",
+ "transforms": [
+  "level"
+ ],
+ "release": {
+  "calendar": "sedlabanki",
+  "rule": "Á viðskiptadögum",
+  "lag_days": 2
+ },
+ "validation": {
+  "range": [
+   -5,
+   25
+  ],
+  "revision_alert": 5
+ },
+ "pages": [
+  {
+   "page": "money",
+   "section": "yields"
+  }
+ ],
+ "original": false,
+ "step": false,
+ "discontinued": null,
+ "owner": "gunnaroi",
+ "verified_against": [
+  {
+   "url": "https://sedlabanki.is/library/gagnatorg/vextir/fastir-lanstimavextir-flv/FLV_til_birtingar.xlsx",
+   "checked_on": "2026-12-22",
+   "by": "Codex"
+  }
+ ],
+ "notes": "Reiknaðir par-vextir ríkisskuldabréfa til 5 ára. Sjá fyrirvara í vaxtaskjali Seðlabankans.",
+ "fetched_at": "2026-12-22T18:39:34+00:00",
+ "rows": 1737,
+ "last_period": "2026-12-21"
+}

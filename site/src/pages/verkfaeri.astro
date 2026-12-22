@@ -1,0 +1,126 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { base, byId, dateLabel } from "../data.js";
+const months = byId.cpi_headline.raw.map((p) => p.period);
+const indices = [
+  byId.cpi_headline,
+  byId.wages,
+  byId.real_wages,
+  byId.cpi_ex_housing,
+];
+---
+
+<Layout title="Verkfæri">
+  <a href={base}>← Lykiltölur</a>
+  <h1>Verkfæri</h1>
+  <div class="filters">
+    <a href="#sundurlidun">Sundurliðun vaxta</a>
+    <a href="#kaupmattur">Kaupmáttar­reiknivél</a>
+    <a href="#leitni">Frávik frá leitni</a>
+  </div>
+  <div id="tools" data-base={base}>
+    <section id="sundurlidun">
+      <h2>Hvað breyttist í langtímavöxtum?</h2>
+      <p>
+        Veldu lánstíma og tvær dagsetningar. Sýndar eru breytingar á par-vöxtum
+        ríkisskuldabréfa í punktum. Hundrað punktar jafngilda einu
+        prósentustigi.
+      </p>
+      <div class="filters">
+        <label>
+          Lánstími{" "}
+          <select id="term">
+            {[3, 5, 10].map((t) => (
+              <option selected={t === 10} value={t}>
+                {t} ár
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Frá <input id="start" type="date" />
+        </label>
+        <label>
+          Til <input id="end" type="date" />
+        </label>
+        <button id="ytd">Frá áramótum</button>
+      </div>
+      <div class="answer" aria-live="polite"></div>
+      <p>
+        Notaðir eru fyrsti og síðasti dagur tímabilsins með bæði nafnvöxtum og
+        raunvöxtum. Breyting nafnvaxta jafngildir breytingu raunvaxta að
+        viðbættri breytingu verðbólguálags. Álagið er ekki hrein mæling á
+        verðbólguvæntingum.
+      </p>
+      <a href={base + "vextir/"}>Gögn Seðlabankans og vaxtaferill →</a>
+    </section>
+    <section id="kaupmattur">
+      <h2>Hvað kostar sama neyslukarfa?</h2>
+      <p>
+        Reiknaðu hvaða fjárhæð þarf í lok tímabilsins til að kaupa það sama og í
+        upphafi miðað við vísitölu neysluverðs.
+      </p>
+      <div class="filters">
+        <label>
+          Krónur{" "}
+          <input type="number" id="amount" value="100000" min="1" step="1" />
+        </label>
+        {["Frá", "Til"].map((text, i) => (
+          <label>
+            {text}{" "}
+            <select>
+              {months.map((p) => (
+                <option value={p} selected={p === months.at(i ? -1 : -13)}>
+                  {dateLabel(p)}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+      </div>
+      <div class="answer" aria-live="polite"></div>
+      <p>
+        Kaupmáttarbreytingin miðast við óbreytta krónutölu. Persónuleg útgjöld
+        geta þróast öðruvísi en vísitalan.
+      </p>
+      <a href={byId.cpi_headline.href}>
+        Vísitala neysluverðs · Hagstofa Íslands →
+      </a>
+    </section>
+    <section id="leitni">
+      <h2>Hvar væri vísitalan ef fyrri þróun héldi áfram?</h2>
+      <p>
+        Veldu tvö tímamörk til að reikna árlegan meðalvöxt. Reiknivélin
+        framlengir þann vöxt til nýjasta mánaðar og ber niðurstöðuna saman við
+        mælt gildi.
+      </p>
+      <div class="filters">
+        <label>
+          Vísitala{" "}
+          <select id="metric">
+            {indices.map((x) => (
+              <option value={x.id}>{x.short_title}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Upphaf <select id="from"></select>
+        </label>
+        <label>
+          Lok <select id="to"></select>
+        </label>
+      </div>
+      <div class="answer" aria-live="polite"></div>
+      <p>
+        Árlegur meðalvöxtur byggist á hlutfalli lokagildis og upphafsgildis,
+        umreiknuðu með vaxtavöxtum. Valið viðmiðunartímabil ræður niðurstöðunni.
+        Samanburðurinn er reiknidæmi og felur ekki í sér spá.
+      </p>
+      <a id="source">Frumgögn Hagstofunnar →</a>
+    </section>
+  </div>
+</Layout>
+<script>
+  import { init } from "../calculators.js";
+  init(document.querySelector("#tools"));
+</script>

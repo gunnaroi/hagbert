@@ -47,6 +47,7 @@ def main() -> None:
     for sid, spec in sorted(registry.items()):
         entry = {
             "id": sid,
+            "contribution": bool(spec.get("contribution")),
             "peer": spec.get("peer"),
             "country": spec.get("country"),
             "home": any(p["page"] == "home" for p in spec["pages"]) or sid == "cpi_ex_housing",

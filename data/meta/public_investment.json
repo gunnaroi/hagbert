@@ -1,0 +1,77 @@
+{
+ "id": "public_investment",
+ "title": "Fjárfesting hins opinbera",
+ "short_title": "Fjárfesting hins opinbera",
+ "area": "growth",
+ "source": {
+  "agency": "Hagstofa Íslands",
+  "dataset": "THJ01601",
+  "url": "https://px.hagstofa.is/pxen/pxweb/en/Efnahagur/thjodhagsreikningar/landsframl/2_landsframleidsla_arsfj/THJ01601.px",
+  "module": "pipelines/sources/hagstofa.py",
+  "lang": "en",
+  "table": "Efnahagur/thjodhagsreikningar/landsframl/2_landsframleidsla_arsfj/THJ01601.px",
+  "time_dim": "Ársfjórðungur",
+  "selection": {
+   "Mælikvarði": [
+    "2"
+   ],
+   "Skipting": [
+    "5"
+   ]
+  },
+  "batch": {
+   "Skipting": [
+    "1",
+    "3",
+    "4",
+    "5",
+    "7",
+    "9",
+    "10",
+    "12",
+    "13"
+   ]
+  }
+ },
+ "licence": "CC-BY-4.0",
+ "downloadable": true,
+ "fetch": "auto",
+ "frequency": "Q",
+ "unit": "Magnbreyting milli ára (%)",
+ "seasonal_adjustment": "none",
+ "transforms": [
+  "level"
+ ],
+ "release": {
+  "calendar": "hagstofa",
+  "rule": "Ársfjórðungslega",
+  "lag_days": 90
+ },
+ "validation": {
+  "range": [
+   -100,
+   3000
+  ],
+  "revision_alert": 2
+ },
+ "pages": [
+  {
+   "page": "growth",
+   "section": "public_investment"
+  }
+ ],
+ "original": false,
+ "step": false,
+ "owner": "gunnaroi",
+ "verified_against": [
+  {
+   "url": "https://px.hagstofa.is/pxen/api/v1/en/Efnahagur/thjodhagsreikningar/landsframl/2_landsframleidsla_arsfj/THJ01601.px",
+   "checked_on": "2026-12-22",
+   "by": "Codex"
+  }
+ ],
+ "notes": "Magnbreyting frá sama ársfjórðungi fyrra árs. Tölur geta tekið breytingum við endurskoðun þjóðhagsreikninga.",
+ "fetched_at": "2026-12-22T18:39:37+00:00",
+ "rows": 127,
+ "last_period": "2026Q3"
+}

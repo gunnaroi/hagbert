@@ -1,0 +1,95 @@
+// Calendar matching avoids shifting a comparison when an observation is missing.
+export function shifted(period, steps) {
+  const match = /^(\d{4})(M|Q)(\d+)$/.exec(period);
+  if (!match) throw new Error("Expected a month or quarter");
+  const frequency = match[2] === "M" ? 12 : 4;
+  const index = Number(match[1]) * frequency + Number(match[3]) - 1 + steps;
+  return (
+    Math.floor(index / frequency) +
+    match[2] +
+    String((index % frequency) + 1).padStart(frequency === 12 ? 2 : 1, "0")
+  );
+}
+export function change(index, period, months, annual = false) {
+  const before = index[shifted(period, -months)],
+    after = index[period];
+  if (!(before > 0 && after > 0)) return null;
+  return ((after / before) ** (annual ? 12 / months : 1) - 1) * 100;
+}
+export function decompose(start, end) {
+  const nominal = Math.round((end[0] - start[0]) * 100);
+  const real = Math.round((end[1] - start[1]) * 100);
+  return [nominal, real, nominal - real];
+}
+export function alignedRates(nominal, real) {
+  const paired = new Map(real.map((r) => [r.date, r.value]));
+  return Object.fromEntries(
+    nominal
+      .filter((r) => paired.has(r.date))
+      .map((r) => [r.date, [r.value, paired.get(r.date)]]),
+  );
+}
+export function between(data, from, to) {
+  if (from >= to) return null;
+  const dates = Object.keys(data)
+    .filter((d) => d >= from && d <= to)
+    .sort();
+  if (dates.length < 2) return null;
+  const first = dates[0],
+    last = dates.at(-1);
+  return { first, last, parts: decompose(data[first], data[last]) };
+}
+export function format(n, places = 1, signed = false) {
+  if (n == null || !Number.isFinite(n)) return "—";
+  const rounded = Number(n.toFixed(places));
+  return (
+    (signed && rounded > 0 ? "+" : "") +
+    rounded.toFixed(places).replace(".", ",").replace("-", "−")
+  );
+}
+
+export function purchasingPower(amount, first, last) {
+  if (!Number.isFinite(amount) || amount <= 0 || !(first > 0 && last > 0))
+    return null;
+  return {
+    equivalent: (amount * last) / first,
+    prices: 100 * (last / first - 1),
+    power: 100 * (first / last - 1),
+  };
+}
+export function trend(values, from, to, observed) {
+  const months = (p) => Number(p.slice(0, 4)) * 12 + Number(p.slice(5));
+  const span = months(to) - months(from);
+  if (
+    span <= 0 ||
+    observed <= to ||
+    ![from, to, observed].every((p) => values[p] > 0)
+  )
+    return null;
+  const rate = (values[to] / values[from]) ** (12 / span);
+  const estimate = values[to] * rate ** ((months(observed) - months(to)) / 12);
+  return {
+    annual: 100 * (rate - 1),
+    estimate,
+    gap: 100 * (values[observed] / estimate - 1),
+  };
+}
+
+// Arithmetic mean of the three monthly year-on-year rates for a complete quarter.
+export function quarters(activity, prices) {
+  const byMonth = new Map(prices.map((p) => [p.period, p.value]));
+  return activity.flatMap((p) => {
+    const [year, q] = p.period.split("Q");
+    const months = [2, 1, 0].map((offset) =>
+      byMonth.get(year + "M" + String(+q * 3 - offset).padStart(2, "0")),
+    );
+    if (!months.every(Number.isFinite)) return [];
+    return [
+      {
+        period: p.period,
+        x: p.value,
+        y: months.reduce((a, b) => a + b, 0) / 3,
+      },
+    ];
+  });
+}

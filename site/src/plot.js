@@ -1,6 +1,7 @@
+import { shareChart } from "./share.js";
 const cache = new Map();
-const fmt = (n) =>
-  Number(n.toFixed(2)).toString().replace(".", ",").replace("-", "−") + "%";
+const formatted = (n) =>
+  Number(n.toFixed(2)).toString().replace(".", ",").replace("-", "−");
 const months = [
   "jan.",
   "feb.",
@@ -49,12 +50,21 @@ export function startChart(root) {
   const svg = plot.querySelector("svg"),
     tip = plot.querySelector("output"),
     units = root.querySelector(".units");
-  let years = 5,
+  const fmt = (n) => formatted(n) + root.dataset.suffix;
+  const buttons = root.querySelectorAll(".ranges button");
+  const png = root.querySelector(".png");
+  let years = Number(root.dataset.years),
     version = 0;
   a.value = root.dataset.first;
   if (!a.value) a.selectedIndex = 0;
   b.value = root.dataset.second;
+  years = shareChart(root, a, b, buttons, years);
+  buttons.forEach((btn) =>
+    btn.setAttribute("aria-pressed", String(+btn.dataset.years === years)),
+  );
   const draw = async () => {
+    png.disabled = true;
+    root.querySelector(".exports span").textContent = "";
     const run = ++version;
     tip.hidden = true;
     if (a.value === b.value) b.value = "";
@@ -96,16 +106,21 @@ export function startChart(root) {
     const lo = Math.floor(low / step) * step,
       hi = Math.max(lo + step, Math.ceil(high / step) * step);
     const w = plot.clientWidth - 12,
-      x = (t) => 49 + ((t - start) / (end - start || 1)) * (w - 49),
+      axis = root.dataset.suffix === "%" ? 49 : 74,
+      x = (t) => axis + ((t - start) / (end - start || 1)) * (w - axis),
       y = (n) => 245 - ((n - lo) / (hi - lo)) * 226;
     let html = "";
     for (let i = lo; i <= hi + 1e-8; i += step) {
       html +=
-        '<path stroke="var(--border)" d="M49 ' +
+        '<path stroke="var(--border)" d="M' +
+        axis +
+        " " +
         y(i) +
         "H" +
         w +
-        '"/><text x="42" y="' +
+        '"/><text x="' +
+        (axis - 7) +
+        '" y="' +
         (y(i) + 4) +
         '" text-anchor="end">' +
         fmt(Math.abs(i) < 1e-8 ? 0 : i) +
@@ -167,6 +182,7 @@ export function startChart(root) {
     svg.innerHTML =
       html +
       '<path class="cursor" stroke="var(--muted)" stroke-dasharray="4 3"/>';
+    png.disabled = false;
     const dates = [...new Set(data.flat().map((r) => r.t))].sort(
       (a, b) => a - b,
     );
@@ -210,7 +226,7 @@ export function startChart(root) {
     };
   };
   a.onchange = b.onchange = draw;
-  const buttons = root.querySelectorAll("button");
+
   buttons.forEach(
     (btn) =>
       (btn.onclick = () => {

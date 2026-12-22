@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { topics, base, byId, dateLabel } from "../data.js";
+const { area, ids, links } = Astro.props;
+---
+
+<Layout title={topics[area]}>
+  <a href={base}>← Lykiltölur</a>
+  <h1>{topics[area]}</h1>
+  <div class="summary">
+    {ids
+      .map((id) => byId[id])
+      .map((x) => (
+        <div>
+          <a href={x.href}>{x.label}</a>
+          <strong>{x.value}</strong>
+          <span>
+            {dateLabel(x.latest?.period)} · {x.unit}
+          </span>
+          {x.status !== "ok" && <em> · Óuppfært</em>}
+        </div>
+      ))}
+  </div>
+  <div class="filters">
+    {Object.entries(links).map(([id, text]) => (
+      <a href={"#" + id}>{text}</a>
+    ))}
+  </div>
+  <slot />
+</Layout>

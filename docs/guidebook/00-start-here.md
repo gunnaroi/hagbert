@@ -99,3 +99,23 @@ uses one percentage axis, dates each period at its start and draws policy rates 
   shared trading day of the previous year. The question changes with the direction
   of the move. Inflation uses three-month compounded annual growth and the target
   in site.config.yaml. Do not infer an output gap from demand growth alone.
+
+## Topic pages and tools
+
+- The four overview pages use the same registry as the detail pages. Grouped
+  PxWeb calls share an identical cached POST. Check batch membership and filter
+  by the returned dimension code before validating each individual time series.
+- Growth uses non-seasonally adjusted volume changes (THJ01601 measure 2).
+  Contributions (measure 8) are percentage points and have their own chart
+  selection. Report the gap between headline GDP and the six contributions as
+  a residual. Historical differences may be larger than rounding.
+- Price and wage tables match exact calendar lags. Annualize an n-month index
+  ratio by raising it to 12/n. Do not infer missing months or annualize a
+  series that is already a rate. The home plot uses quarterly GDP and the
+  arithmetic mean of the three monthly year-on-year CPI rates for that quarter.
+- FLV par yields use the 3, 5 and 10 year columns. Use only dates in both
+  nominal and indexed series within the chosen window. CSV export remains off.
+  The purchasing power calculator uses headline CPI. The trend tool extends
+  geometric growth between two observations and does not produce a forecast.
+- Each chart supports a shareable URL and local PNG export. Run make check,
+  node --test site/tests/*.test.mjs and make build before publishing.

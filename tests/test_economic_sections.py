@@ -62,3 +62,14 @@ def test_calendar_preserves_status_and_nested_text(label, confirmed):
 def test_calendar_layout_change_fails():
     with pytest.raises(ValueError):
         Schedule().feed('<tbody id="release-table-body"><tr><td>broken</td></tr>')
+
+
+def test_par_yields_select_shorter_terms():
+    doc = openpyxl.load_workbook(BytesIO(workbook()))
+    sheet = doc.active
+    sheet["B7"], sheet["F7"] = 3, 5
+    sheet["B8"], sheet["F8"] = 0.027, 0.068
+    raw = BytesIO()
+    doc.save(raw)
+    assert parse_yields(raw.getvalue(), "real", 3).value.tolist() == [2.7]
+    assert parse_yields(raw.getvalue(), "nominal", 5).value.tolist() == [6.8]

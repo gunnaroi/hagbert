@@ -1,0 +1,184 @@
+---
+import { byId, dateLabel } from "../data.js";
+import { change, format, shifted } from "../tools.js";
+const { ids, mode = "levels", title, bar = false } = Astro.props;
+const items = ids.map((id) => byId[id]).filter((x) => x?.latest);
+const index = items.map((x) =>
+  Object.fromEntries(
+    (mode === "pace" ? x.raw : x.points).map((p) => [p.period, p.value]),
+  ),
+);
+if (bar) {
+  const gdp = Object.fromEntries(
+    byId.gdp.points.map((p) => [p.period, p.value]),
+  );
+  const residual = Object.fromEntries(
+    Object.entries(gdp).map(([p, total]) => [
+      p,
+      Number(
+        (total - index.reduce((sum, data) => sum + data[p], 0)).toFixed(3),
+      ),
+    ]),
+  );
+  items.push(
+    {
+      label: "Mismunur",
+      dataset: byId.gdp.dataset,
+      href: undefined,
+      status: "ok",
+    },
+    byId.gdp,
+  );
+  index.push(residual, gdp);
+}
+const dates = items[0].points
+  .map((p) => p.period)
+  .filter((p) => index.every((data) => p in data))
+  .reverse();
+const latest = dates[0];
+const quarterly = items[0].frequency === "Q";
+const offsets =
+  mode === "pace" ? [1, 3, 6, 12] : quarterly ? [0, 1, 4] : [0, 1, 3, 12];
+const labels =
+  mode === "pace"
+    ? offsets.map((n) => n + " mán.")
+    : offsets.map((n) =>
+        n === 0
+          ? "Valið tímabil"
+          : n + (quarterly ? " ársfj." : " mán.") + " áður",
+      );
+const readings = index.map((d) =>
+  offsets.map((n) =>
+    mode === "pace" ? change(d, latest, n, true) : d[shifted(latest, -n)],
+  ),
+);
+const peak = Math.max(1, ...readings.map((r) => Math.abs(r[0] ?? 0)));
+---
+
+<section
+  class="history"
+  data-mode={mode}
+  data-offsets={JSON.stringify(offsets)}
+>
+  <h2>
+    {title}{" "}
+    <select aria-label={"Tímabil · " + title}>
+      {dates.map((d) => (
+        <option value={d}>{dateLabel(d)}</option>
+      ))}
+    </select>
+  </h2>
+  {items.some((x) => x.status !== "ok") && (
+    <em>
+      Uppfærsla mistókst fyrir hluta raðanna. Síðustu sameiginlegu gögn eru
+      sýnd.
+    </em>
+  )}
+  {mode === "pace" && (
+    <div class="switch">
+      <button aria-pressed="true">Á ársgrunni</button>
+      <button aria-pressed="false">Breyting á tímabilinu</button>
+    </div>
+  )}
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>{items[0].contribution ? "Prósentustig" : "Prósentur"}</th>
+          {labels.map((label) => (
+            <th>{label}</th>
+          ))}
+          {bar && <th class="bars">Framlag</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {items.map((x, i) => (
+          <tr data-values={JSON.stringify(index[i])}>
+            <td>
+              {x.href ? (
+                <a href={x.href}>
+                  {x.label.replace("Framlag til hagvaxtar · ", "")}
+                </a>
+              ) : (
+                x.label
+              )}
+            </td>
+            {readings[i].map((v) => (
+              <td class="reading">{format(v)}</td>
+            ))}
+            {bar && (
+              <td class="bars">
+                <div class="track">
+                  <span
+                    style={
+                      "left:" +
+                      Math.min(50, 50 + (49 * readings[i][0]) / peak) +
+                      "%;width:" +
+                      Math.abs((49 * readings[i][0]) / peak) +
+                      "%"
+                    }
+                  ></span>
+                </div>
+              </td>
+            )}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="period">
+    Heimild:{" "}
+    {[...new Set(items.map((x) => x.dataset))].map((dataset) => (
+      <a href={items.find((x) => x.dataset === dataset).url}>
+        {" "}
+        {dataset.match(/[A-Z]{3}\d{5}/)?.[0] || dataset}{" "}
+      </a>
+    ))}{" "}
+    · Strik táknar að samanburð vantar.
+  </p>
+</section>
+<script>
+  import { change, format, shifted } from "../tools.js";
+  document.querySelectorAll<HTMLElement>(".history").forEach((section) => {
+    const period = section.querySelector("select")!;
+    const offsets = JSON.parse(section.dataset.offsets!);
+    const rows = [
+      ...section.querySelectorAll<HTMLElement>("[data-values]"),
+    ].map((row) => ({ row, index: JSON.parse(row.dataset.values!) }));
+    const switches = section.querySelectorAll("button");
+    let annual = true;
+    function update() {
+      const peak = Math.max(
+        1,
+        ...rows.map((r) => Math.abs(r.index[period.value] ?? 0)),
+      );
+      for (const { row, index } of rows) {
+        row.querySelectorAll(".reading").forEach((cell, i) => {
+          const n = offsets[i];
+          cell.textContent = format(
+            section.dataset.mode === "pace"
+              ? change(index, period.value, n, annual)
+              : index[shifted(period.value, -n)],
+          );
+        });
+        const bar = row.querySelector<HTMLElement>(".track span");
+        if (bar) {
+          const v = (49 * index[period.value]) / peak;
+          bar.style.left = Math.min(50, 50 + v) + "%";
+          bar.style.width = Math.abs(v) + "%";
+        }
+      }
+    }
+    period.addEventListener("change", update);
+    switches.forEach(
+      (btn, i) =>
+        (btn.onclick = () => {
+          annual = i === 0;
+          switches.forEach((b) =>
+            b.setAttribute("aria-pressed", String(b === btn)),
+          );
+          update();
+        }),
+    );
+  });
+</script>

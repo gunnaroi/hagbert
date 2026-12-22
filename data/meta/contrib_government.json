@@ -1,0 +1,75 @@
+{
+ "id": "contrib_government",
+ "title": "Framlag til hagvaxtar · Samneysla",
+ "short_title": "Framlag til hagvaxtar · Samneysla",
+ "area": "growth",
+ "source": {
+  "agency": "Hagstofa Íslands",
+  "dataset": "THJ01601",
+  "url": "https://px.hagstofa.is/pxen/pxweb/en/Efnahagur/thjodhagsreikningar/landsframl/2_landsframleidsla_arsfj/THJ01601.px",
+  "module": "pipelines/sources/hagstofa.py",
+  "lang": "en",
+  "table": "Efnahagur/thjodhagsreikningar/landsframl/2_landsframleidsla_arsfj/THJ01601.px",
+  "time_dim": "Ársfjórðungur",
+  "selection": {
+   "Mælikvarði": [
+    "8"
+   ],
+   "Skipting": [
+    "1"
+   ]
+  },
+  "batch": {
+   "Skipting": [
+    "0",
+    "1",
+    "2",
+    "6",
+    "8",
+    "11"
+   ]
+  }
+ },
+ "licence": "CC-BY-4.0",
+ "downloadable": true,
+ "fetch": "auto",
+ "frequency": "Q",
+ "unit": "Framlag í prósentustigum",
+ "seasonal_adjustment": "none",
+ "transforms": [
+  "level"
+ ],
+ "release": {
+  "calendar": "hagstofa",
+  "rule": "Ársfjórðungslega",
+  "lag_days": 90
+ },
+ "validation": {
+  "range": [
+   -200,
+   200
+  ],
+  "revision_alert": 1
+ },
+ "pages": [
+  {
+   "page": "growth",
+   "section": "contrib_government"
+  }
+ ],
+ "original": false,
+ "step": false,
+ "owner": "gunnaroi",
+ "verified_against": [
+  {
+   "url": "https://px.hagstofa.is/pxen/api/v1/en/Efnahagur/thjodhagsreikningar/landsframl/2_landsframleidsla_arsfj/THJ01601.px",
+   "checked_on": "2026-12-22",
+   "by": "Codex"
+  }
+ ],
+ "notes": "Framlag til hagvaxtar milli ára í prósentustigum samkvæmt þjóðhagsreikningum Hagstofunnar. Innflutningur er dreginn frá við útreikning landsframleiðslu.",
+ "contribution": true,
+ "fetched_at": "2026-12-22T18:39:37+00:00",
+ "rows": 127,
+ "last_period": "2026Q3"
+}

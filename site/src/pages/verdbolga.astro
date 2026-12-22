@@ -1,0 +1,49 @@
+---
+import Topic from "../components/Topic.astro";
+import History from "../components/History.astro";
+import Chart from "../components/Chart.astro";
+import { series, byId, base } from "../data.js";
+const group = series.filter((x) => x.area === "inflation" && !x.peer);
+const ids = group.filter((x) => x.id.startsWith("cpi_cp")).map((x) => x.id);
+---
+
+<Topic
+  area="inflation"
+  ids={["cpi_headline", "cpi_ex_housing", "cpi_cp01"]}
+  links={{
+    hradi: "Hraði verðbreytinga",
+    flokkar: "Útgjaldaflokkar",
+    saman: "Bera saman flokka",
+  }}
+>
+  <div id="hradi">
+    <History
+      title="Hraði verðbreytinga"
+      ids={["cpi_headline", "cpi_ex_housing"]}
+      mode="pace"
+    />
+  </div>
+  <p>
+    Á ársgrunni er gert ráð fyrir að verðbreytingin endurtaki sig með
+    vaxtavöxtum í heilt ár. Veldu „Breyting á tímabilinu“ til að sjá hversu
+    mikið verð breyttist í raun. Tölurnar eru ekki árstíðaleiðréttar.
+  </p>
+  <Chart item={byId.cpi_headline} second="cpi_ex_housing" group={group} />
+  <div id="flokkar">
+    <History
+      title="Verðbreytingar eftir útgjaldaflokkum"
+      ids={ids}
+      mode="pace"
+    />
+  </div>
+  <p>
+    Flokkarnir hafa ólíkt vægi í neyslu heimila. Mikil hækkun í einum flokki
+    segir því ekki ein og sér hversu mikil áhrif hann hefur á heildarverðbólgu.
+    Ný flokkun styttir samanburðartímann.
+  </p>
+  <h2 id="saman">Ársbreyting eftir flokkum</h2>
+  <Chart item={byId.cpi_cp04} second="cpi_cp01" group={group} years={1} />
+  <a href={base + "verkfaeri/#kaupmattur"}>
+    Reikna breytingu á verðlagi og kaupmætti →
+  </a>
+</Topic>

@@ -134,8 +134,17 @@ def fetch(spec: dict) -> pd.DataFrame:
     if time_dim not in codes:
         raise ValueError(f"{table}: time dimension {time_dim!r} not found; have {sorted(codes)}")
     selection.setdefault(time_dim, [v for v in next(v for v in meta["variables"] if v["code"] == time_dim)["values"]])
-    payload = px.query(table, selection)
+    # Related series share one cached request. Slice by code, never by array position.
+    batch = src.get("batch", {})
+    for dim, members in batch.items():
+        if len(selection[dim]) != 1 or selection[dim][0] not in members:
+            raise ValueError(f"{table}: selected member missing from {dim} batch")
+    payload = px.query(table, {**selection, **batch})
     df = jsonstat2_to_frame(payload)
+    for dim in batch:
+        df = df[df[dim] == selection[dim][0]]
+    if df.empty:
+        raise ValueError(f"{table}: empty selection")
     if df.groupby(time_dim).size().max() != 1:
         raise ValueError(
             f"{table}: selection leaves more than one row per {time_dim}; "
