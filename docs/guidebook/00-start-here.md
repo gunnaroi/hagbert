@@ -63,7 +63,24 @@ only site/dist. Test locally with PAGES_URL=https://example.org/project/ make bu
 
 ## Dashboard and source series
 
-The home page groups twelve Icelandic indicators. The four comparisons use the current
+The home page groups twelve Icelandic indicators. Each badge subtracts the earlier
+rate from the latest rate before rounding to percentage points (pr.st.). For annual
+growth rates this shows the change in growth. For example, growth rising from 2%
+to 3% gives +1 percentage point. Green means higher, red means lower and a rounded
+zero is neutral. These colors indicate direction only.
+
+- **Milli ára (Y/Y)** defaults to the same month, quarter or calendar date one year earlier.
+- **Frá áramótum (YTD)** compares with December, Q4 or December 31 of the previous
+  year, relative to each series' latest observation.
+- A missing comparison gives a dash. For daily policy rates use the last rate in
+  effect on or before the cutoff, including over holidays and weekends.
+
+The inflation pace tables select shared raw index periods. Each horizon needs its
+own exact lag, so shorter comparisons can appear before a full year is available.
+The build clears generated CSVs before copying eligible downloads to avoid keeping
+files after download permissions change.
+
+The four question comparisons use the current
 and preceding observations and appear only for healthy series with matching periods.
 The three-year thumbnail charts use individual scales. The interactive comparison
 uses one percentage axis, dates each period at its start and draws policy rates as steps.
