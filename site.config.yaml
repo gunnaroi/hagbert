@@ -13,7 +13,7 @@ site:
     The latest official data on Iceland's growth, prices, jobs, money, markets,
     public finances and external sector, in one place, updated as the numbers
     come out.
-  url: "https://hagbert.pages.dev"   # Cloudflare Pages URL (works while the repo is private); change if a custom domain is connected
+  url: "https://gunnaroi.github.io/hagbert/"
   language: "is"
   language_secondary: "en"
   timezone: "Atlantic/Reykjavik"               # UTC year-round
@@ -33,11 +33,17 @@ brand:
     primary: "#003A70"    # deep blue
     accent: "#E8892B"     # amber accent
     ink: "#1A1A1A"
-    paper: "#FFFFFF"      # light theme
+    paper: "#FFFFFF"
+    link: "#1559B0"
+    text: "#16263B"
+    muted: "#556578"
+    border: "#CDD6DF"
+    wash: "#F2F6FB"
+    warning: "#963C25"      # light theme
   logo_mark: "assets/brand/mark.svg"
   fonts:
-    serif: "Literata"
-    sans: "Inter"
+    serif: "Source Serif 4 Variable"
+    sans: "Inter Variable"
 
 conventions:
   fiscal_year_start_month: 1          # January; the fiscal year is the calendar year

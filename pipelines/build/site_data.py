@@ -10,17 +10,30 @@ Run before every astro build (make build / make dev / deploy.yml do this).
 from __future__ import annotations
 
 import json
-from pathlib import Path
+from shutil import copyfile
 
 import pandas as pd
 
 from pipelines import core
 
 
+def annual_change(df: pd.DataFrame) -> list[dict]:
+    """Match the same calendar month last year, including when observations are missing."""
+    values = dict(zip(df.period, df.value))
+    result = []
+    for row in df.itertuples():
+        base = values.get(f"{int(row.period[:4]) - 1}{row.period[4:]}")
+        if base:
+            result.append({"date": row.date, "period": row.period,
+                           "value": round((row.value / base - 1) * 100, 6)})
+    return result
+
+
 def main() -> None:
     root = core.ROOT
     out = root / "site" / "public" / "data"
     (out / "series").mkdir(parents=True, exist_ok=True)
+    copyfile(root / core.site_config(root)["brand"]["logo_mark"], out / "mark.svg")
     (out / "site.json").write_text(
         json.dumps(core.site_config(root), ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -30,6 +43,11 @@ def main() -> None:
     for sid, spec in sorted(registry.items()):
         entry = {
             "id": sid,
+            "url": spec["source"]["url"],
+            "dataset": spec["source"].get("dataset"),
+            "notes": spec.get("notes"),
+            "fetched_at": status.get(sid, {}).get("fetched_at"),
+            "annual": "yoy" in spec.get("transforms", []),
             "title": spec["title"],
             "short_title": spec.get("short_title"),
             "area": spec.get("area"),
@@ -50,6 +68,10 @@ def main() -> None:
             payload = {"id": sid, "title": spec["title"], "unit": spec.get("unit"),
                        "frequency": spec.get("frequency"),
                        "data": df.to_dict("records")}
+            if entry["annual"]:
+                payload["annual"] = annual_change(df)
+            if entry["downloadable"] and entry["licence"] not in core.SHOW_ONLY_LICENCES:
+                copyfile(csv, out / "series" / f"{sid}.csv")
             (out / "series" / f"{sid}.json").write_text(
                 json.dumps(payload, ensure_ascii=False), encoding="utf-8")
         else:

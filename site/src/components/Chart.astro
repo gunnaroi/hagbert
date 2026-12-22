@@ -1,0 +1,54 @@
+---
+import { series, base } from "../data.js";
+const { item } = Astro.props;
+const options = series.filter((x) => x.latest);
+---
+
+{options.length > 0 && (
+  <section
+    class="chart"
+    data-base={base}
+    data-first={item?.id || "cpi_headline"}
+    data-second={item ? "" : "policy_rate"}
+  >
+    <div class="toolbar">
+      {[0, 1].map((i) => (
+        <label>
+          <i></i>
+          <select aria-label={i ? "Bera saman við" : "Hagvísir"}>
+            {i === 1 && <option value="">Bera saman við…</option>}
+            {options.map((x) => (
+              <option
+                value={x.id}
+                data-step={String(x.step)}
+                data-unit={x.unit}
+              >
+                {x.label}
+              </option>
+            ))}
+          </select>
+        </label>
+      ))}
+      <div class="ranges">
+        {[1, 3, 5, 10, 0].map((n) => (
+          <button data-years={n} aria-pressed={String(n === 5)}>
+            {n ? n + " ár" : "Allt"}
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="units"></div>
+    <div
+      class="plot"
+      tabindex="0"
+      aria-label="Línurit. Notaðu örvatakka til að færa þig milli tímabila."
+    >
+      <svg width="100%" height="280"></svg>
+      <output hidden></output>
+    </div>
+  </section>
+)}
+<script>
+  import { startChart } from "../plot.js";
+  document.querySelectorAll(".chart").forEach(startChart);
+</script>
