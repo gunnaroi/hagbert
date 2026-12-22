@@ -1,14 +1,15 @@
 ---
-import { readdirSync, readFileSync } from "node:fs";
+import indexJson from "../../../public/data/index.json";
+import { readFileSync } from "node:fs";
 import Layout from "../../layouts/Layout.astro";
 
 export function getStaticPaths() {
-  const dir = new URL("../../../public/data/series/", import.meta.url);
-  return readdirSync(dir)
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => ({ params: { id: f.replace(/\.json$/, "") } }));
+  return indexJson.series
+    .filter((series) => series.rows > 0)
+    .map(({ id, status, agency }) => ({ params: { id }, props: { status, agency } }));
 }
 
+const { status, agency } = Astro.props;
 const { id } = Astro.params;
 const series = JSON.parse(
   readFileSync(new URL(`../../../public/data/series/${id}.json`, import.meta.url), "utf-8")
@@ -20,9 +21,10 @@ const rows = series.data.slice(-24);
 ---
 <Layout title={`${series.title} — ${site.site.name}`} siteName={site.site.name} tagline={site.site.tagline}>
   <h1>{series.title}</h1>
-  <p class="muted">{series.unit} · {series.frequency}</p>
+  <p class="muted">{series.unit} · {series.frequency} · {agency}</p>
+  {status === "stale" && <p>Uppfærsla mistókst. Hér eru síðustu tiltæku gögn.</p>}
   <table>
-    <thead><tr><th>Period</th><th>Value</th></tr></thead>
+    <thead><tr><th>Tímabil</th><th>Gildi</th></tr></thead>
     <tbody>
       {rows.map((r) => (<tr><td>{r.period}</td><td>{r.value}</td></tr>))}
     </tbody>

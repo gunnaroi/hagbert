@@ -1,3 +1,4 @@
+import pytest
 import json
 
 import pandas as pd
@@ -52,3 +53,15 @@ def test_validate_values_rejects_out_of_range(tmp_path):
         assert "outside range" in str(exc)
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_partial_fetch_preserves_all_published_files(tmp_path):
+    core.publish_series(_spec(), _df(), root=tmp_path)
+    files = {p: p.read_bytes() for p in tmp_path.rglob("*") if p.is_file()}
+    with pytest.raises(ValueError, match="previously published"):
+        core.publish_series(_spec(), _df().iloc[1:], root=tmp_path)
+    assert all(path.read_bytes() == content for path, content in files.items())
+    revised = _df()
+    revised.loc[0, "value"] = 702.1
+    core.publish_series(_spec(), revised, root=tmp_path)
+    assert "702.1" in (tmp_path / "data/series/cpi_headline.csv").read_text()

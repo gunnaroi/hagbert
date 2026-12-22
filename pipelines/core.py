@@ -55,41 +55,44 @@ def _cache_path(url: str, params: dict | None) -> Path:
 def http_get(url: str, *, params: dict | None = None, min_interval: float = 0.0,
              cache: bool = True, timeout: float = 30.0) -> requests.Response:
     """GET with a per-host rate limit and an hours-long on-disk cache."""
-    host = requests.utils.urlparse(url).netloc
-    if min_interval > 0:
-        wait = min_interval - (time.monotonic() - _last_call.get(host, 0.0))
-        if wait > 0:
-            time.sleep(wait)
-        _last_call[host] = time.monotonic()
+    return _request("GET", url, params, min_interval, timeout, cache)
+
+
+def http_post(url: str, *, json_body: dict, min_interval: float = 0.0,
+              timeout: float = 60.0) -> requests.Response:
+    """Read-only PxWeb query, cached by URL and complete selection."""
+    return _request("POST", url, json_body, min_interval, timeout, True)
+
+
+def _request(method: str, url: str, data: dict | None, min_interval: float,
+             timeout: float, cache: bool) -> requests.Response:
     if cache:
-        path = _cache_path(url, params)
+        path = _cache_path(method + " " + url, data)
         if path.exists() and time.time() - path.stat().st_mtime < CACHE_HOURS * 3600:
             resp = requests.Response()
             resp.status_code = 200
             resp._content = path.read_bytes()
             resp.url = url
             return resp
-    resp = requests.get(url, params=params, timeout=timeout,
-                        headers={"User-Agent": USER_AGENT})
-    resp.raise_for_status()
-    if cache:
-        path = _cache_path(url, params)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(resp.content)
-    return resp
-
-
-def http_post(url: str, *, json_body: dict, min_interval: float = 0.0,
-              timeout: float = 60.0) -> requests.Response:
     host = requests.utils.urlparse(url).netloc
-    if min_interval > 0:
+    for attempt in range(2):
         wait = min_interval - (time.monotonic() - _last_call.get(host, 0.0))
         if wait > 0:
             time.sleep(wait)
         _last_call[host] = time.monotonic()
-    resp = requests.post(url, json=json_body, timeout=timeout,
-                         headers={"User-Agent": USER_AGENT})
+        resp = requests.request(method, url, timeout=timeout, headers={"User-Agent": USER_AGENT},
+                                params=data if method == "GET" else None,
+                                json=data if method == "POST" else None)
+        if resp.status_code != 429 or attempt:
+            break
+        delay = resp.headers.get("Retry-After", "10")
+        if not delay.isdecimal() or int(delay) > 60:
+            break
+        time.sleep(int(delay))
     resp.raise_for_status()
+    if cache:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(resp.content)
     return resp
 
 
@@ -100,7 +103,9 @@ def load_registry(root: Path | None = None) -> dict[str, dict]:
         if path.name.startswith("_"):
             continue
         spec = yaml.safe_load(path.read_text(encoding="utf-8"))
-        registry[spec["id"]] = spec
+        if not isinstance(spec, dict) or spec.get("id") != path.stem:
+            raise ValueError(f"{path.name}: id must match filename ({path.stem})")
+        registry[path.stem] = spec
     return registry
 
 
@@ -121,7 +126,7 @@ def validate_spec(spec: dict, root: Path | None = None) -> list[str]:
         errors.append(f"{sid}: frequency must be one of {sorted(FREQUENCIES)}")
     src = spec.get("source", {})
     module = src.get("module", "")
-    if module and not (root / module).exists():
+    if not module or not (root / module).is_file():
         errors.append(f"{sid}: source.module {module!r} does not exist")
     if spec.get("licence") in SHOW_ONLY_LICENCES and spec.get("downloadable"):
         errors.append(f"{sid}: downloadable must be false for licence {spec['licence']!r}")
@@ -136,14 +141,13 @@ def validate_spec(spec: dict, root: Path | None = None) -> list[str]:
 
 def validate_registry(root: Path | None = None) -> dict[str, list[str]]:
     root = root or ROOT
-    registry = load_registry(root)
+    try:
+        registry = load_registry(root)
+    except (ValueError, yaml.YAMLError) as exc:
+        return {"registry": [str(exc)]}
     errors: dict[str, list[str]] = {}
-    seen: set[str] = set()
     for sid, spec in registry.items():
         errs = validate_spec(spec, root)
-        if sid in seen:
-            errs.append(f"{sid}: duplicate id")
-        seen.add(sid)
         if errs:
             errors[sid] = errs
     return errors
@@ -186,7 +190,13 @@ def publish_series(spec: dict, df: pd.DataFrame, root: Path | None = None) -> No
     root = root or ROOT
     sid = spec["id"]
     df = validate_values(spec, df)
-    _atomic_write(root / "data" / "series" / f"{sid}.csv", df.to_csv(index=False))
+    csv = root / "data" / "series" / f"{sid}.csv"
+    if csv.exists():
+        previous = pd.read_csv(csv, usecols=["period"], dtype=str)["period"]
+        missing = set(previous) - set(df["period"].astype(str))
+        if missing:
+            raise ValueError(f"{sid}: missing {len(missing)} previously published periods")
+    _atomic_write(csv, df.to_csv(index=False))
     fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     meta = {**spec, "fetched_at": fetched_at, "rows": int(len(df)),
             "last_period": str(df.iloc[-1]["period"])}

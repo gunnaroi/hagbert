@@ -33,11 +33,7 @@ def main() -> int:
     run_url = os.environ.get("RUN_URL", "")
     out = gh("issue", "list", "--state", "open", "--label", LABEL,
              "--json", "number,title", "--limit", "200")
-    open_issues = {}
-    for line in out.splitlines():
-        if line.strip():
-            issue = json.loads(line)
-            open_issues[issue["title"]] = issue["number"]
+    open_issues = {issue["title"]: issue["number"] for issue in json.loads(out)}
     for sid, entry in sorted(status.items()):
         title = f"{LABEL}: {sid}"
         if entry.get("status") == "stale":
@@ -50,7 +46,7 @@ def main() -> int:
             else:
                 gh("issue", "create", "--title", title, "--body", body, "--label", LABEL)
                 print(f"opened issue: {title}")
-        elif title in open_issues:
+        elif entry.get("status") == "ok" and title in open_issues:
             gh("issue", "close", str(open_issues[title]), "--comment",
                f"Recovered: `{sid}` is ok again (last period {entry.get('last_period')}).")
             print(f"closed #{open_issues[title]} {title}")

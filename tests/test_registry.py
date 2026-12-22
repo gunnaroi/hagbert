@@ -25,3 +25,11 @@ def test_show_only_series_are_not_downloadable():
     for sid, spec in core.load_registry().items():
         if spec["licence"] in core.SHOW_ONLY_LICENCES:
             assert spec["downloadable"] is False, sid
+
+
+def test_duplicate_id_cannot_overwrite_series(tmp_path):
+    registry = tmp_path / "registry" / "series"
+    registry.mkdir(parents=True)
+    for name in ["first", "second"]:
+        (registry / f"{name}.yaml").write_text("id: first")
+    assert "second.yaml" in str(core.validate_registry(tmp_path))

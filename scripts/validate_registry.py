@@ -28,17 +28,20 @@ def main() -> int:
     syntax_errors = check_yaml_syntax(root)
     for err in syntax_errors:
         print(f"INVALID {err}", file=sys.stderr)
-    registry = core.load_registry()
+    if syntax_errors:
+        return 1
     errors = core.validate_registry()
     for sid, errs in errors.items():
         for err in errs:
             print(f"INVALID {err}", file=sys.stderr)
+    if errors:
+        return 1
+    registry = core.load_registry()
     print(f"registry: {len(registry)} series, {len(errors)} invalid, "
           f"{len(syntax_errors)} yaml syntax errors")
     for sid in sorted(registry):
-        if sid not in errors:
-            print(f"  ok  {sid}  [{registry[sid].get('area')}] {registry[sid]['title']}")
-    return 1 if (errors or syntax_errors) else 0
+        print(f"  ok  {sid}  [{registry[sid].get('area')}] {registry[sid]['title']}")
+    return 0
 
 
 if __name__ == "__main__":
