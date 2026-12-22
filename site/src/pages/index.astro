@@ -48,8 +48,8 @@ const latestDate = (x) => dateLabel(x.latest?.period);
               const d = rateDelta(x.points, mode === "ytd");
               return (
                 <span class:list={["delta", mode, d && d.value > 0 && "up", d && d.value < 0 && "down"]}
-                  title={d ? "Breyting frá " + dateLabel(d.period) : "Vantar samanburð"}>
-                  {d ? d.text + " pr.st." : "—"}
+                  title={d ? "Breyting í prósentustigum frá " + dateLabel(d.period) : "Vantar samanburð"}>
+                  {d ? d.text + "%" : "—"}
                 </span>
               );
             })}

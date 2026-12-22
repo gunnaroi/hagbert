@@ -64,7 +64,7 @@ only site/dist. Test locally with PAGES_URL=https://example.org/project/ make bu
 ## Dashboard and source series
 
 The home page groups twelve Icelandic indicators. Each badge subtracts the earlier
-rate from the latest rate before rounding to percentage points (pr.st.). For annual
+rate from the latest rate before rounding to percentage points. The compact % suffix on the home page denotes this difference, as explained in the legend and tooltip. For annual
 growth rates this shows the change in growth. For example, growth rising from 2%
 to 3% gives +1 percentage point. Green means higher, red means lower and a rounded
 zero is neutral. These colors indicate direction only.
