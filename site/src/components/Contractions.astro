@@ -1,0 +1,78 @@
+---
+import { byId, dateLabel } from "../data.js";
+import { contractions, format, quarters } from "../tools.js";
+const gdp = byId.gdp;
+const cpi = byId.cpi_headline;
+const runs = contractions(gdp.points);
+const prices = new Map(quarters(gdp.points, cpi.points).map(p => [p.period, p.y]));
+const scale = Math.max(...runs.flat().map(p => -p.value));
+const longest = runs.reduce((best, run, i) => run.length > runs[best].length ? i : best, 0);
+---
+{runs.length > 1 && (
+<section id="samdrattur">
+  <h2>Samdráttarskeið á Íslandi</h2>
+  <p>Veldu tvö tímabil til að bera saman lengd samdráttar, mesta samdrátt og verðbólgu.
+    Hver súla sýnir hversu mikið landsframleiðsla dróst saman frá sama ársfjórðungi árið áður.
+    Báðir dálkar nota sama kvarða.</p>
+  {(gdp.status !== "ok" || cpi.status !== "ok") && <em>Gögn hafa ekki uppfærst að fullu.</em>}
+  <div class="episodes">
+    {[0, longest || 1].map((initial, side) => (
+      <div class="episode">
+        <label>Tímabil {side+1}
+          <select>
+            {runs.map((run,i) => (
+              <option value={i} selected={i === initial}>
+                {dateLabel(run[0].period)}{run.length > 1 && " – " + dateLabel(run.at(-1).period)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <div aria-live="polite">
+        {runs.map((run,i) => (
+          <div hidden={i !== initial} data-run={i}>
+            <p><strong>{run.length} {run.length === 1 ? "ársfjórðungur" : "ársfjórðungar"}</strong> · Mesti samdráttur {format(Math.max(...run.map(p => -p.value)))}%</p>
+            <table>
+              <thead><tr><th>Ársfj.</th><th>Hagvöxtur</th><th>Verðbólga</th></tr></thead>
+              <tbody>{run.map(p => (
+                <tr>
+                  <td>{p.period.slice(-1) + "F " + p.period.slice(0,4)}</td>
+                  <td><span class="loss" style={{"--loss": (-100*p.value/scale) + "%"}}>{format(p.value)}%</span></td>
+                  <td>{prices.has(p.period) ? format(prices.get(p.period)) + "%" : "—"}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+            {run.at(-1).period === gdp.latest.period && <small>Nær til nýjasta birta ársfjórðungs.</small>}
+            {run[0].period === gdp.points[0].period && <small>Hefst við upphaf gagnaraðar.</small>}
+          </div>
+        ))}
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="period">Hér teljast samfelldir ársfjórðungar með neikvæðan hagvöxt milli ára eitt tímabil.
+    Þetta er ekki opinber tímasetning efnahagslægða. Verðbólga er meðaltal ársverðbólgu þriggja mánaða.</p>
+  <a href={gdp.href}>Landsframleiðsla →</a> · <a href={cpi.href}>Verðbólga →</a>
+</section>
+)}
+<script>
+  for (const card of document.querySelectorAll(".episode")) {
+    const select = card.querySelector("select")!;
+    const update = () => {
+      for (const block of card.querySelectorAll<HTMLElement>("[data-run]"))
+        block.hidden = block.dataset.run !== select.value;
+    };
+    select.onchange = update;
+    update();
+  }
+</script>
+<style>
+  .episodes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:16px}
+  .episode {min-width:0;padding:14px;border-radius:8px;border:1px solid var(--border);font-size:14px}
+  .episode label {font-weight:650}
+  .episode select {display:block;width:100%;margin-top:6px;font-size:13px}
+  .episode table {width:100%;min-width:0;font-size:13px}
+  .episode th,.episode td {padding:8px 3px;text-align:right}
+  .episode :is(th,td):first-child {text-align:left}
+  .episode td:nth-child(2) {width:42%}
+  .loss {display:block;background:linear-gradient(to left,#fbd8d6 var(--loss),transparent var(--loss));padding-right:4px;font-weight:600}
+</style>

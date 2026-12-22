@@ -132,7 +132,13 @@ uses one percentage axis, dates each period at its start and draws policy rates 
   arithmetic mean of the three monthly year-on-year CPI rates for that quarter.
   Four labeled regions split at zero growth and the configured inflation target.
   The orange dot marks the selected quarter. Optional blue dots show up to seven
-  prior observations without connecting lines. Both views use the same scale.
+  prior observations. Labels identify quarters (3F means Q3). Selecting a label
+  or dot changes the end of the window. The optional dotted trail only connects
+  consecutive quarters. Both views use the same scale.
+- The contraction explorer groups consecutive quarters with strictly negative
+  GDP growth year over year. Missing quarters break runs. This descriptive rule
+  does not date recessions. Both panels scale bars to the largest contraction
+  across all runs. Inflation uses the same three-month average as the home plot.
 - FLV par yields use the 3, 5 and 10 year columns. Use only dates in both
   nominal and indexed series within the chosen window. CSV export remains off.
   The purchasing power calculator uses headline CPI. The trend tool extends

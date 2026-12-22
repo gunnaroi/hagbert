@@ -1,4 +1,5 @@
 ---
+import Contractions from "../components/Contractions.astro";
 import Layout from "../layouts/Layout.astro";
 import { base, byId, dateLabel } from "../data.js";
 const months = byId.cpi_headline.raw.map((p) => p.period);
@@ -16,6 +17,7 @@ const indices = [
   <div class="filters">
     <a href="#sundurlidun">Sundurliðun vaxta</a>
     <a href="#kaupmattur">Kaupmáttar­reiknivél</a>
+    <a href="#samdrattur">Samdráttarskeið</a>
     <a href="#leitni">Frávik frá leitni</a>
   </div>
   <div id="tools" data-base={base}>
@@ -119,6 +121,7 @@ const indices = [
       <a id="source">Frumgögn Hagstofunnar →</a>
     </section>
   </div>
+  <Contractions />
 </Layout>
 <script>
   import { init } from "../calculators.js";

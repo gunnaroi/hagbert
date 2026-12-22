@@ -57,12 +57,17 @@ const observations = quarters(byId.gdp.points, byId.cpi_headline.points);
         <label class="cycle-toggle">
           <input type="checkbox" /> Sýna fyrri ársfjórðunga
         </label>
+        <label class="cycle-toggle" hidden>
+          <input type="checkbox" /> Tengja punkta með punktalínu
+        </label>
+        <p class="period">F stendur fyrir ársfjórðung. Veldu punkt eða merkingu til að skoða tímabilið.</p>
         <p class="period">
           Hagvöxtur miðast við sama fjórðung fyrra árs. Verðbólga er meðaltal
           þriggja mánaðarlegra ársbreytinga vísitölu neysluverðs.
         </p>
         <a href={base + "hagvoxtur/"}>Hagvöxtur →</a> ·{" "}
         <a href={base + "verdbolga/"}>Verðbólga →</a>
+        <p><a href={base + "verkfaeri/#samdrattur"}>Bera saman samdráttarskeið →</a></p>
       </div>
     </div>
     {[byId.gdp, byId.cpi_headline].some((x) => x.status !== "ok") && (
@@ -71,14 +76,22 @@ const observations = quarters(byId.gdp.points, byId.cpi_headline.points);
   </section>
 )}
 <script>
-  import { format } from "../tools.js";
+  import { format, cycleLabels, shifted } from "../tools.js";
   const panel = document.querySelector<HTMLElement>(".cycle");
   if (panel) {
     const observations = JSON.parse(panel.dataset.observations!);
     const target = Number(panel.dataset.target);
     const select = panel.querySelector("select")!;
     const svg = panel.querySelector("svg")!;
-    const history = panel.querySelector("input")!;
+    const [history, line] = panel.querySelectorAll("input");
+    line.onchange = update;
+    svg.addEventListener("click", e => {
+      const mark = (e.target as Element).closest("[data-quarter]");
+      if (mark) {
+        select.value = mark.getAttribute("data-quarter")!;
+        update();
+      }
+    });
     function update() {
       const end = observations.findIndex((p) => p.period === select.value);
       const recent = observations.slice(Math.max(0, end - 7), end + 1);
@@ -96,12 +109,37 @@ const observations = quarters(byId.gdp.points, byId.cpi_headline.points);
       for (const v of [target - height, target, target + height]) {
         content += `<text x="35" y="${y(v)+4}" text-anchor="end">${format(v)}</text>`;
       }
-      for (const p of history.checked ? recent : [current]) {
+      const show = history.checked && !history.disabled;
+      line.parentElement!.hidden = !show;
+      const points = (show ? recent : [current]).map(p => ({
+        x: x(p.x), y: y(p.y), row: p,
+      }));
+      if (show && line.checked) {
+        const path = points.map(({x,y,row}, i) =>
+          (i && shifted(points[i-1].row.period, 1) === row.period ? "L" : "M") + x + " " + y
+        ).join(" ");
+        content += `<path class="cycle-trail" d="${path}" fill="none" stroke="var(--link)"
+          stroke-dasharray="1 4" stroke-linecap="round" stroke-width="1.6" opacity=".7"/>`;
+      }
+      const labels = cycleLabels(points);
+      for (const {x,y,point} of labels) {
+        content += `<path stroke="var(--muted)" stroke-width=".8" d="M${point.x} ${point.y}L${x} ${y}"/>`;
+      }
+      for (const {x,y,point} of labels) {
+        const p = point.row;
         const active = p === current;
-        content += `<circle cx="${x(p.x)}" cy="${y(p.y)}" r="${active ? 8 : 4}"
-          stroke="var(--paper)" stroke-width="${active ? 2 : 1}"
-          fill="var(--${active ? 'accent' : 'link'})">
-          <title>${p.period} · ${format(p.x)}% / ${format(p.y)}%</title></circle>`;
+        const [year,q] = p.period.split("Q");
+        content += `<g data-quarter="${p.period}">
+          <title>${q}. ársfj. ${year} · Hagvöxtur ${format(p.x)}% · Verðbólga ${format(p.y)}%</title>
+          <text class="quarter-tag" x="${x}" y="${y+4}" text-anchor="middle"
+            fill="var(--${active ? 'warning' : 'primary'})">${q}F ${year}</text>
+          </g>`;
+      }
+      for (const {x,y,row} of points) {
+        const active = row === current;
+        content += `<circle data-quarter="${row.period}" cx="${x}" cy="${y}" r="${active ? 8 : 5}"
+          stroke="var(--paper)" stroke-width="1.5" fill="var(--${active ? 'accent' : 'link'})">
+          <title>${row.period} · ${format(row.x)}% / ${format(row.y)}%</title></circle>`;
       }
       svg.querySelector(".cycle-data")!.innerHTML = content;
       const growth = current.x < 0 ? "Samdráttur" : current.x > 0 ? "Hagvöxtur" : "Enginn hagvöxtur";

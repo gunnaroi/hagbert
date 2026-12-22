@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  contractions, cycleLabels,
   rateDelta,
   shifted,
   change,
@@ -73,4 +74,18 @@ test("policy rates use the last effective date at the cutoff", () => {
   const rows = [{period:"2025-12-19",value:7},{period:"2025-12-30",value:7.25},{period:"2026-12-21",value:8}];
   assert.equal(rateDelta(rows).text, "+1,00");
   assert.equal(rateDelta(rows,true).text, "+0,75");
+});
+
+test("contractions end at zero or missing quarters, including across years", () => {
+  const rows = ["2023Q4","2024Q1","2024Q2","2024Q3","2025Q1"].map((period,i) =>
+    ({period,value: i===2 ? 0 : -1}));
+  assert.deepEqual(contractions(rows), [[rows[4]], [rows[3]], rows.slice(0,2)]);
+});
+test("overlapping quarters receive separate labels outside the point cluster", () => {
+  const labels = cycleLabels(Array.from({length:8},()=>({x:214,y:154})));
+  for (const [i,a] of labels.entries()) {
+    assert(Math.abs(a.x-214)>=38 || Math.abs(a.y-154)>=18);
+    for (const b of labels.slice(i+1))
+      assert(Math.abs(a.x-b.x)>=59 || Math.abs(a.y-b.y)>=20);
+  }
 });

@@ -887,3 +887,19 @@ nav details div {
   .cycle-labels { font-size: 15px; }
   .cycle h2 { gap: 8px; }
 }
+
+.cycle-toggle + .cycle-toggle { margin-top: 8px; }
+.cycle-toggle[hidden] { display: none; }
+.cycle-data [data-quarter] { cursor: pointer; }
+.quarter-tag {
+  font-size: 12px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+.cycle-data [data-quarter]:hover text { text-decoration: underline; }
+@media (max-width: 480px) {
+  .quarter-tag { font-size: 13px; }
+}

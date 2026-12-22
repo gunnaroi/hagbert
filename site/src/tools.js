@@ -113,3 +113,36 @@ export function rateDelta(points, ytd = false) {
   const delta = Number((end.value - start.value).toFixed(places)) || 0;
   return { period: start.period, value: delta, text: format(delta, places, true) };
 }
+
+// Place the newest label first. Keep the outer bands free for quadrant titles.
+export function cycleLabels(points) {
+  const labels = [];
+  for (const point of points.slice().reverse()) {
+    let best, score = Infinity;
+    for (let y = 79; y <= 229; y += 3) {
+      for (let x = 70; x <= 358; x += 4) {
+        // Prefer a label on the same side of both reference lines.
+        const across = (x-214)*(point.x-214) < 0 || (y-154)*(point.y-154) < 0;
+        const distance = (x-point.x)**2 + (y-point.y)**2 + (across ? 1800 : 0);
+        if (distance >= score) continue;
+        if (points.some(p => Math.abs(p.x-x) < 38 && Math.abs(p.y-y) < 18)) continue;
+        if (labels.some(p => Math.abs(p.x-x) < 59 && Math.abs(p.y-y) < 20)) continue;
+        best = { x, y, point };
+        score = distance;
+      }
+    }
+    labels.push(best);
+  }
+  return labels;
+}
+
+export function contractions(rows) {
+  const runs = [];
+  for (const row of rows) {
+    if (!(row.value < 0)) continue;
+    const prior = runs.at(-1)?.at(-1);
+    if (!prior || shifted(prior.period, 1) !== row.period) runs.push([]);
+    runs.at(-1).push(row);
+  }
+  return runs.reverse();
+}
