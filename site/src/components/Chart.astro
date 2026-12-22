@@ -1,15 +1,23 @@
 ---
-import { series, base } from "../data.js";
-const { item, second, group } = Astro.props;
+import { series, base, site } from "../data.js";
+const { item, second, group, years = 5 } = Astro.props;
 const options = (
-  group ?? series.filter((x) => (item?.peer ? x.peer === item.peer : !x.peer))
+  group ??
+  series.filter((x) =>
+    item?.peer
+      ? x.peer === item.peer
+      : !x.peer && x.contribution === Boolean(item?.contribution),
+  )
 ).filter((x) => x.latest);
 ---
 
 {options.length > 0 && (
   <section
     class="chart"
+    data-years={years}
+    data-brand={site.name}
     data-base={base}
+    data-suffix={item?.contribution ? " pr.st." : "%"}
     data-first={item?.id || "cpi_headline"}
     data-second={second ?? (item ? "" : "policy_rate")}
   >
@@ -24,6 +32,7 @@ const options = (
                 value={x.id}
                 data-step={String(x.step)}
                 data-unit={x.unit}
+                data-agency={x.agency.split(" (")[0]}
               >
                 {x.label}
               </option>
@@ -33,7 +42,7 @@ const options = (
       ))}
       <div class="ranges">
         {[1, 3, 5, 10, 0].map((n) => (
-          <button data-years={n} aria-pressed={String(n === 5)}>
+          <button data-years={n} aria-pressed={String(n === years)}>
             {n ? n + " ár" : "Allt"}
           </button>
         ))}
@@ -47,6 +56,11 @@ const options = (
     >
       <svg width="100%" height="280"></svg>
       <output hidden></output>
+    </div>
+    <div class="exports">
+      <span role="status"></span>
+      <button class="share">Afrita tengil</button>
+      <button class="png">Sækja mynd ↓</button>
     </div>
   </section>
 )}

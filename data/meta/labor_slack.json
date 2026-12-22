@@ -1,0 +1,67 @@
+{
+ "id": "labor_slack",
+ "title": "Slaki á vinnumarkaði",
+ "short_title": "Slaki á vinnumarkaði",
+ "area": "jobs",
+ "source": {
+  "agency": "Hagstofa Íslands",
+  "dataset": "VIN00004",
+  "url": "https://px.hagstofa.is/pxen/pxweb/en/Samfelag/vinnumarkadur/vinnumarkadsrannsokn/1_manadartolur/VIN00004.px",
+  "module": "pipelines/sources/hagstofa.py",
+  "lang": "en",
+  "table": "Samfelag/vinnumarkadur/vinnumarkadsrannsokn/1_manadartolur/VIN00004.px",
+  "time_dim": "Mánuður",
+  "selection": {
+   "Slaki - ómætt þörf fyrir atvinnu": [
+    "1"
+   ],
+   "Kyn": [
+    "0"
+   ],
+   "Eining": [
+    "2"
+   ]
+  }
+ },
+ "licence": "CC-BY-4.0",
+ "downloadable": true,
+ "fetch": "auto",
+ "frequency": "M",
+ "unit": "Hlutfall (%)",
+ "seasonal_adjustment": "seasonally_adjusted",
+ "transforms": [
+  "level"
+ ],
+ "release": {
+  "calendar": "hagstofa",
+  "rule": "Mánaðarlega",
+  "lag_days": 60
+ },
+ "validation": {
+  "range": [
+   0,
+   100
+  ],
+  "revision_alert": 2
+ },
+ "pages": [
+  {
+   "page": "jobs",
+   "section": "labor_slack"
+  }
+ ],
+ "original": false,
+ "step": false,
+ "owner": "gunnaroi",
+ "verified_against": [
+  {
+   "url": "https://px.hagstofa.is/pxen/api/v1/en/Samfelag/vinnumarkadur/vinnumarkadsrannsokn/1_manadartolur/VIN00004.px",
+   "checked_on": "2026-12-22",
+   "by": "Codex"
+  }
+ ],
+ "notes": "Ómætt þörf fyrir atvinnu sem hlutfall af vinnuafli og mögulegu viðbótarvinnuafli. Árstíðaleiðréttar tölur Hagstofunnar.",
+ "fetched_at": "2026-12-22T18:39:36+00:00",
+ "rows": 287,
+ "last_period": "2026M11"
+}

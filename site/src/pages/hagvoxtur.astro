@@ -1,0 +1,95 @@
+---
+import Topic from "../components/Topic.astro";
+import History from "../components/History.astro";
+import Chart from "../components/Chart.astro";
+import { byId, base } from "../data.js";
+const main = [
+  "gdp",
+  "consumption",
+  "government",
+  "investment",
+  "domestic_demand",
+  "exports",
+  "imports",
+];
+const parts = [
+  "consumption",
+  "government",
+  "investment",
+  "inventories",
+  "exports",
+  "imports",
+].map((id) => "contrib_" + id);
+const trade = [
+  "exports",
+  "goods_exports",
+  "services_exports",
+  "imports",
+  "goods_imports",
+  "services_imports",
+];
+const investment = [
+  "investment",
+  "business_investment",
+  "housing_investment",
+  "public_investment",
+];
+---
+
+<Topic
+  area="growth"
+  ids={["gdp", "domestic_demand", "investment"]}
+  links={{
+    vokstur: "Þjóðarútgjöld",
+    framlag: "Framlag til hagvaxtar",
+    fjarfesting: "Fjárfesting",
+    vidskipti: "Utanríkisviðskipti",
+  }}
+>
+  <div id="vokstur">
+    <History title="Hagvöxtur og þjóðarútgjöld" ids={main} />
+  </div>
+  <p>
+    Hver tala sýnir magnbreytingu frá sama ársfjórðungi fyrra árs. Þjóðarútgjöld
+    ná til neyslu, fjárfestingar og birgðabreytinga innanlands. Til að fá
+    landsframleiðslu bætist útflutningur við og innflutningur dregst frá.
+  </p>
+  <Chart
+    item={byId.gdp}
+    second="domestic_demand"
+    group={main.map((k) => byId[k])}
+  />
+  <div id="framlag">
+    <History title="Hvað skýrir hagvöxtinn?" ids={parts} bar />
+  </div>
+  <p>
+    Framlag mælir hversu mörg prósentustig hver liður leggur til hagvaxtar milli
+    ára. Aukinn innflutningur kemur fram með neikvæðu formerki. Mismunur er
+    birtur hagvöxtur að frádreginni samtölu framlagsliða. Hann getur verið meiri
+    en skýrist af námundun einni saman.
+  </p>
+  <Chart
+    item={byId.contrib_exports}
+    second="contrib_imports"
+    group={parts.map((k) => byId[k])}
+  />
+  <div id="fjarfesting">
+    <History title="Fjárfesting eftir aðilum" ids={investment} />
+  </div>
+  <Chart
+    item={byId.housing_investment}
+    second="business_investment"
+    group={investment.map((k) => byId[k])}
+  />
+  <div id="vidskipti">
+    <History title="Vöru- og þjónustuviðskipti" ids={trade} />
+  </div>
+  <Chart
+    item={byId.goods_exports}
+    second="services_exports"
+    group={trade.map((k) => byId[k])}
+  />
+  <a href={base + "greining/#eftirspurn"}>
+    Er eftirspurn of mikil eða of lítil? →
+  </a>
+</Topic>

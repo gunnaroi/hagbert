@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import Chart from "../components/Chart.astro";
-import { series, byId, number, dateLabel, base, site } from "../data.js";
+import { series, dateLabel, base, site, routes, topics } from "../data.js";
 function spark(x) {
   if (!x.latest) return "";
   const start = new Date(x.latest.date);
@@ -18,6 +18,7 @@ function spark(x) {
     )
     .join(" ");
 }
+import Cycle from "../components/Cycle.astro";
 import Question from "../components/Question.astro";
 import { questions } from "../analysis.js";
 import { upcoming, calendar } from "../calendar.js";
@@ -79,6 +80,23 @@ const latestDate = (x) => dateLabel(x.latest?.period);
   <section class="questions">
     {questions.map((q) => (
       <Question q={q} />
+    ))}
+  </section>
+  <Cycle />
+  <h2>
+    Nánar um hagkerfið <a href={base + "verkfaeri/"}>Verkfæri →</a>
+  </h2>
+  <section class="explore">
+    {Object.entries({
+      growth: "Framlag til hagvaxtar, fjárfesting og viðskipti",
+      jobs: "Atvinnuleysi eftir aldri, slaki og kaupmáttur",
+      inflation: "Verðbreytingar eftir útgjaldaflokkum",
+      money: "Vaxtaferill, raunvextir og verðbólguálag",
+    }).map(([key, text]) => (
+      <a href={base + routes[key] + "/"}>
+        <h3>{topics[key]} →</h3>
+        <span>{text}</span>
+      </a>
     ))}
   </section>
   <h2 id="samanburdur">Samanburður hagvísa</h2>

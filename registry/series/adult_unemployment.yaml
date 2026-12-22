@@ -1,0 +1,46 @@
+id: adult_unemployment
+title: Atvinnuleysi 25–74 ára
+short_title: Atvinnuleysi 25–74 ára
+area: jobs
+source:
+  agency: Hagstofa Íslands
+  dataset: VIN00002
+  url: https://px.hagstofa.is/pxen/pxweb/en/Samfelag/vinnumarkadur/vinnumarkadsrannsokn/1_manadartolur/VIN00002.px
+  module: pipelines/sources/hagstofa.py
+  lang: en
+  table: Samfelag/vinnumarkadur/vinnumarkadsrannsokn/1_manadartolur/VIN00002.px
+  time_dim: Mánuður
+  selection:
+    Kyn/aldur:
+    - '4'
+    Eining:
+    - '7'
+licence: CC-BY-4.0
+downloadable: true
+fetch: auto
+frequency: M
+unit: Hlutfall (%)
+seasonal_adjustment: seasonally_adjusted
+transforms:
+- level
+release:
+  calendar: hagstofa
+  rule: Mánaðarlega
+  lag_days: 60
+validation:
+  range:
+  - 0
+  - 100
+  revision_alert: 2
+pages:
+- page: jobs
+  section: adult_unemployment
+original: false
+step: false
+owner: gunnaroi
+verified_against:
+- url: https://px.hagstofa.is/pxen/api/v1/en/Samfelag/vinnumarkadur/vinnumarkadsrannsokn/1_manadartolur/VIN00002.px
+  checked_on: '2026-12-22'
+  by: Codex
+notes: Árstíðaleiðréttar mánaðartölur úr vinnumarkaðsrannsókn Hagstofunnar. Hlutfall
+  atvinnulausra af vinnuafli í aldurshópnum.

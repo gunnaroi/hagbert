@@ -11,6 +11,19 @@ export const topics = {
   money: "Vextir",
   fiscal: "Ríkisfjármál",
 };
+export const routes = {
+  growth: "hagvoxtur",
+  jobs: "vinnumarkadur",
+  inflation: "verdbolga",
+  money: "vextir",
+  fiscal: "rikisfjarmal",
+};
+export const shortcuts = {
+  growth: ["gdp", "consumption", "domestic_demand", "investment"],
+  jobs: ["unemployment", "employment_rate", "wages", "real_wages"],
+  inflation: ["cpi_headline", "cpi_ex_housing"],
+  money: ["policy_rate", "yield_nominal", "yield_real"],
+};
 const names = {
   gdp: "Hagvöxtur",
   unemployment: "Atvinnuleysi",
@@ -60,7 +73,10 @@ export const series = index.series
         policy_rate: "Stýrivextir Seðlabankans",
       }[x.id] ?? name;
     const unit =
-      x.peer || x.area === "fiscal" || x.id.startsWith("yield_")
+      x.contribution ||
+      x.peer ||
+      x.area === "fiscal" ||
+      x.id.startsWith("yield_")
         ? x.unit
         : x.annual
           ? "Ársbreyting"
@@ -78,7 +94,8 @@ export const series = index.series
       raw: data.data,
       latest,
       value: latest
-        ? number(latest.value, x.frequency === "D" ? 2 : 1) + "%"
+        ? number(latest.value, x.frequency === "D" ? 2 : 1) +
+          (x.contribution ? " pr.st." : "%")
         : "—",
       href: x.rows ? base + "series/" + x.id + "/" : undefined,
     };

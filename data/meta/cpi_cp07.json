@@ -1,0 +1,82 @@
+{
+ "id": "cpi_cp07",
+ "title": "Ferðir og flutningar",
+ "short_title": "Ferðir og flutningar",
+ "area": "inflation",
+ "source": {
+  "agency": "Hagstofa Íslands",
+  "dataset": "VIS01300",
+  "url": "https://px.hagstofa.is/pxen/pxweb/en/Efnahagur/visitolur/1_vnv/2_undirvisitolur/VIS01300.px",
+  "module": "pipelines/sources/hagstofa.py",
+  "lang": "en",
+  "table": "Efnahagur/visitolur/1_vnv/2_undirvisitolur/VIS01300.px",
+  "time_dim": "Month",
+  "selection": {
+   "Item": [
+    "index"
+   ],
+   "Subindex": [
+    "CP07"
+   ]
+  },
+  "batch": {
+   "Subindex": [
+    "CP01",
+    "CP02",
+    "CP03",
+    "CP04",
+    "CP05",
+    "CP06",
+    "CP07",
+    "CP08",
+    "CP09",
+    "CP10",
+    "CP11",
+    "CP12",
+    "CP13"
+   ]
+  }
+ },
+ "licence": "CC-BY-4.0",
+ "downloadable": true,
+ "fetch": "auto",
+ "frequency": "M",
+ "unit": "Vísitala",
+ "seasonal_adjustment": "none",
+ "transforms": [
+  "level",
+  "yoy"
+ ],
+ "release": {
+  "calendar": "hagstofa",
+  "rule": "Mánaðarlega",
+  "lag_days": 60
+ },
+ "validation": {
+  "range": [
+   1,
+   10000
+  ],
+  "revision_alert": 1
+ },
+ "pages": [
+  {
+   "page": "inflation",
+   "section": "cpi_cp07"
+  }
+ ],
+ "original": false,
+ "step": false,
+ "owner": "gunnaroi",
+ "verified_against": [
+  {
+   "url": "https://px.hagstofa.is/pxen/api/v1/en/Efnahagur/visitolur/1_vnv/2_undirvisitolur/VIS01300.px",
+   "checked_on": "2026-12-22",
+   "by": "Codex"
+  }
+ ],
+ "notes": "Undirvísitala neysluverðs, flokkur CP07. Ársbreyting frá sama mánuði fyrra árs í nýju flokkunarkerfi Hagstofunnar.",
+ "fetched_at": "2026-12-22T18:39:35+00:00",
+ "rows": 24,
+ "last_period": "2026M12"
+}

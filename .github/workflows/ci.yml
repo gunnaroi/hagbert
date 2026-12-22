@@ -19,6 +19,7 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: site/package.json
+      - run: node --test site/tests/*.test.mjs
       - run: npm install
         working-directory: site
       - run: uv run python -m pipelines.build.site_data

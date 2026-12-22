@@ -1,0 +1,113 @@
+---
+import Topic from "../components/Topic.astro";
+import Chart from "../components/Chart.astro";
+import { byId, base, series, dateLabel, number } from "../data.js";
+const group = series.filter((x) => x.area === "money" && !x.peer);
+const bonds = group.filter((x) => x.id !== "policy_rate");
+const rates = Object.fromEntries(
+  bonds.map((x) => [
+    x.id,
+    Object.fromEntries(x.points.map((p) => [p.period, p.value])),
+  ]),
+);
+const day = byId.yield_nominal.points.findLast((p) =>
+  bonds.every((x) => p.period in rates[x.id]),
+)?.period;
+const curve = [3, 5, 10].map((years) => {
+  const suffix = years === 10 ? "" : "_" + years;
+  const nominal = byId["yield_nominal" + suffix],
+    real = byId["yield_real" + suffix];
+  return {
+    years,
+    nominal,
+    real,
+    n: rates[nominal.id][day],
+    r: rates[real.id][day],
+  };
+});
+const changes = byId.policy_rate.points
+  .filter((p, i, items) => i > 0 && items[i - 1].value !== p.value)
+  .slice(-10)
+  .reverse();
+---
+
+<Topic
+  area="money"
+  ids={["policy_rate", "yield_nominal", "yield_real"]}
+  links={{
+    ferill: "Vaxtaferill",
+    krafa: "Ávöxtunarkrafa",
+    stefna: "Stýrivextir",
+  }}
+>
+  <h2 id="ferill">
+    Vextir eftir lánstíma{" "}
+    <a href={base + "verkfaeri/#sundurlidun"}>Sundurliða breytingu →</a>
+  </h2>
+  <p>Síðasti sameiginlegi viðskiptadagur · {dateLabel(day)}</p>
+  {day && (
+    <table>
+      <thead>
+        <tr>
+          <th>Lánstími</th>
+          <th>Nafnvextir</th>
+          <th>Raunvextir</th>
+          <th>Verðbólguálag</th>
+        </tr>
+      </thead>
+      <tbody>
+        {curve.map((x) => (
+          <tr>
+            <td>{x.years} ár</td>
+            <td>
+              <a href={x.nominal.href}>{number(x.n, 2)}%</a>
+            </td>
+            <td>
+              <a href={x.real.href}>{number(x.r, 2)}%</a>
+            </td>
+            <td>{number(x.n - x.r, 2)} pr.st.</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+  <p>
+    Seðlabankinn reiknar par-vexti ríkisskuldabréfa til fasts lánstíma.
+    Verðbólguálag er hér munur óverðtryggðra og verðtryggðra vaxta. Þar geta
+    bæði verðbólguvæntingar og áhættuálag skipt máli.
+  </p>
+  <h2 id="krafa">Skammtíma- og langtímavextir</h2>
+  <Chart item={byId.yield_nominal_3} second="yield_nominal" group={group} />
+  <h2 id="stefna">Stýrivextir og langtímavextir</h2>
+  <Chart item={byId.policy_rate} second="yield_nominal" group={group} />
+  <h2>Síðustu breytingar á stýrivöxtum</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Fyrsti dagur með nýju gildi</th>
+        <th>Stýrivextir</th>
+        <th>Breyting í punktum</th>
+      </tr>
+    </thead>
+    <tbody>
+      {changes.map((p) => {
+        const previous =
+          byId.policy_rate.points[byId.policy_rate.points.indexOf(p) - 1];
+        return (
+          <tr>
+            <td>{dateLabel(p.period)}</td>
+            <td>{number(p.value, 2)}%</td>
+            <td>
+              {p.value > previous.value ? "+" : ""}
+              {number(100 * (p.value - previous.value), 0)}
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+  <p>
+    Dagsetning í tímaröð getur verið önnur en tilkynningardagur. Sjá{" "}
+    <a href={base + "dagatal/"}>dagatal vaxtaákvarðana</a>.
+  </p>
+</Topic>

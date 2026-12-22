@@ -7,6 +7,9 @@ import {
   credit,
   base,
   topics,
+  routes,
+  shortcuts,
+  byId,
   series,
   dateLabel,
   fetched,
@@ -47,8 +50,12 @@ const vars = Object.entries({ ...brand.colors, ...brand.fonts })
               <details name="menu">
                 <summary>{name}</summary>
                 <div>
-                  {series
-                    .filter((x) => x.area === key && x.href && !x.peer)
+                  <a class="overview" href={base + routes[key] + "/"}>
+                    Yfirlit og sundurliðun →
+                  </a>
+                  {shortcuts[key]
+                    .map((id) => byId[id])
+                    .filter((x) => x?.href)
                     .map((x) => (
                       <a href={x.href}>{x.label}</a>
                     ))}
@@ -58,6 +65,7 @@ const vars = Object.entries({ ...brand.colors, ...brand.fonts })
           <a href={base + "rikisfjarmal/"}>Ríkisfjármál</a>
           <a href={base + "lond/"}>Lönd</a>
           <a href={base + "greining/"}>Greining</a>
+          <a href={base + "verkfaeri/"}>Verkfæri</a>
           <a href={base + "dagatal/"}>Dagatal</a>
           <a href={base + "um/"}>Um vefinn</a>
         </nav>
@@ -86,6 +94,17 @@ const vars = Object.entries({ ...brand.colors, ...brand.fonts })
         />
         <button aria-label="Loka">×</button>
       </form>
+      {Object.entries(routes).map(([key, path]) => (
+        <a href={base + path + "/"} data-key={topics[key] + " yfirlit"}>
+          {topics[key]} · yfirlit
+        </a>
+      ))}
+      <a
+        href={base + "verkfaeri/"}
+        data-key="verkfæri reiknivél vextir verðlag kaupmáttur"
+      >
+        Verkfæri
+      </a>
       {series
         .filter((x) => x.href)
         .map((x) => (

@@ -1,7 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Chart from "../../components/Chart.astro";
-import { series, base, number, dateLabel, topics } from "../../data.js";
+import { series, base, number, dateLabel, topics, routes } from "../../data.js";
 export function getStaticPaths() {
   return series
     .filter((x) => x.rows)
@@ -22,7 +22,10 @@ const related = series.filter(
 ---
 
 <Layout title={x.label}>
-  <a href={base}>← Lykiltölur</a>
+  <a href={base}>Lykiltölur</a> /{" "}
+  <a href={base + (x.peer ? "lond" : routes[x.area]) + "/"}>
+    {x.peer ? "Lönd" : topics[x.area]}
+  </a>
   <h1>{x.label}</h1>
   <div class="hero">
     <strong>{x.value}</strong> {x.unit} · {dateLabel(x.latest?.period)}
@@ -30,7 +33,6 @@ const related = series.filter(
   {x.status === "stale" && (
     <em>Uppfærsla mistókst. Síðustu tiltæku gögn eru sýnd.</em>
   )}
-  {x.peer && <a href={base + "lond/"}>Samanburður landa →</a>}
   {x.area === "fiscal" && (
     <a href={base + "rikisfjarmal/"}>Yfirlit ríkisfjármála →</a>
   )}
@@ -82,7 +84,8 @@ const related = series.filter(
               <td>{number(x.raw.find((v) => v.period === r.period).value)}</td>
             )}
             <td>
-              {number(r.value, x.frequency === "D" ? 2 : 1)}%
+              {number(r.value, x.frequency === "D" ? 2 : 1)}
+              {x.contribution ? " pr.st." : "%"}
               {r.flag && <small> ({r.flag})</small>}
             </td>
           </tr>

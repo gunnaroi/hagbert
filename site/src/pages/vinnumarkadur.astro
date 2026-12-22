@@ -1,0 +1,60 @@
+---
+import Topic from "../components/Topic.astro";
+import History from "../components/History.astro";
+import Chart from "../components/Chart.astro";
+import { byId, base } from "../data.js";
+const employment = [
+  "employment_rate",
+  "participation",
+  "unemployment",
+  "labor_slack",
+  "youth_unemployment",
+  "adult_unemployment",
+];
+const wages = ["wages", "real_wages", "cpi_headline"];
+---
+
+<Topic
+  area="jobs"
+  ids={["unemployment", "employment_rate", "real_wages"]}
+  links={{
+    vinna: "Vinnuafl og slaki",
+    aldur: "Aldurshópar",
+    laun: "Laun og kaupmáttur",
+  }}
+>
+  <div id="vinna">
+    <History title="Vinnuafl og slaki" ids={employment} />
+  </div>
+  <p>
+    Atvinnuleysi er hlutfall af vinnuafli. Atvinnuþátttaka og hlutfall starfandi
+    miðast við alla íbúa á aldrinum 16–74 ára. Slaki nær einnig til ómættrar
+    þarfar fyrir vinnu utan hefðbundinnar atvinnuleysismælingar. Hlutföllin eru
+    árstíðaleiðrétt.
+  </p>
+  <Chart
+    item={byId.unemployment}
+    second="labor_slack"
+    group={employment.map((k) => byId[k])}
+  />
+  <h2 id="aldur">Atvinnuleysi eftir aldri</h2>
+  <Chart
+    item={byId.youth_unemployment}
+    second="adult_unemployment"
+    group={employment.map((k) => byId[k])}
+  />
+  <div id="laun">
+    <History title="Laun, kaupmáttur og verðlag" ids={wages} mode="pace" />
+  </div>
+  <p>
+    Berðu saman launahækkanir og verðlag á sama tímabili. Vísitala kaupmáttar
+    sýnir þróun launa að teknu tilliti til verðlags. Stutt tímabil á ársgrunni
+    geta ýkt áhrif einstakra kjarasamninga.
+  </p>
+  <Chart
+    item={byId.wages}
+    second="real_wages"
+    group={wages.map((k) => byId[k])}
+  />
+  <a href={base + "verkfaeri/#kaupmattur"}>Reikna kaupmátt →</a>
+</Topic>
