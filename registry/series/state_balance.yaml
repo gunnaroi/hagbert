@@ -1,0 +1,43 @@
+id: state_balance
+title: Afkoma ríkissjóðs
+short_title: Afkoma ríkissjóðs
+area: fiscal
+source:
+  agency: Hagstofa Íslands
+  dataset: THJ05211
+  lang: en
+  table: Efnahagur/fjaropinber/fjarmal_rikissjods/THJ05211.px
+  module: pipelines/sources/hagstofa.py
+  url: https://px.hagstofa.is/pxen/pxweb/en/Efnahagur/fjaropinber/fjarmal_rikissjods/THJ05211.px
+  selection:
+    Skipting:
+    - '5'
+  time_dim: Ár
+licence: CC-BY-4.0
+downloadable: true
+fetch: auto
+frequency: A
+unit: Hlutfall af VLF
+seasonal_adjustment: none
+transforms:
+- level
+release:
+  calendar: hagstofa
+  rule: Samkvæmt birtingaráætlun útgefanda
+  lag_days: 365
+validation:
+  range:
+  - -150
+  - 200
+  revision_alert: 2
+pages:
+- page: fiscal
+  section: state_balance
+original: false
+step: false
+owner: gunnaroi
+verified_against:
+- url: https://px.hagstofa.is/pxen/pxweb/en/Efnahagur/fjaropinber/fjarmal_rikissjods/THJ05211.px
+  checked_on: '2026-12-22'
+  by: Codex
+notes: Afkoma ríkissjóðs sem hlutfall af vergri landsframleiðslu sama árs.

@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Question from "../components/Question.astro";
+import Chart from "../components/Chart.astro";
+import { base, byId } from "../data.js";
+import { questions } from "../analysis.js";
+---
+
+<Layout title="Greining">
+  <a href={base}>← Lykiltölur</a>
+  <h1>Hagkerfið í fjórum spurningum</h1>
+  <div class="filters">
+    {questions.map((q) => (
+      <a href={"#" + q.id}>{byId[q.pair[0]].name}</a>
+    ))}
+  </div>
+  {questions.map((q) => (
+    <section>
+      <h2 id={q.id}>{q.title}</h2>
+      <Question q={q} detail />
+      <p>{q.method}</p>
+      <Chart item={byId[q.pair[0]]} second={q.pair[1]} />
+    </section>
+  ))}
+</Layout>

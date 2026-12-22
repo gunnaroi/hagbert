@@ -9,6 +9,7 @@ export const topics = {
   jobs: "Vinnumarkaður",
   inflation: "Verðbólga",
   money: "Vextir",
+  fiscal: "Ríkisfjármál",
 };
 const names = {
   gdp: "Hagvöxtur",
@@ -33,6 +34,7 @@ export const number = (v, digits = 1) =>
     .replace("-", "−");
 export function dateLabel(p) {
   if (!p) return "Bíður gagna";
+  if (/^\d{4}$/.test(p)) return p;
   if (p.includes("Q")) return p.slice(-1) + ". ársfj. " + p.slice(0, 4);
   const d = new Date(p.replace("M", "-") + (p.includes("M") ? "-01" : ""));
   return d.toLocaleDateString("is-IS", {
@@ -57,13 +59,16 @@ export const series = index.series
         real_wages: "Kaupmáttur launa",
         policy_rate: "Stýrivextir Seðlabankans",
       }[x.id] ?? name;
-    const unit = x.annual
-      ? "Ársbreyting"
-      : x.frequency === "Q"
-        ? "Magnbreyting milli ára"
-        : x.step
-          ? "Árs­vextir"
-          : "Árstíðaleiðrétt hlutfall";
+    const unit =
+      x.peer || x.area === "fiscal" || x.id.startsWith("yield_")
+        ? x.unit
+        : x.annual
+          ? "Ársbreyting"
+          : x.frequency === "Q"
+            ? "Magnbreyting milli ára"
+            : x.step
+              ? "Árs­vextir"
+              : "Árstíðaleiðrétt hlutfall";
     return {
       ...x,
       name,
@@ -72,7 +77,9 @@ export const series = index.series
       points,
       raw: data.data,
       latest,
-      value: latest ? number(latest.value, x.step ? 2 : 1) + "%" : "—",
+      value: latest
+        ? number(latest.value, x.frequency === "D" ? 2 : 1) + "%"
+        : "—",
       href: x.rows ? base + "series/" + x.id + "/" : undefined,
     };
   })

@@ -1,0 +1,1729 @@
+{
+ "events": [
+  {
+   "date": "2027-01-06",
+   "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í janúar 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-06",
+   "title": "Framleiðsla í landbúnaði í desember 2026",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-07",
+   "title": "Starfsfólk í grunnskólum árið 2025",
+   "topic": "Menntun",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-07",
+   "title": "Samræmd vísitala neysluverðs í desember 2026",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-08",
+   "title": "Vöruviðskipti í nóvember 2026 og bráðabirgðatölur í desember 2026",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-13",
+   "title": "Staðgreiðsluskyldar greiðslur í nóvember 2026",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-13",
+   "title": "Starfandi samkvæmt skrám í nóvember 2026",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-15",
+   "title": "Afli í desember 2026",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-22",
+   "title": "Vísitala byggingarkostnaðar í janúar 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-22",
+   "title": "Vísitala framleiðsluverðs í desember 2026",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-22",
+   "title": "Mánaðarleg launavísitala í desember 2026 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-28",
+   "title": "Gistinætur í desember 2026",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-28",
+   "title": "Vísitala neysluverðs í janúar 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-29",
+   "title": "Nýskráningar og gjaldþrot fyrirtækja á 4. ársfjórðungi 2026",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-29",
+   "title": "Vinnumarkaðurinn í desember 2026",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-29",
+   "title": "Vöruviðskipti í desember 2026",
+   "topic": "Utanríkisverslun",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-01",
+   "title": "Framleiðsla í landbúnaði í janúar 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-03",
+   "title": "Vaxtaákvörðun Seðlabankans",
+   "topic": "Peningastefna",
+   "form": "Yfirlýsing peningastefnunefndar",
+   "confirmed": true,
+   "source": "sedlabanki"
+  },
+  {
+   "date": "2027-02-05",
+   "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í febrúar 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-08",
+   "title": "Vöruviðskipti í janúar 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-09",
+   "title": "Samræmd vísitala neysluverðs í janúar 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-10",
+   "title": "Laus störf á 4. ársfjórðungi 2026",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-12",
+   "title": "Starfandi samkvæmt skrám í desember 2026",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-12",
+   "title": "Staðgreiðsluskyldar greiðslur í desember 2026",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-15",
+   "title": "Afli í janúar 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-22",
+   "title": "Mánaðarleg launavísitala í janúar 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-23",
+   "title": "Vísitala byggingarkostnaðar í febrúar 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-23",
+   "title": "Vísitala framleiðsluverðs í janúar 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-24",
+   "title": "Vinnumarkaðurinn í janúar 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-24",
+   "title": "Velta skv. VSK nóvember-desember 2026",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-25",
+   "title": "Vísitala neysluverðs í febrúar 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-25",
+   "title": "Gistinætur í janúar 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-26",
+   "title": "Vöru- og þjónustuviðskipti á 4. ársfjórðungi 2026, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-26",
+   "title": "Þjóðhagsreikningar 2026, áætlun",
+   "topic": "Þjóðhagsreikningar",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-02-26",
+   "title": "Vöruviðskipti í janúar 2027",
+   "topic": "Utanríkisverslun",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-01",
+   "title": "Framleiðsla í landbúnaði í febrúar 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-02",
+   "title": "Samræmd vísitala neysluverðs í febrúar 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-05",
+   "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í mars 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-08",
+   "title": "Vöruviðskipti í febrúar 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-10",
+   "title": "Vísitala heildarlauna og launakostnaðar á 4. ársfjórðungi 2026",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-12",
+   "title": "Starfandi samkvæmt skrám í janúar 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-12",
+   "title": "Staðgreiðsluskyldar greiðslur í janúar 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-15",
+   "title": "Afli í febrúar 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-17",
+   "title": "Fjármál hins opinbera 2026, áætlun",
+   "topic": "Fjármál hins opinbera",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-19",
+   "title": "Mánaðarleg launavísitala í febrúar 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-22",
+   "title": "Vísitala framleiðsluverðs í febrúar 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-22",
+   "title": "Vísitala byggingarkostnaðar í mars 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-23",
+   "title": "Gistinætur í febrúar 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-23",
+   "title": "Mannfjöldi 1. janúar 2027",
+   "topic": "Mannfjöldi",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-24",
+   "title": "Vísitala neysluverðs í mars 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-24",
+   "title": "Tekjuskiptingaruppgjör 2026 heimilisgeirinn, áætlun",
+   "topic": "Þjóðhagsreikningar",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-24",
+   "title": "Vinnumarkaðurinn í febrúar 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-31",
+   "title": "Samræmd vísitala neysluverðs í mars 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-03-31",
+   "title": "Vöruviðskipti í febrúar 2027",
+   "topic": "Utanríkisverslun",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-01",
+   "title": "Framleiðsla í landbúnaði í mars 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-05",
+   "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í apríl 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-07",
+   "title": "Vöruviðskipti í mars 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-07",
+   "title": "Vaxtaákvörðun Seðlabankans",
+   "topic": "Peningastefna",
+   "form": "Yfirlýsing peningastefnunefndar",
+   "confirmed": true,
+   "source": "sedlabanki"
+  },
+  {
+   "date": "2027-04-15",
+   "title": "Afli í mars 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-16",
+   "title": "Starfandi samkvæmt skrám í febrúar 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-16",
+   "title": "Staðgreiðsluskyldar greiðslur í febrúar 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-21",
+   "title": "Velta skv. VSK janúar-febrúar 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-21",
+   "title": "Mánaðarleg launavísitala í mars 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-21",
+   "title": "Vinnumarkaðurinn í mars 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-23",
+   "title": "Vísitala framleiðsluverðs í mars 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-23",
+   "title": "Nýskráningar og gjaldþrot fyrirtækja á 1. ársfjórðungi 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-23",
+   "title": "Vísitala byggingarkostnaðar í apríl 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-29",
+   "title": "Gistinætur í mars 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-29",
+   "title": "Vinnumarkaðurinn á 1. ársfjórðungi 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-29",
+   "title": "Vísitala neysluverðs í apríl 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-30",
+   "title": "Vöruviðskipti í mars 2027",
+   "topic": "Utanríkisverslun",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-03",
+   "title": "Framleiðsla í landbúnaði í apríl 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-04",
+   "title": "Samræmd vísitala neysluverðs í apríl 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-05",
+   "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í maí 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-07",
+   "title": "Vöruviðskipti í apríl 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-12",
+   "title": "Laus störf á 1. ársfjórðungi 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-14",
+   "title": "Starfandi samkvæmt skrám í mars 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-14",
+   "title": "Afli í apríl 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-14",
+   "title": "Staðgreiðsluskyldar greiðslur í mars 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-20",
+   "title": "Vaxtaákvörðun Seðlabankans",
+   "topic": "Peningastefna",
+   "form": "Yfirlýsing peningastefnunefndar",
+   "confirmed": true,
+   "source": "sedlabanki"
+  },
+  {
+   "date": "2027-05-21",
+   "title": "Mánaðarleg launavísitala í apríl 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-21",
+   "title": "Vísitala framleiðsluverðs í apríl 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-21",
+   "title": "Vísitala byggingarkostnaðar í maí 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-27",
+   "title": "Vöru- og þjónustuviðskipti á 1. ársfjórðungi 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-27",
+   "title": "Gistinætur í apríl 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-27",
+   "title": "Vinnumarkaðurinn í apríl 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-28",
+   "title": "Vísitala neysluverðs í maí 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-31",
+   "title": "Vöruviðskipti í apríl 2027",
+   "topic": "Utanríkisverslun",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-31",
+   "title": "Þjóðhagsreikningar á 1. ársfjórðungi 2027",
+   "topic": "Þjóðhagsreikningar",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-01",
+   "title": "Framleiðsla í landbúnaði í maí 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-01",
+   "title": "Samræmd vísitala neysluverðs í maí 2007",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-07",
+   "title": "Vöruviðskipti í maí 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-07",
+   "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í júní 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-10",
+   "title": "Vísitala heildarlauna og launakostnaðar á 1. ársfjórðungi 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-14",
+   "title": "Starfandi samkvæmt skrám í apríl 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-14",
+   "title": "Staðgreiðsluskyldar greiðslur í apríl 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-15",
+   "title": "Afli í maí 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-15",
+   "title": "Fjármál hins opinbera á 1. ársfjórðungi 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-23",
+   "title": "Mánaðarleg launavísitala í maí 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-24",
+   "title": "Velta skv. VSK mars-apríl 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-24",
+   "title": "Vísitala framleiðsluverðs í maí 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-24",
+   "title": "Vísitala byggingarkostnaðar í júní 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-28",
+   "title": "Tekjuskiptingaruppgjör heimilageirans á 1. ársfjórðungi 2027, áætlun",
+   "topic": "Þjóðhagsreikningar",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-28",
+   "title": "Vinnumarkaðurinn í maí 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-29",
+   "title": "Vísitala neysluverðs í júní 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-30",
+   "title": "Vöruviðskipti í maí 2027",
+   "topic": "Utanríkisverslun",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-30",
+   "title": "Gistinætur í maí 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-01",
+   "title": "Samræmd vísitala neysluverðs í júní 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-01",
+   "title": "Framleiðsla í landbúnaði í júní 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-05",
+   "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í júlí 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-07",
+   "title": "Vöruviðskipti í júní 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-13",
+   "title": "Starfandi samkvæmt skrám í maí 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-13",
+   "title": "Staðgreiðsluskyldar greiðslur í maí 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-15",
+   "title": "Afli í júní 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-22",
+   "title": "Vísitala framleiðsluverðs í júní 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-22",
+   "title": "Vísitala neysluverðs í júlí 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-22",
+   "title": "Mánaðarleg launavísitala í júní 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-22",
+   "title": "Vísitala byggingarkostnaðar í júlí 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-23",
+   "title": "Nýskráningar og gjaldþrot fyrirtækja á 2. ársfjórðungi 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-23",
+   "title": "Samræmd vísitala neysluverðs í júlí 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-28",
+   "title": "Vinnumarkaðurinn í júní 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-29",
+   "title": "Gistinætur í júní 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-07-29",
+   "title": "Vinnumarkaðurinn á 2. ársfjórðungi 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-04",
+   "title": "Framleiðsla í landbúnaði í júlí 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-05",
+   "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í ágúst 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-09",
+   "title": "Vöruviðskipti í júní 2027 og bráðabirgðatölur í júlí 2027",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-16",
+   "title": "Staðgreiðsluskyldar greiðslur í júní 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-16",
+   "title": "Afli í júlí 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-16",
+   "title": "Starfandi samkvæmt skrám í júní 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-18",
+   "title": "Laus störf á 2. ársfjórðungi 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-18",
+   "title": "Vaxtaákvörðun Seðlabankans",
+   "topic": "Peningastefna",
+   "form": "Yfirlýsing peningastefnunefndar",
+   "confirmed": true,
+   "source": "sedlabanki"
+  },
+  {
+   "date": "2027-08-23",
+   "title": "Mánaðarleg launavísitala í júlí 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-23",
+   "title": "Vísitala byggingarkostnaðar í ágúst 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-23",
+   "title": "Vísitala framleiðsluverðs í júlí 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-25",
+   "title": "Vinnumarkaðurinn í júlí 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-25",
+   "title": "Velta skv. VSK maí-júní 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-27",
+   "title": "Vöru- og þjónustuviðskipti á 2. ársfjórðungi 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-27",
+   "title": "Gistinætur í júlí 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-30",
+   "title": "Vísitala neysluverðs í ágúst 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-31",
+   "title": "Vöruviðskipti í júlí 2027",
+   "topic": "Utanríkisverslun",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-31",
+   "title": "Þjóðhagsreikningar á 2. ársfjórðungi 2027",
+   "topic": "Þjóðhagsreikningar",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-01",
+   "title": "Samræmd vísitala neysluverðs í ágúst 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-01",
+   "title": "Framleiðsla í landbúnaði í ágúst 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-03",
+   "title": "Þjónustuviðskipti eftir ítarlegri flokkun og löndum 2026",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-06",
+   "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í september 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-07",
+   "title": "Vöruviðskipti í ágúst 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-09",
+   "title": "Vísitala heildarlauna og launakostnaðar á 2. ársfjórðungi 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-13",
+   "title": "Staðgreiðsluskyldar greiðslur í júlí 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-13",
+   "title": "Starfandi samkvæmt skrám í júlí 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-15",
+   "title": "Afli í ágúst 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-16",
+   "title": "Fjármál hins opinbera á 2. ársfjórðungi 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-16",
+   "title": "Fjármál hins opinbera 2026, endurskoðun",
+   "topic": "Fjármál hins opinbera",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-22",
+   "title": "Vinnumarkaðurinn í ágúst 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-23",
+   "title": "Mánaðarleg launavísitala í ágúst 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-23",
+   "title": "Vísitala byggingarkostnaðar í september 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-23",
+   "title": "Vísitala framleiðsluverðs í ágúst 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-29",
+   "title": "Vísitala neysluverðs í september 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-30",
+   "title": "Vöruviðskipti í ágúst 2027",
+   "topic": "Utanríkisverslun",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-30",
+   "title": "Gistinætur í ágúst 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-01",
+   "title": "Samræmd vísitala neysluverð í september 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-01",
+   "title": "Framleiðsla í landbúnaði í september 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-05",
+   "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í október 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-07",
+   "title": "Vöruviðskipti í september 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-07",
+   "title": "Tekjuskiptingaruppgjör 2026",
+   "topic": "Þjóðhagsreikningar",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-07",
+   "title": "Tekjuskiptingaruppgjör heimilageirans á 2. ársfjórðungi 2027, áætlun",
+   "topic": "Þjóðhagsreikningar",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-08",
+   "title": "Fjármálareikningar 2026, bráðabirgðatölur",
+   "topic": "Þjóðhagsreikningar",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-12",
+   "title": "Starfandi samkvæmt skrám í ágúst 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-12",
+   "title": "Staðgreiðsluskyldar greiðslur í ágúst 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-13",
+   "title": "Vaxtaákvörðun Seðlabankans",
+   "topic": "Peningastefna",
+   "form": "Yfirlýsing peningastefnunefndar",
+   "confirmed": true,
+   "source": "sedlabanki"
+  },
+  {
+   "date": "2027-10-15",
+   "title": "Afli í september 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-21",
+   "title": "Mánaðarleg launavísitala í september 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-22",
+   "title": "Nýskráningar og gjaldþrot fyrirtækja á 3. ársfjórðungi 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-22",
+   "title": "Vísitala byggingarkostnaðar í október 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-22",
+   "title": "Vísitala framleiðsluverðs í september 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-27",
+   "title": "Vinnumarkaðurinn í september 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-27",
+   "title": "Velta skv. VSK júlí-ágúst 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-28",
+   "title": "Gistinætur í september 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-28",
+   "title": "Vísitala neysluverðs í október 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-29",
+   "title": "Vöruviðskipti í september 2027",
+   "topic": "Utanríkisverslun",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-01",
+   "title": "Framleiðsla í landbúnaði í október 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-02",
+   "title": "Samræmd vísitala neysluverðs í október 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-05",
+   "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í nóvember 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-08",
+   "title": "Vöruviðskipti í október 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-10",
+   "title": "Laus störf á 3. ársfjórðungi 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-15",
+   "title": "Starfandi samkvæmt skrám í september 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-15",
+   "title": "Afli í október 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-15",
+   "title": "Staðgreiðsluskyldar greiðslur í september 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-17",
+   "title": "Vaxtaákvörðun Seðlabankans",
+   "topic": "Peningastefna",
+   "form": "Yfirlýsing peningastefnunefndar",
+   "confirmed": true,
+   "source": "sedlabanki"
+  },
+  {
+   "date": "2027-11-23",
+   "title": "Vísitala framleiðsluverðs í október 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-23",
+   "title": "Vísitala byggingarkostnaðar í nóvember 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-23",
+   "title": "Mánaðarleg launavísitala í október 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-24",
+   "title": "Vinnumarkaðurinn í október 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-26",
+   "title": "Vísitala neysluverðs í nóvember 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-26",
+   "title": "Vöru- og þjónustuviðskipti á 3. ársfjórðungi 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-30",
+   "title": "Vöruviðskipti í október 2027",
+   "topic": "Utanríkisverslun",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-30",
+   "title": "Gistinætur í október 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-30",
+   "title": "Þjóðhagsreikningar á 3. ársfjórðungi 2027",
+   "topic": "Þjóðhagsreikningar",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-01",
+   "title": "Framleiðsla í landbúnaði í nóvember 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-01",
+   "title": "Samræmd vísitala neysluverðs í nóvember 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-06",
+   "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í desember 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-07",
+   "title": "Vöruviðskipti í nóvember 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-09",
+   "title": "Vísitala heildarlauna og launakostnaðar á 3. ársfjórðungi 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-13",
+   "title": "Staðgreiðsluskyldar greiðslur í október 2027",
+   "topic": "Laun og tekjur",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-13",
+   "title": "Starfandi samkvæmt skrám í október 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-14",
+   "title": "Fjármál hins opinbera á 3. ársfjórðungi 2027",
+   "topic": "Fjármál hins opinbera",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-15",
+   "title": "Afli í nóvember 2027",
+   "topic": "Fyrirtæki",
+   "form": "Talnaefni",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-16",
+   "title": "Vinnumarkaðurinn á 3. ársfjórðungi 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-20",
+   "title": "Mánaðarleg launavísitala í nóvember 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-21",
+   "title": "Tekjuskiptingaruppgjör heimilageirans á 3. ársfjórðungi 2027, áætlun",
+   "topic": "Þjóðhagsreikningar",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-21",
+   "title": "Gistinætur í nóvember 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-22",
+   "title": "Vinnumarkaðurinn í nóvember 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-22",
+   "title": "Vísitala byggingarkostnaðar í desember 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-22",
+   "title": "Vísitala framleiðsluverðs í nóvember 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-22",
+   "title": "Vísitala neysluverðs í desember 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-12-23",
+   "title": "Velta skv. VSK september-október 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  }
+ ],
+ "urls": {
+  "hagstofa": "https://hagstofa.is/utgafur/frettasafn/birtingaraaetlun/",
+  "sedlabanki": "https://sedlabanki.is/frettir-og-utgefid-efni/vidburdir/vidburdur/yfirlysingar-peningastefnunefndar-2027-11-17"
+ },
+ "fetched_at": "2026-12-22"
+}

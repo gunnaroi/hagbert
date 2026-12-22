@@ -16,7 +16,7 @@ import argparse
 import importlib
 import sys
 
-from pipelines import core
+from pipelines import calendar_feed, core
 
 
 def _matches(spec: dict, needle: str) -> bool:
@@ -50,7 +50,8 @@ def main() -> int:
     else:
         selected = {sid: spec for sid, spec in registry.items() if spec.get("fetch") == "auto"}
 
-    if not selected:
+    calendar = args.source == "calendar" or (not args.source and args.fetch != "manual")
+    if not selected and not calendar:
         print("nothing to run")
         return 0
 
@@ -66,6 +67,14 @@ def main() -> int:
             core.mark_stale(sid, f"{type(exc).__name__}: {exc}")
             failures[sid] = str(exc)
             print(f"STALE {sid}: {type(exc).__name__}: {exc}")
+
+    if calendar:
+        try:
+            calendar_feed.refresh()
+        except Exception as exc:
+            core.mark_stale("release_calendar", str(exc))
+            failures["release_calendar"] = str(exc)
+            print(f"STALE release_calendar: {exc}")
 
     if failures:
         print(f"\n{len(failures)} series marked stale; published data untouched.")

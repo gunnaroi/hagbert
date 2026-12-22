@@ -1,0 +1,60 @@
+{
+ "id": "peer_growth_no",
+ "title": "Hagvöxtur · Noregur",
+ "short_title": "Hagvöxtur · Noregur",
+ "area": "growth",
+ "source": {
+  "agency": "Eurostat",
+  "module": "pipelines/sources/eurostat.py",
+  "dataset": "nama_10_gdp",
+  "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en",
+  "filters": {
+   "unit": "CLV_PCH_PRE",
+   "na_item": "B1GQ"
+  },
+  "geo": "NO"
+ },
+ "licence": "CC-BY-4.0",
+ "downloadable": true,
+ "fetch": "auto",
+ "frequency": "A",
+ "unit": "Magnbreyting milli ára",
+ "seasonal_adjustment": "none",
+ "transforms": [
+  "level"
+ ],
+ "release": {
+  "calendar": "none",
+  "rule": "Samkvæmt birtingaráætlun útgefanda",
+  "lag_days": 365
+ },
+ "validation": {
+  "range": [
+   -100,
+   200
+  ],
+  "revision_alert": 2
+ },
+ "pages": [
+  {
+   "page": "peers",
+   "section": "peer_growth_no"
+  }
+ ],
+ "original": false,
+ "step": false,
+ "owner": "gunnaroi",
+ "verified_against": [
+  {
+   "url": "https://ec.europa.eu/eurostat/databrowser/view/nama_10_gdp/default/table?lang=en",
+   "checked_on": "2026-12-22",
+   "by": "Codex"
+  }
+ ],
+ "notes": "Ársbreyting vergrar landsframleiðslu á föstu verðlagi.",
+ "peer": "growth",
+ "country": "Noregur",
+ "fetched_at": "2026-12-22T18:19:22+00:00",
+ "rows": 16,
+ "last_period": "2025"
+}

@@ -1,0 +1,61 @@
+{
+ "id": "public_balance",
+ "title": "Afkoma hins opinbera",
+ "short_title": "Afkoma hins opinbera",
+ "area": "fiscal",
+ "source": {
+  "agency": "Hagstofa Íslands",
+  "dataset": "THJ05111",
+  "lang": "en",
+  "table": "Efnahagur/fjaropinber/fjarmal_opinber/fjarmal_opinber/THJ05111.px",
+  "module": "pipelines/sources/hagstofa.py",
+  "url": "https://px.hagstofa.is/pxen/pxweb/en/Efnahagur/fjaropinber/fjarmal_opinber/fjarmal_opinber/THJ05111.px",
+  "selection": {
+   "Skipting": [
+    "5"
+   ]
+  },
+  "time_dim": "Ár"
+ },
+ "licence": "CC-BY-4.0",
+ "downloadable": true,
+ "fetch": "auto",
+ "frequency": "A",
+ "unit": "Hlutfall af VLF",
+ "seasonal_adjustment": "none",
+ "transforms": [
+  "level"
+ ],
+ "release": {
+  "calendar": "hagstofa",
+  "rule": "Samkvæmt birtingaráætlun útgefanda",
+  "lag_days": 365
+ },
+ "validation": {
+  "range": [
+   -150,
+   200
+  ],
+  "revision_alert": 2
+ },
+ "pages": [
+  {
+   "page": "fiscal",
+   "section": "public_balance"
+  }
+ ],
+ "original": false,
+ "step": false,
+ "owner": "gunnaroi",
+ "verified_against": [
+  {
+   "url": "https://px.hagstofa.is/pxen/pxweb/en/Efnahagur/fjaropinber/fjarmal_opinber/fjarmal_opinber/THJ05111.px",
+   "checked_on": "2026-12-22",
+   "by": "Codex"
+  }
+ ],
+ "notes": "Afkoma hins opinbera sem hlutfall af vergri landsframleiðslu sama árs.",
+ "fetched_at": "2026-12-22T18:18:35+00:00",
+ "rows": 46,
+ "last_period": "2025"
+}

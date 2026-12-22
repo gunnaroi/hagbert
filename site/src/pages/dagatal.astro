@@ -1,0 +1,113 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { base, dateLabel } from "../data.js";
+import { calendar, today } from "../calendar.js";
+const events = calendar.events;
+const months = [...new Set(events.map((e) => e.date.slice(0, 7)))];
+const topics = [...new Set(events.map((e) => e.topic))].sort((a, b) =>
+  a.localeCompare(b, "is"),
+);
+---
+
+<Layout title="Útgáfudagatal">
+  <a href={base}>← Lykiltölur</a>
+  <h1>Útgáfudagatal</h1>
+  <p>
+    Áætlaðir birtingardagar Hagstofu Íslands og vaxtaákvarðanir Seðlabankans.
+    Óstaðfestar dagsetningar geta breyst.
+  </p>
+  {calendar.stale && (
+    <em>Uppfærsla mistókst. Síðasta birtingaráætlun er sýnd.</em>
+  )}
+  <div class="filters">
+    <label>
+      Tímabil{" "}
+      <select id="month">
+        <option value="next">Fram undan</option>
+        <option value="">Allir mánuðir</option>
+        {months.map((m) => (
+          <option value={m}>{dateLabel(m.replace("-", "M"))}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      Efni{" "}
+      <select id="topic">
+        <option value="">Allir flokkar</option>
+        {topics.map((t) => (
+          <option>{t}</option>
+        ))}
+      </select>
+    </label>
+    <label>
+      <input type="checkbox" id="confirmed" /> Aðeins staðfest
+    </label>
+  </div>
+  <div id="count" aria-live="polite"></div>
+  {months.map((m) => (
+    <section class="month">
+      <h2>
+        {new Date(m + "-01").toLocaleDateString("is-IS", {
+          month: "long",
+          year: "numeric",
+          timeZone: "UTC",
+        })}
+      </h2>
+      {events
+        .filter((e) => e.date.startsWith(m))
+        .map((e) => (
+          <div
+            class="event"
+            data-date={e.date}
+            data-topic={e.topic}
+            data-confirmed={String(e.confirmed)}
+            hidden={e.date < today}
+          >
+            <time datetime={e.date}>{dateLabel(e.date)}</time>
+            <div>
+              <a href={calendar.urls[e.source]}>{e.title}</a>
+              <div class="period">
+                {e.topic} · {e.form}
+              </div>
+            </div>
+            <span>{e.confirmed ? "Staðfest" : "Áætlað"}</span>
+          </div>
+        ))}
+    </section>
+  ))}
+  <p>
+    Heimildir: <a href={calendar.urls.hagstofa}>Birtingaráætlun Hagstofunnar</a>{" "}
+    (sótt {dateLabel(calendar.fetched_at)}) og{" "}
+    <a href={calendar.urls.sedlabanki}>fundadagatal peningastefnunefndar</a>.
+    Vaxtaákvarðanir eru skráðar samkvæmt birtri ársáætlun.
+  </p>
+</Layout>
+<script>
+  const month = document.querySelector<HTMLSelectElement>("#month")!;
+  const topic = document.querySelector<HTMLSelectElement>("#topic")!;
+  const confirmed = document.querySelector<HTMLInputElement>("#confirmed")!;
+  function filter() {
+    const today = new Date().toISOString().slice(0, 10);
+    let n = 0;
+    document.querySelectorAll<HTMLElement>(".event").forEach((row) => {
+      const d = row.dataset;
+      row.hidden =
+        (month.value === "next"
+          ? d.date! < today
+          : !d.date!.startsWith(month.value)) ||
+        !!(topic.value && topic.value !== d.topic) ||
+        (confirmed.checked && d.confirmed !== "true");
+      if (!row.hidden) n++;
+    });
+    document
+      .querySelectorAll<HTMLElement>(".month")
+      .forEach((s) => (s.hidden = !s.querySelector(".event:not([hidden])")));
+    document.querySelector("#count")!.textContent = n
+      ? "Fjöldi birtinga: " + n
+      : "Engar birtingar fundust fyrir þetta val.";
+  }
+  [month, topic, confirmed].forEach((el) =>
+    el.addEventListener("change", filter),
+  );
+  filter();
+</script>

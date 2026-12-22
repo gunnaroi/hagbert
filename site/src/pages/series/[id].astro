@@ -17,7 +17,7 @@ const notes = {
     "Meginvextir Seðlabanka Íslands eru vextir á sjö daga bundnum innlánum.",
 };
 const related = series.filter(
-  (y) => x.id !== y.id && y.href && x.area === y.area,
+  (y) => x.id !== y.id && y.href && x.area === y.area && x.peer === y.peer,
 );
 ---
 
@@ -30,6 +30,10 @@ const related = series.filter(
   {x.status === "stale" && (
     <em>Uppfærsla mistókst. Síðustu tiltæku gögn eru sýnd.</em>
   )}
+  {x.peer && <a href={base + "lond/"}>Samanburður landa →</a>}
+  {x.area === "fiscal" && (
+    <a href={base + "rikisfjarmal/"}>Yfirlit ríkisfjármála →</a>
+  )}
   <Chart item={x} />
   <p>{notes[x.id] || x.notes}</p>
   <p>
@@ -37,8 +41,20 @@ const related = series.filter(
     <a href={x.url}>
       {x.agency.split(" (")[0]} · {x.source ?? x.dataset}
     </a>{" "}
-    · {x.licence} · Sótt {dateLabel(x.fetched_at?.slice(0, 10))}
+    · {x.licence === "unverified" ? "Til upplýsingar" : x.licence} · Sótt{" "}
+    {dateLabel(x.fetched_at?.slice(0, 10))}
   </p>
+  {x.peer && (
+    <p>
+      Merkingar Eurostat: b merkir rof í tímaröð, p bráðabirgðatölu og e áætlun.
+    </p>
+  )}
+  {x.id.startsWith("yield_") && (
+    <p>
+      N merkir óleiðrétt gildi, L leiðrétt gildi. Sjá fyrirvara Seðlabankans í
+      frumskjali.
+    </p>
+  )}
   <h2>
     Nýjustu tölur{" "}
     {x.downloadable && (
@@ -65,7 +81,10 @@ const related = series.filter(
             {x.annual && (
               <td>{number(x.raw.find((v) => v.period === r.period).value)}</td>
             )}
-            <td>{number(r.value, x.step ? 2 : 1)}%</td>
+            <td>
+              {number(r.value, x.frequency === "D" ? 2 : 1)}%
+              {r.flag && <small> ({r.flag})</small>}
+            </td>
           </tr>
         ))}
     </tbody>

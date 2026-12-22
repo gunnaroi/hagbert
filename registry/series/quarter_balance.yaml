@@ -1,0 +1,46 @@
+id: quarter_balance
+title: Afkoma ríkissjóðs á ársfjórðungi
+short_title: Afkoma ríkissjóðs á ársfjórðungi
+area: fiscal
+source:
+  agency: Hagstofa Íslands
+  dataset: THJ05811
+  lang: en
+  table: Efnahagur/fjaropinber/fjarmal_opinber/fjarmal_arsfj/THJ05811.px
+  module: pipelines/sources/hagstofa.py
+  url: https://px.hagstofa.is/pxen/pxweb/en/Efnahagur/fjaropinber/fjarmal_opinber/fjarmal_arsfj/THJ05811.px
+  selection:
+    Skipting:
+    - '5'
+    Aðili:
+    - '1'
+  time_dim: Ársfjórðungur
+licence: CC-BY-4.0
+downloadable: true
+fetch: auto
+frequency: Q
+unit: Hlutfall af VLF
+seasonal_adjustment: none
+transforms:
+- level
+release:
+  calendar: hagstofa
+  rule: Samkvæmt birtingaráætlun útgefanda
+  lag_days: 100
+validation:
+  range:
+  - -150
+  - 200
+  revision_alert: 2
+pages:
+- page: fiscal
+  section: quarter_balance
+original: false
+step: false
+owner: gunnaroi
+verified_against:
+- url: https://px.hagstofa.is/pxen/pxweb/en/Efnahagur/fjaropinber/fjarmal_opinber/fjarmal_arsfj/THJ05811.px
+  checked_on: '2026-12-22'
+  by: Codex
+notes: Afkoma ríkissjóðs sem hlutfall af vergri landsframleiðslu sama ársfjórðungs.
+  Ekki árstíðaleiðrétt.

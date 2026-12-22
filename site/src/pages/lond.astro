@@ -1,0 +1,135 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Chart from "../components/Chart.astro";
+import { series, base, number } from "../data.js";
+import { signed } from "../analysis.js";
+const indicators = [
+  ["growth", "Hagvöxtur"],
+  ["prices", "Verðbólga"],
+  ["jobs", "Atvinnuleysi"],
+].map(([id, title]) => {
+  const group = series.filter((x) => x.peer === id);
+  const iceland = group.find((x) => x.country === "Ísland");
+  const eu = group.find((x) => x.country === "ESB");
+  const years = iceland.points
+    .map((p) => p.period)
+    .filter((y) => group.every((x) => x.points.some((p) => p.period === y)))
+    .reverse();
+  const panels = years.map((year) => {
+    const rows = group
+      .map((x) => ({
+        ...x.points.find((p) => p.period === year),
+        country: x.country,
+        href: x.href,
+      }))
+      .sort((a, b) => b.value - a.value);
+    const local = rows.find((r) => r.country === "Ísland").value;
+    const max = Math.max(...rows.map((r) => Math.abs(r.value)), 1);
+    return { rows, local, max, year };
+  });
+  return { id, title, group, iceland, eu, panels };
+});
+---
+
+<Layout title="Alþjóðlegur samanburður">
+  <a href={base}>← Lykiltölur</a>
+  <h1>Ísland í alþjóðlegum samanburði</h1>
+  <p>
+    Berðu Ísland saman við önnur Norðurlönd og Evrópusambandið. Hver tafla sýnir
+    nýjasta sameiginlega ár allra sex raða. Veldu ár til að skoða eldri tölur.
+  </p>
+  <div class="filters">
+    {indicators.map((i) => (
+      <a href={"#" + i.id}>{i.title}</a>
+    ))}
+  </div>
+  {indicators.map(({ id, title, group, iceland, eu, panels }) => (
+    <section class="compare">
+      <h2 id={id}>
+        {title}{" "}
+        <select aria-label={"Ár · " + title}>
+          {panels.map((p) => (
+            <option>{p.year}</option>
+          ))}
+        </select>
+      </h2>
+      <p>
+        {iceland.notes}{" "}
+        {id === "prices" &&
+          "Íslenska röðin í þessari flokkun hefst árið " +
+            panels.at(-1)?.year +
+            "."}
+      </p>
+      {group.some((x) => x.status !== "ok") && (
+        <em>Uppfærsla mistókst fyrir hluta gagnanna.</em>
+      )}
+      {!panels.length && <p>Sameiginlegt tímabil vantar.</p>}
+      {panels.map(({ year, rows, local, max }, idx) => (
+        <div data-year={year} hidden={idx !== 0}>
+          <table class="peers">
+            <thead>
+              <tr>
+                <th>Land eða svæði</th>
+                <th>%</th>
+                <th class="bars"></th>
+                <th>
+                  Frávik frá Íslandi
+                  <br />í prósentustigum
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr class:list={[{ domestic: r.country === "Ísland" }]}>
+                  <td>
+                    <a href={r.href}>{r.country}</a>
+                  </td>
+                  <td>
+                    {number(r.value)}
+                    {r.flag && <sup> {r.flag}</sup>}
+                  </td>
+                  <td class="bars">
+                    <div class="track">
+                      <span
+                        style={
+                          "left:" +
+                          Math.min(50, 50 + (49 * r.value) / max) +
+                          "%;width:" +
+                          Math.abs((49 * r.value) / max) +
+                          "%"
+                        }
+                      ></span>
+                    </div>
+                  </td>
+                  <td>
+                    {r.country === "Ísland" ? "—" : signed(r.value - local)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {rows.some((r) => r.flag) && (
+            <p class="period">
+              b = rof í tímaröð · p = bráðabirgðatala · e = áætlun
+            </p>
+          )}
+        </div>
+      ))}
+      <p class="period">
+        Heimild: <a href={iceland.url}>Eurostat · {iceland.dataset}</a> · ESB er
+        heildarsvæði aðildarríkjanna.
+      </p>
+      <Chart item={iceland} second={eu.id} group={group} />
+    </section>
+  ))}
+</Layout>
+<script>
+  document.querySelectorAll(".compare").forEach((section) => {
+    const year = section.querySelector("select")!;
+    year.addEventListener("change", () =>
+      section
+        .querySelectorAll<HTMLElement>("[data-year]")
+        .forEach((el) => (el.hidden = el.dataset.year !== year.value)),
+    );
+  });
+</script>

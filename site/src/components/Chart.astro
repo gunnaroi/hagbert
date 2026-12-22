@@ -1,7 +1,9 @@
 ---
 import { series, base } from "../data.js";
-const { item } = Astro.props;
-const options = series.filter((x) => x.latest);
+const { item, second, group } = Astro.props;
+const options = (
+  group ?? series.filter((x) => (item?.peer ? x.peer === item.peer : !x.peer))
+).filter((x) => x.latest);
 ---
 
 {options.length > 0 && (
@@ -9,7 +11,7 @@ const options = series.filter((x) => x.latest);
     class="chart"
     data-base={base}
     data-first={item?.id || "cpi_headline"}
-    data-second={item ? "" : "policy_rate"}
+    data-second={second ?? (item ? "" : "policy_rate")}
   >
     <div class="toolbar">
       {[0, 1].map((i) => (

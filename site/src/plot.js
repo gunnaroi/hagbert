@@ -17,6 +17,7 @@ const months = [
 ];
 const monthYear = (d) => months[d.getUTCMonth()] + " " + d.getUTCFullYear();
 function date(r) {
+  if (r.period.length === 4) return r.period;
   if (r.period.includes("Q"))
     return r.period.replace(/(\d+)Q(\d)/, "$2. ársfj. $1");
   const d = new Date(r.date);
@@ -110,11 +111,23 @@ export function startChart(root) {
         fmt(Math.abs(i) < 1e-8 ? 0 : i) +
         "</text>";
     }
-    const ticks = w < 500 ? 3 : 6;
+    const annual = selected.every((_, j) => all[j][0].period.length === 4);
+    const ticks =
+      annual && years ? Math.min(years + 1, w < 500 ? 3 : 6) : w < 500 ? 3 : 6;
     for (let i = 0; i < ticks; i++) {
       const t = start + (i / (ticks - 1)) * (end - start),
         d = new Date(t);
-      const label = years && years < 5 ? monthYear(d) : d.getUTCFullYear();
+      const label = annual
+        ? Math.round(
+            new Date(start).getUTCFullYear() +
+              ((new Date(end).getUTCFullYear() -
+                new Date(start).getUTCFullYear()) *
+                i) /
+                (ticks - 1),
+          )
+        : years && years < 5
+          ? monthYear(d)
+          : d.getUTCFullYear();
       html +=
         '<text x="' +
         x(t) +
@@ -128,7 +141,16 @@ export function startChart(root) {
       const path = rows
         .map(
           (r, i) =>
-            (i
+            (i &&
+            r.t - rows[i - 1].t <
+              (r.period.length === 10
+                ? 10
+                : r.period.length === 4
+                  ? 370
+                  : r.period.includes("Q")
+                    ? 96
+                    : 35) *
+                86400000
               ? selected[j].dataset.step === "true"
                 ? "H" + x(r.t) + "V"
                 : "L" + x(r.t) + " "
@@ -143,14 +165,15 @@ export function startChart(root) {
         ')" stroke-width="2.3" fill="none" stroke-linejoin="round"/>';
     });
     svg.innerHTML =
-      html + '<path id="cursor" stroke="var(--muted)" stroke-dasharray="4 3"/>';
+      html +
+      '<path class="cursor" stroke="var(--muted)" stroke-dasharray="4 3"/>';
     const dates = [...new Set(data.flat().map((r) => r.t))].sort(
       (a, b) => a - b,
     );
     let pos = dates.length - 1;
     function show(t) {
       const left = x(t);
-      svg.querySelector("#cursor").setAttribute("d", "M" + left + " 16V245");
+      svg.querySelector(".cursor").setAttribute("d", "M" + left + " 16V245");
       tip.textContent = data
         .map((rows, j) => {
           const r = rows.findLast((p) => p.t <= t);
@@ -183,7 +206,7 @@ export function startChart(root) {
     };
     plot.onblur = plot.onpointerleave = () => {
       tip.hidden = true;
-      svg.querySelector("#cursor")?.removeAttribute("d");
+      svg.querySelector(".cursor")?.removeAttribute("d");
     };
   };
   a.onchange = b.onchange = draw;

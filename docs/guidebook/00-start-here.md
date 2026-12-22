@@ -77,3 +77,25 @@ uses one percentage axis, dates each period at its start and draws policy rates 
   indices marked yoy. Match the exact calendar month a year earlier. Do not substitute
   a different month for missing data. CSV links refer to original series and require
   permission in the registry. Run make build before checking the site.
+
+## Calendar, peers, public finances and analysis
+
+- The nightly job also runs the release calendar. Refresh alone with
+  `make update SOURCE=calendar`. The official Hagstofa table supplies tentative and
+  confirmed dates. A missing or expired table fails the refresh, retains the last
+  snapshot and marks release_calendar stale. The MPC dates in
+  registry/calendar/sedlabanki.yaml are a manually checked annual schedule. Recheck
+  after announcements and add the next year when the bank publishes it.
+- Eurostat supplies annual Nordic and EU series from 2010 where available. For each
+  measure, compare only years with values for all six areas. Select the current HICP
+  classification (ECOICOP 2), total population aged 15–74 for unemployment, and real
+  GDP growth from chain-linked volumes. Preserve the flag column and leave gaps.
+- The fiscal page separates central and general government. Annual percentages of GDP
+  come from THJ05211 and THJ05111. Quarterly central government balance is from
+  THJ05811 and is compared with the same quarter a year earlier.
+- Central Bank FLV par yields use indexed and nominal ten-year columns. Preserve
+  missing tenors and show no CSV download while redistribution is unverified.
+  The change in the spread equals nominal minus real yield changes from the last
+  shared trading day of the previous year. The question changes with the direction
+  of the move. Inflation uses three-month compounded annual growth and the target
+  in site.config.yaml. Do not infer an output gap from demand growth alone.

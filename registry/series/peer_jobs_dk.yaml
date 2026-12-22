@@ -1,0 +1,44 @@
+id: peer_jobs_dk
+title: Atvinnuleysi · Danmörk
+short_title: Atvinnuleysi · Danmörk
+area: jobs
+source:
+  agency: Eurostat
+  module: pipelines/sources/eurostat.py
+  dataset: une_rt_a
+  url: https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table?lang=en
+  filters:
+    unit: PC_ACT
+    sex: T
+    age: Y15-74
+  geo: DK
+licence: CC-BY-4.0
+downloadable: true
+fetch: auto
+frequency: A
+unit: Hlutfall af vinnuafli
+seasonal_adjustment: none
+transforms:
+- level
+release:
+  calendar: none
+  rule: Samkvæmt birtingaráætlun útgefanda
+  lag_days: 365
+validation:
+  range:
+  - 0
+  - 100
+  revision_alert: 2
+pages:
+- page: peers
+  section: peer_jobs_dk
+original: false
+step: false
+owner: gunnaroi
+verified_against:
+- url: https://ec.europa.eu/eurostat/databrowser/view/une_rt_a/default/table?lang=en
+  checked_on: '2026-12-22'
+  by: Codex
+notes: Atvinnulausir sem hlutfall af vinnuafli á aldrinum 15–74 ára. Ársmeðaltal.
+peer: jobs
+country: Danmörk
