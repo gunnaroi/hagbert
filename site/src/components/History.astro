@@ -31,8 +31,7 @@ if (bar) {
   );
   index.push(residual, gdp);
 }
-const dates = items[0].points
-  .map((p) => p.period)
+const dates = Object.keys(index[0])
   .filter((p) => index.every((data) => p in data))
   .reverse();
 const latest = dates[0];

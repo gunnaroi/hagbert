@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Chart from "../components/Chart.astro";
 import { series, dateLabel, base, site, routes, topics } from "../data.js";
+import { rateDelta } from "../tools.js";
 function spark(x) {
   if (!x.latest) return "";
   const start = new Date(x.latest.date);
@@ -30,6 +31,10 @@ const latestDate = (x) => dateLabel(x.latest?.period);
   <h2>
     Lykiltölur <a href={base + "um/"}>Heimildir og aðferðir →</a>
   </h2>
+  <div class="trend-options" role="radiogroup" aria-label="Breyting lykiltalna">
+    <label><input type="radio" name="trend" value="yoy" checked /> Milli ára (Y/Y)</label>
+    <label><input type="radio" name="trend" value="ytd" /> Frá áramótum (YTD)</label>
+  </div>
   <section class="grid">
     {series
       .filter((x) => x.home)
@@ -38,7 +43,17 @@ const latestDate = (x) => dateLabel(x.latest?.period);
           <span class="name">{x.name}</span>
           <strong>{x.value}</strong>
           <span class="period">
-            {latestDate(x)} {x.status === "stale" && <em>Óuppfært</em>}
+            <span>{latestDate(x)}</span>
+            {["yoy", "ytd"].map((mode) => {
+              const d = rateDelta(x.points, mode === "ytd");
+              return (
+                <span class:list={["delta", mode, d && d.value > 0 && "up", d && d.value < 0 && "down"]}
+                  title={d ? "Breyting frá " + dateLabel(d.period) : "Vantar samanburð"}>
+                  {d ? d.text + " pr.st." : "—"}
+                </span>
+              );
+            })}
+            {x.status === "stale" && <em>Óuppfært</em>}
           </span>
           <svg
             viewBox="0 0 140 32"
@@ -57,8 +72,9 @@ const latestDate = (x) => dateLabel(x.latest?.period);
       ))}
   </section>
   <div class="legend">
-    Línur sýna þróun síðustu þriggja ára á eigin kvarða. Breytingar eru milli
-    ára. Atvinnuleysi og atvinnuþátttaka eru árstíðaleiðrétt.
+    Grænt sýnir hækkun og rautt lækkun í prósentustigum frá sama tímabili
+    í fyrra eða síðasta tímabili fyrra árs. Laun, kaupmáttur og þjóðhagsliðir
+    sýna ársbreytingu. Línur sýna þrjú ár á eigin kvarða. Atvinnuleysi og atvinnuþátttaka eru árstíðaleiðrétt.
   </div>
   <div class="next">
     <a href={base + "dagatal/"}>

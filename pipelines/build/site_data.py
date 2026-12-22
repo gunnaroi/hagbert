@@ -33,6 +33,9 @@ def main() -> None:
     root = core.ROOT
     out = root / "site" / "public" / "data"
     (out / "series").mkdir(parents=True, exist_ok=True)
+    # A rebuild may revoke downloads or remove a series. Clear generated CSVs first.
+    for previous in (out / "series").glob("*.csv"):
+        previous.unlink()
     copyfile(root / core.site_config(root)["brand"]["logo_mark"], out / "mark.svg")
     (out / "site.json").write_text(
         json.dumps(core.site_config(root), ensure_ascii=False, indent=1), encoding="utf-8")
