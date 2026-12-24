@@ -1,6 +1,30 @@
 {
  "events": [
   {
+   "date": "2026-12-22",
+   "title": "Vinnumarkaðurinn í nóvember 2026",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Vísitala neysluverðs í desember 2026",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Velta skv. VSK september-október 2026",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
    "date": "2027-01-06",
    "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í janúar 2027",
    "topic": "Fjármál hins opinbera",
@@ -42,16 +66,16 @@
   },
   {
    "date": "2027-01-13",
-   "title": "Staðgreiðsluskyldar greiðslur í nóvember 2026",
-   "topic": "Laun og tekjur",
+   "title": "Starfandi samkvæmt skrám í nóvember 2026",
+   "topic": "Vinnumarkaður",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
   },
   {
    "date": "2027-01-13",
-   "title": "Starfandi samkvæmt skrám í nóvember 2026",
-   "topic": "Vinnumarkaður",
+   "title": "Staðgreiðsluskyldar greiðslur í nóvember 2026",
+   "topic": "Laun og tekjur",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
@@ -74,6 +98,14 @@
   },
   {
    "date": "2027-01-22",
+   "title": "Mánaðarleg launavísitala í desember 2026 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-01-22",
    "title": "Vísitala framleiðsluverðs í desember 2026",
    "topic": "Verðlag",
    "form": "Fréttatilkynning",
@@ -81,10 +113,10 @@
    "source": "hagstofa"
   },
   {
-   "date": "2027-01-22",
-   "title": "Mánaðarleg launavísitala í desember 2026 og tengdar vísitölur",
-   "topic": "Laun og tekjur",
-   "form": "Talnaefni",
+   "date": "2027-01-28",
+   "title": "Vísitala neysluverðs í janúar 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
    "confirmed": true,
    "source": "hagstofa"
   },
@@ -94,14 +126,6 @@
    "topic": "Fyrirtæki",
    "form": "Fréttatilkynning",
    "confirmed": false,
-   "source": "hagstofa"
-  },
-  {
-   "date": "2027-01-28",
-   "title": "Vísitala neysluverðs í janúar 2027",
-   "topic": "Verðlag",
-   "form": "Fréttatilkynning",
-   "confirmed": true,
    "source": "hagstofa"
   },
   {
@@ -394,8 +418,8 @@
   },
   {
    "date": "2027-03-24",
-   "title": "Vísitala neysluverðs í mars 2027",
-   "topic": "Verðlag",
+   "title": "Vinnumarkaðurinn í febrúar 2027",
+   "topic": "Vinnumarkaður",
    "form": "Fréttatilkynning",
    "confirmed": true,
    "source": "hagstofa"
@@ -410,8 +434,8 @@
   },
   {
    "date": "2027-03-24",
-   "title": "Vinnumarkaðurinn í febrúar 2027",
-   "topic": "Vinnumarkaður",
+   "title": "Vísitala neysluverðs í mars 2027",
+   "topic": "Verðlag",
    "form": "Fréttatilkynning",
    "confirmed": true,
    "source": "hagstofa"
@@ -490,18 +514,18 @@
   },
   {
    "date": "2027-04-21",
-   "title": "Velta skv. VSK janúar-febrúar 2027",
-   "topic": "Fyrirtæki",
-   "form": "Fréttatilkynning",
-   "confirmed": false,
-   "source": "hagstofa"
-  },
-  {
-   "date": "2027-04-21",
    "title": "Mánaðarleg launavísitala í mars 2027 og tengdar vísitölur",
    "topic": "Laun og tekjur",
    "form": "Talnaefni",
    "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-21",
+   "title": "Velta skv. VSK janúar-febrúar 2027",
+   "topic": "Fyrirtæki",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
    "source": "hagstofa"
   },
   {
@@ -522,14 +546,6 @@
   },
   {
    "date": "2027-04-23",
-   "title": "Nýskráningar og gjaldþrot fyrirtækja á 1. ársfjórðungi 2027",
-   "topic": "Fyrirtæki",
-   "form": "Fréttatilkynning",
-   "confirmed": false,
-   "source": "hagstofa"
-  },
-  {
-   "date": "2027-04-23",
    "title": "Vísitala byggingarkostnaðar í apríl 2027",
    "topic": "Verðlag",
    "form": "Fréttatilkynning",
@@ -537,11 +553,19 @@
    "source": "hagstofa"
   },
   {
-   "date": "2027-04-29",
-   "title": "Gistinætur í mars 2027",
+   "date": "2027-04-23",
+   "title": "Nýskráningar og gjaldþrot fyrirtækja á 1. ársfjórðungi 2027",
    "topic": "Fyrirtæki",
    "form": "Fréttatilkynning",
    "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-04-29",
+   "title": "Vísitala neysluverðs í apríl 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
    "source": "hagstofa"
   },
   {
@@ -554,10 +578,10 @@
   },
   {
    "date": "2027-04-29",
-   "title": "Vísitala neysluverðs í apríl 2027",
-   "topic": "Verðlag",
+   "title": "Gistinætur í mars 2027",
+   "topic": "Fyrirtæki",
    "form": "Fréttatilkynning",
-   "confirmed": true,
+   "confirmed": false,
    "source": "hagstofa"
   },
   {
@@ -610,8 +634,8 @@
   },
   {
    "date": "2027-05-14",
-   "title": "Starfandi samkvæmt skrám í mars 2027",
-   "topic": "Vinnumarkaður",
+   "title": "Staðgreiðsluskyldar greiðslur í mars 2027",
+   "topic": "Laun og tekjur",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
@@ -626,8 +650,8 @@
   },
   {
    "date": "2027-05-14",
-   "title": "Staðgreiðsluskyldar greiðslur í mars 2027",
-   "topic": "Laun og tekjur",
+   "title": "Starfandi samkvæmt skrám í mars 2027",
+   "topic": "Vinnumarkaður",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
@@ -666,6 +690,14 @@
   },
   {
    "date": "2027-05-27",
+   "title": "Vinnumarkaðurinn í apríl 2027",
+   "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-05-27",
    "title": "Vöru- og þjónustuviðskipti á 1. ársfjórðungi 2027, bráðabirgðatölur",
    "topic": "Utanríkisverslun",
    "form": "Fréttatilkynning",
@@ -678,14 +710,6 @@
    "topic": "Fyrirtæki",
    "form": "Fréttatilkynning",
    "confirmed": false,
-   "source": "hagstofa"
-  },
-  {
-   "date": "2027-05-27",
-   "title": "Vinnumarkaðurinn í apríl 2027",
-   "topic": "Vinnumarkaður",
-   "form": "Fréttatilkynning",
-   "confirmed": true,
    "source": "hagstofa"
   },
   {
@@ -730,18 +754,18 @@
   },
   {
    "date": "2027-06-07",
-   "title": "Vöruviðskipti í maí 2027, bráðabirgðatölur",
-   "topic": "Utanríkisverslun",
-   "form": "Fréttatilkynning",
-   "confirmed": true,
-   "source": "hagstofa"
-  },
-  {
-   "date": "2027-06-07",
    "title": "Áætlaður meðalrekstrarkostnaður á grunnskólanema í júní 2027",
    "topic": "Fjármál hins opinbera",
    "form": "Talnaefni",
    "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-06-07",
+   "title": "Vöruviðskipti í maí 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
    "source": "hagstofa"
   },
   {
@@ -794,10 +818,10 @@
   },
   {
    "date": "2027-06-24",
-   "title": "Velta skv. VSK mars-apríl 2027",
-   "topic": "Fyrirtæki",
+   "title": "Vísitala byggingarkostnaðar í júní 2027",
+   "topic": "Verðlag",
    "form": "Fréttatilkynning",
-   "confirmed": false,
+   "confirmed": true,
    "source": "hagstofa"
   },
   {
@@ -810,10 +834,10 @@
   },
   {
    "date": "2027-06-24",
-   "title": "Vísitala byggingarkostnaðar í júní 2027",
-   "topic": "Verðlag",
+   "title": "Velta skv. VSK mars-apríl 2027",
+   "topic": "Fyrirtæki",
    "form": "Fréttatilkynning",
-   "confirmed": true,
+   "confirmed": false,
    "source": "hagstofa"
   },
   {
@@ -914,9 +938,9 @@
   },
   {
    "date": "2027-07-22",
-   "title": "Vísitala framleiðsluverðs í júní 2027",
-   "topic": "Verðlag",
-   "form": "Fréttatilkynning",
+   "title": "Mánaðarleg launavísitala í júní 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
    "confirmed": true,
    "source": "hagstofa"
   },
@@ -930,9 +954,9 @@
   },
   {
    "date": "2027-07-22",
-   "title": "Mánaðarleg launavísitala í júní 2027 og tengdar vísitölur",
-   "topic": "Laun og tekjur",
-   "form": "Talnaefni",
+   "title": "Vísitala framleiðsluverðs í júní 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
    "confirmed": true,
    "source": "hagstofa"
   },
@@ -946,16 +970,16 @@
   },
   {
    "date": "2027-07-23",
-   "title": "Nýskráningar og gjaldþrot fyrirtækja á 2. ársfjórðungi 2027",
-   "topic": "Fyrirtæki",
+   "title": "Samræmd vísitala neysluverðs í júlí 2027",
+   "topic": "Verðlag",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
   },
   {
    "date": "2027-07-23",
-   "title": "Samræmd vísitala neysluverðs í júlí 2027",
-   "topic": "Verðlag",
+   "title": "Nýskráningar og gjaldþrot fyrirtækja á 2. ársfjórðungi 2027",
+   "topic": "Fyrirtæki",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
@@ -1010,14 +1034,6 @@
   },
   {
    "date": "2027-08-16",
-   "title": "Staðgreiðsluskyldar greiðslur í júní 2027",
-   "topic": "Laun og tekjur",
-   "form": "Fréttatilkynning",
-   "confirmed": false,
-   "source": "hagstofa"
-  },
-  {
-   "date": "2027-08-16",
    "title": "Afli í júlí 2027",
    "topic": "Fyrirtæki",
    "form": "Talnaefni",
@@ -1028,6 +1044,14 @@
    "date": "2027-08-16",
    "title": "Starfandi samkvæmt skrám í júní 2027",
    "topic": "Vinnumarkaður",
+   "form": "Fréttatilkynning",
+   "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-08-16",
+   "title": "Staðgreiðsluskyldar greiðslur í júní 2027",
+   "topic": "Laun og tekjur",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
@@ -1114,17 +1138,17 @@
   },
   {
    "date": "2027-08-31",
-   "title": "Vöruviðskipti í júlí 2027",
-   "topic": "Utanríkisverslun",
-   "form": "Talnaefni",
+   "title": "Þjóðhagsreikningar á 2. ársfjórðungi 2027",
+   "topic": "Þjóðhagsreikningar",
+   "form": "Fréttatilkynning",
    "confirmed": true,
    "source": "hagstofa"
   },
   {
    "date": "2027-08-31",
-   "title": "Þjóðhagsreikningar á 2. ársfjórðungi 2027",
-   "topic": "Þjóðhagsreikningar",
-   "form": "Fréttatilkynning",
+   "title": "Vöruviðskipti í júlí 2027",
+   "topic": "Utanríkisverslun",
+   "form": "Talnaefni",
    "confirmed": true,
    "source": "hagstofa"
   },
@@ -1178,16 +1202,16 @@
   },
   {
    "date": "2027-09-13",
-   "title": "Staðgreiðsluskyldar greiðslur í júlí 2027",
-   "topic": "Laun og tekjur",
+   "title": "Starfandi samkvæmt skrám í júlí 2027",
+   "topic": "Vinnumarkaður",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
   },
   {
    "date": "2027-09-13",
-   "title": "Starfandi samkvæmt skrám í júlí 2027",
-   "topic": "Vinnumarkaður",
+   "title": "Staðgreiðsluskyldar greiðslur í júlí 2027",
+   "topic": "Laun og tekjur",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
@@ -1226,9 +1250,9 @@
   },
   {
    "date": "2027-09-23",
-   "title": "Mánaðarleg launavísitala í ágúst 2027 og tengdar vísitölur",
-   "topic": "Laun og tekjur",
-   "form": "Talnaefni",
+   "title": "Vísitala framleiðsluverðs í ágúst 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
    "confirmed": true,
    "source": "hagstofa"
   },
@@ -1242,9 +1266,9 @@
   },
   {
    "date": "2027-09-23",
-   "title": "Vísitala framleiðsluverðs í ágúst 2027",
-   "topic": "Verðlag",
-   "form": "Fréttatilkynning",
+   "title": "Mánaðarleg launavísitala í ágúst 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
    "confirmed": true,
    "source": "hagstofa"
   },
@@ -1258,18 +1282,18 @@
   },
   {
    "date": "2027-09-30",
-   "title": "Vöruviðskipti í ágúst 2027",
-   "topic": "Utanríkisverslun",
-   "form": "Talnaefni",
-   "confirmed": true,
-   "source": "hagstofa"
-  },
-  {
-   "date": "2027-09-30",
    "title": "Gistinætur í ágúst 2027",
    "topic": "Fyrirtæki",
    "form": "Fréttatilkynning",
    "confirmed": false,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-09-30",
+   "title": "Vöruviðskipti í ágúst 2027",
+   "topic": "Utanríkisverslun",
+   "form": "Talnaefni",
+   "confirmed": true,
    "source": "hagstofa"
   },
   {
@@ -1298,16 +1322,16 @@
   },
   {
    "date": "2027-10-07",
-   "title": "Vöruviðskipti í september 2027, bráðabirgðatölur",
-   "topic": "Utanríkisverslun",
+   "title": "Tekjuskiptingaruppgjör 2026",
+   "topic": "Þjóðhagsreikningar",
    "form": "Fréttatilkynning",
    "confirmed": true,
    "source": "hagstofa"
   },
   {
    "date": "2027-10-07",
-   "title": "Tekjuskiptingaruppgjör 2026",
-   "topic": "Þjóðhagsreikningar",
+   "title": "Vöruviðskipti í september 2027, bráðabirgðatölur",
+   "topic": "Utanríkisverslun",
    "form": "Fréttatilkynning",
    "confirmed": true,
    "source": "hagstofa"
@@ -1330,16 +1354,16 @@
   },
   {
    "date": "2027-10-12",
-   "title": "Starfandi samkvæmt skrám í ágúst 2027",
-   "topic": "Vinnumarkaður",
+   "title": "Staðgreiðsluskyldar greiðslur í ágúst 2027",
+   "topic": "Laun og tekjur",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
   },
   {
    "date": "2027-10-12",
-   "title": "Staðgreiðsluskyldar greiðslur í ágúst 2027",
-   "topic": "Laun og tekjur",
+   "title": "Starfandi samkvæmt skrám í ágúst 2027",
+   "topic": "Vinnumarkaður",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
@@ -1370,6 +1394,14 @@
   },
   {
    "date": "2027-10-22",
+   "title": "Vísitala framleiðsluverðs í september 2027",
+   "topic": "Verðlag",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-10-22",
    "title": "Nýskráningar og gjaldþrot fyrirtækja á 3. ársfjórðungi 2027",
    "topic": "Fyrirtæki",
    "form": "Fréttatilkynning",
@@ -1385,11 +1417,11 @@
    "source": "hagstofa"
   },
   {
-   "date": "2027-10-22",
-   "title": "Vísitala framleiðsluverðs í september 2027",
-   "topic": "Verðlag",
+   "date": "2027-10-27",
+   "title": "Velta skv. VSK júlí-ágúst 2027",
+   "topic": "Fyrirtæki",
    "form": "Fréttatilkynning",
-   "confirmed": true,
+   "confirmed": false,
    "source": "hagstofa"
   },
   {
@@ -1401,11 +1433,11 @@
    "source": "hagstofa"
   },
   {
-   "date": "2027-10-27",
-   "title": "Velta skv. VSK júlí-ágúst 2027",
-   "topic": "Fyrirtæki",
+   "date": "2027-10-28",
+   "title": "Vísitala neysluverðs í október 2027",
+   "topic": "Verðlag",
    "form": "Fréttatilkynning",
-   "confirmed": false,
+   "confirmed": true,
    "source": "hagstofa"
   },
   {
@@ -1414,14 +1446,6 @@
    "topic": "Fyrirtæki",
    "form": "Fréttatilkynning",
    "confirmed": false,
-   "source": "hagstofa"
-  },
-  {
-   "date": "2027-10-28",
-   "title": "Vísitala neysluverðs í október 2027",
-   "topic": "Verðlag",
-   "form": "Fréttatilkynning",
-   "confirmed": true,
    "source": "hagstofa"
   },
   {
@@ -1474,8 +1498,8 @@
   },
   {
    "date": "2027-11-15",
-   "title": "Starfandi samkvæmt skrám í september 2027",
-   "topic": "Vinnumarkaður",
+   "title": "Staðgreiðsluskyldar greiðslur í september 2027",
+   "topic": "Laun og tekjur",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
@@ -1490,8 +1514,8 @@
   },
   {
    "date": "2027-11-15",
-   "title": "Staðgreiðsluskyldar greiðslur í september 2027",
-   "topic": "Laun og tekjur",
+   "title": "Starfandi samkvæmt skrám í september 2027",
+   "topic": "Vinnumarkaður",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
@@ -1506,6 +1530,14 @@
   },
   {
    "date": "2027-11-23",
+   "title": "Mánaðarleg launavísitala í október 2027 og tengdar vísitölur",
+   "topic": "Laun og tekjur",
+   "form": "Talnaefni",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-23",
    "title": "Vísitala framleiðsluverðs í október 2027",
    "topic": "Verðlag",
    "form": "Fréttatilkynning",
@@ -1517,14 +1549,6 @@
    "title": "Vísitala byggingarkostnaðar í nóvember 2027",
    "topic": "Verðlag",
    "form": "Fréttatilkynning",
-   "confirmed": true,
-   "source": "hagstofa"
-  },
-  {
-   "date": "2027-11-23",
-   "title": "Mánaðarleg launavísitala í október 2027 og tengdar vísitölur",
-   "topic": "Laun og tekjur",
-   "form": "Talnaefni",
    "confirmed": true,
    "source": "hagstofa"
   },
@@ -1554,6 +1578,14 @@
   },
   {
    "date": "2027-11-30",
+   "title": "Þjóðhagsreikningar á 3. ársfjórðungi 2027",
+   "topic": "Þjóðhagsreikningar",
+   "form": "Fréttatilkynning",
+   "confirmed": true,
+   "source": "hagstofa"
+  },
+  {
+   "date": "2027-11-30",
    "title": "Vöruviðskipti í október 2027",
    "topic": "Utanríkisverslun",
    "form": "Talnaefni",
@@ -1569,11 +1601,11 @@
    "source": "hagstofa"
   },
   {
-   "date": "2027-11-30",
-   "title": "Þjóðhagsreikningar á 3. ársfjórðungi 2027",
-   "topic": "Þjóðhagsreikningar",
+   "date": "2027-12-01",
+   "title": "Samræmd vísitala neysluverðs í nóvember 2027",
+   "topic": "Verðlag",
    "form": "Fréttatilkynning",
-   "confirmed": true,
+   "confirmed": false,
    "source": "hagstofa"
   },
   {
@@ -1581,14 +1613,6 @@
    "title": "Framleiðsla í landbúnaði í nóvember 2027",
    "topic": "Fyrirtæki",
    "form": "Talnaefni",
-   "confirmed": false,
-   "source": "hagstofa"
-  },
-  {
-   "date": "2027-12-01",
-   "title": "Samræmd vísitala neysluverðs í nóvember 2027",
-   "topic": "Verðlag",
-   "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
   },
@@ -1618,16 +1642,16 @@
   },
   {
    "date": "2027-12-13",
-   "title": "Staðgreiðsluskyldar greiðslur í október 2027",
-   "topic": "Laun og tekjur",
+   "title": "Starfandi samkvæmt skrám í október 2027",
+   "topic": "Vinnumarkaður",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
   },
   {
    "date": "2027-12-13",
-   "title": "Starfandi samkvæmt skrám í október 2027",
-   "topic": "Vinnumarkaður",
+   "title": "Staðgreiðsluskyldar greiðslur í október 2027",
+   "topic": "Laun og tekjur",
    "form": "Fréttatilkynning",
    "confirmed": false,
    "source": "hagstofa"
@@ -1725,5 +1749,5 @@
   "hagstofa": "https://hagstofa.is/utgafur/frettasafn/birtingaraaetlun/",
   "sedlabanki": "https://sedlabanki.is/frettir-og-utgefid-efni/vidburdir/vidburdur/yfirlysingar-peningastefnunefndar-2027-11-17"
  },
- "fetched_at": "2026-12-23"
+ "fetched_at": "2026-12-24"
 }
