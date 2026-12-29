@@ -2,455 +2,455 @@
  "series": {
   "cpi_ex_housing": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:52+00:00",
    "last_period": "2026M12",
    "rows": 464
   },
   "cpi_headline": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:43+00:00",
+   "fetched_at": "2026-12-29T13:29:53+00:00",
    "last_period": "2026M12",
    "rows": 464
   },
   "policy_rate": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:48+00:00",
-   "last_period": "2026-12-28",
-   "rows": 4994
+   "fetched_at": "2026-12-29T13:30:04+00:00",
+   "last_period": "2026-12-29",
+   "rows": 4995
   },
   "gdp": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:44+00:00",
+   "fetched_at": "2026-12-29T13:29:55+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "consumption": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:40+00:00",
+   "fetched_at": "2026-12-29T13:29:49+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "investment": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:45+00:00",
+   "fetched_at": "2026-12-29T13:29:56+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "exports": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:44+00:00",
+   "fetched_at": "2026-12-29T13:29:54+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "imports": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:44+00:00",
+   "fetched_at": "2026-12-29T13:29:56+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "unemployment": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:53+00:00",
+   "fetched_at": "2026-12-29T13:30:12+00:00",
    "last_period": "2026M11",
    "rows": 287
   },
   "participation": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:46+00:00",
+   "fetched_at": "2026-12-29T13:29:58+00:00",
    "last_period": "2026M11",
    "rows": 287
   },
   "wages": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:54+00:00",
+   "fetched_at": "2026-12-29T13:30:14+00:00",
    "last_period": "2026M11",
    "rows": 455
   },
   "real_wages": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:51+00:00",
+   "fetched_at": "2026-12-29T13:30:09+00:00",
    "last_period": "2026M11",
    "rows": 455
   },
   "public_balance": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:49+00:00",
+   "fetched_at": "2026-12-29T13:30:06+00:00",
    "last_period": "2025",
    "rows": 46
   },
   "public_expense": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:49+00:00",
+   "fetched_at": "2026-12-29T13:30:06+00:00",
    "last_period": "2025",
    "rows": 46
   },
   "public_revenue": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:50+00:00",
+   "fetched_at": "2026-12-29T13:30:07+00:00",
    "last_period": "2025",
    "rows": 46
   },
   "quarter_balance": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:50+00:00",
+   "fetched_at": "2026-12-29T13:30:08+00:00",
    "last_period": "2026Q3",
    "rows": 99
   },
   "state_balance": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:52+00:00",
+   "fetched_at": "2026-12-29T13:30:10+00:00",
    "last_period": "2025",
    "rows": 46
   },
   "state_expense": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:52+00:00",
+   "fetched_at": "2026-12-29T13:30:11+00:00",
    "last_period": "2025",
    "rows": 46
   },
   "state_revenue": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:53+00:00",
+   "fetched_at": "2026-12-29T13:30:12+00:00",
    "last_period": "2025",
    "rows": 46
   },
   "peer_growth_dk": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:46+00:00",
+   "fetched_at": "2026-12-29T13:29:59+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_growth_eu27_2020": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:46+00:00",
+   "fetched_at": "2026-12-29T13:29:59+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_growth_fi": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:46+00:00",
+   "fetched_at": "2026-12-29T13:29:59+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_growth_is": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:46+00:00",
+   "fetched_at": "2026-12-29T13:29:59+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_growth_no": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:46+00:00",
+   "fetched_at": "2026-12-29T13:29:59+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_growth_se": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:46+00:00",
+   "fetched_at": "2026-12-29T13:29:59+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_jobs_dk": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:47+00:00",
+   "fetched_at": "2026-12-29T13:30:00+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_jobs_eu27_2020": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:47+00:00",
+   "fetched_at": "2026-12-29T13:30:00+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_jobs_fi": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:47+00:00",
+   "fetched_at": "2026-12-29T13:30:00+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_jobs_is": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:47+00:00",
+   "fetched_at": "2026-12-29T13:30:00+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_jobs_no": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:47+00:00",
+   "fetched_at": "2026-12-29T13:30:00+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_jobs_se": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:47+00:00",
+   "fetched_at": "2026-12-29T13:30:00+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_prices_dk": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:47+00:00",
+   "fetched_at": "2026-12-29T13:30:00+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_prices_eu27_2020": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:47+00:00",
+   "fetched_at": "2026-12-29T13:30:00+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_prices_fi": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:47+00:00",
+   "fetched_at": "2026-12-29T13:30:00+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_prices_is": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:47+00:00",
+   "fetched_at": "2026-12-29T13:30:00+00:00",
    "last_period": "2025",
    "rows": 9
   },
   "peer_prices_no": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:47+00:00",
+   "fetched_at": "2026-12-29T13:30:00+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "peer_prices_se": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:47+00:00",
+   "fetched_at": "2026-12-29T13:30:00+00:00",
    "last_period": "2025",
    "rows": 16
   },
   "yield_real": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:55+00:00",
-   "last_period": "2026-12-23",
-   "rows": 1663
+   "fetched_at": "2026-12-29T13:30:15+00:00",
+   "last_period": "2026-12-28",
+   "rows": 1664
   },
   "yield_nominal": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:55+00:00",
-   "last_period": "2026-12-23",
-   "rows": 1454
+   "fetched_at": "2026-12-29T13:30:15+00:00",
+   "last_period": "2026-12-28",
+   "rows": 1455
   },
   "release_calendar": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:56.879479+00:00"
+   "fetched_at": "2026-12-29T13:30:17.778640+00:00"
   },
   "yield_real_3": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:55+00:00",
-   "last_period": "2026-12-23",
-   "rows": 1739
+   "fetched_at": "2026-12-29T13:30:15+00:00",
+   "last_period": "2026-12-28",
+   "rows": 1740
   },
   "yield_nominal_3": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:55+00:00",
-   "last_period": "2026-12-23",
-   "rows": 1739
+   "fetched_at": "2026-12-29T13:30:15+00:00",
+   "last_period": "2026-12-28",
+   "rows": 1740
   },
   "yield_real_5": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:55+00:00",
-   "last_period": "2026-12-23",
-   "rows": 1739
+   "fetched_at": "2026-12-29T13:30:16+00:00",
+   "last_period": "2026-12-28",
+   "rows": 1740
   },
   "yield_nominal_5": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:55+00:00",
-   "last_period": "2026-12-23",
-   "rows": 1739
+   "fetched_at": "2026-12-29T13:30:15+00:00",
+   "last_period": "2026-12-28",
+   "rows": 1740
   },
   "cpi_cp01": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "cpi_cp02": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "cpi_cp03": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "cpi_cp04": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "cpi_cp05": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "cpi_cp06": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "cpi_cp07": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "cpi_cp08": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "cpi_cp09": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "cpi_cp10": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "cpi_cp11": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "cpi_cp12": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "cpi_cp13": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:42+00:00",
+   "fetched_at": "2026-12-29T13:29:51+00:00",
    "last_period": "2026M12",
    "rows": 24
   },
   "employment_rate": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:43+00:00",
+   "fetched_at": "2026-12-29T13:29:54+00:00",
    "last_period": "2026M11",
    "rows": 287
   },
   "youth_unemployment": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:56+00:00",
+   "fetched_at": "2026-12-29T13:30:16+00:00",
    "last_period": "2026M11",
    "rows": 287
   },
   "adult_unemployment": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:39+00:00",
+   "fetched_at": "2026-12-29T13:29:47+00:00",
    "last_period": "2026M11",
    "rows": 287
   },
   "labor_slack": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:46+00:00",
+   "fetched_at": "2026-12-29T13:29:58+00:00",
    "last_period": "2026M11",
    "rows": 287
   },
   "government": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:44+00:00",
+   "fetched_at": "2026-12-29T13:29:55+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "business_investment": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:40+00:00",
+   "fetched_at": "2026-12-29T13:29:48+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "housing_investment": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:44+00:00",
+   "fetched_at": "2026-12-29T13:29:55+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "public_investment": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:49+00:00",
+   "fetched_at": "2026-12-29T13:30:06+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "domestic_demand": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:43+00:00",
+   "fetched_at": "2026-12-29T13:29:53+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "goods_exports": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:44+00:00",
+   "fetched_at": "2026-12-29T13:29:55+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "services_exports": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:51+00:00",
+   "fetched_at": "2026-12-29T13:30:09+00:00",
    "last_period": "2026Q3",
    "rows": 123
   },
   "goods_imports": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:44+00:00",
+   "fetched_at": "2026-12-29T13:29:55+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "services_imports": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:51+00:00",
+   "fetched_at": "2026-12-29T13:30:09+00:00",
    "last_period": "2026Q3",
    "rows": 123
   },
   "contrib_consumption": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:41+00:00",
+   "fetched_at": "2026-12-29T13:29:50+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "contrib_government": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:41+00:00",
+   "fetched_at": "2026-12-29T13:29:50+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "contrib_investment": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:41+00:00",
+   "fetched_at": "2026-12-29T13:29:50+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "contrib_inventories": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:41+00:00",
+   "fetched_at": "2026-12-29T13:29:50+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "contrib_exports": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:41+00:00",
+   "fetched_at": "2026-12-29T13:29:50+00:00",
    "last_period": "2026Q3",
    "rows": 127
   },
   "contrib_imports": {
    "status": "ok",
-   "fetched_at": "2026-12-28T14:12:41+00:00",
+   "fetched_at": "2026-12-29T13:29:50+00:00",
    "last_period": "2026Q3",
    "rows": 127
   }
